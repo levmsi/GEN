@@ -1,0 +1,52 @@
+package fr.univrennes.istic.l2gen.geometrie;
+
+public class Cercle implements IForme {
+    private Point centre;
+    private double rayon;
+
+    public Cercle(double x, double y, double r) {
+        centre = new Point(x, y);
+        rayon = r;
+    }
+
+    public Cercle(Point p, double r) {
+        centre = p;
+        rayon = r;
+    }
+
+    @Override
+    public Point centre() {
+        return centre;
+    }
+
+    @Override
+    public String description(int indentation) {
+        return "Cercle centre=" + centre().x() + "," + centre().y() + " r=" + largeur() / 2;
+
+    }
+
+    @Override
+    public double hauteur() {
+        return rayon * 2;
+    }
+
+    @Override
+    public double largeur() {
+        return rayon * 2;
+    }
+
+    @Override
+    public void deplacer(double x, double y) {
+        centre = new Point(x, y);
+    }
+
+    @Override
+    public IForme dupliquer() {
+        return new Cercle(centre, rayon);
+    }
+
+    @Override
+    public void redimensionner(double x, double y) {
+        rayon = Math.min(x, y);
+    }
+}
