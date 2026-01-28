@@ -31,18 +31,21 @@ public class Rectangle implements IForme {
     }
 
   
+    @Override
     public Point centre(){
         return this.centre;
 
     }
 
   
+    @Override
     public double hauteur (){
         return this.hauteur;
 
     }
 
     
+    @Override
     public double largeur (){
         return this.largeur;
     }
