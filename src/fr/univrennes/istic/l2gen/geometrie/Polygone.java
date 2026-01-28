@@ -1,3 +1,4 @@
+package fr.univrennes.istic.l2gen.geometrie;
 import java.util.ArrayList;
 
 public class Polygone implements IForme{

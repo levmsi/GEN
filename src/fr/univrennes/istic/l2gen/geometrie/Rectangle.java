@@ -62,4 +62,10 @@ public class Rectangle implements IForme {
         this.largeur=newL;
         this.hauteur=newH;
     }
+
+    @Override
+    public String description() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'description'");
+    }
 }

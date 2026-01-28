@@ -1,3 +1,4 @@
+package fr.univrennes.istic.l2gen.geometrie;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -80,5 +81,11 @@ public class Ligne implements IForme {
             }
         }
         return Math.abs(xDroite-xGauche);
+    }
+
+    @Override
+    public String description() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'description'");
     }
 }

@@ -1,3 +1,4 @@
+package fr.univrennes.istic.l2gen.geometrie;
 public class Point {
     private double x;
     private double y;

@@ -86,4 +86,10 @@ public class Triangle implements IForme {
         this.p3 = new Point(p3.x() * px, p3.y() * py);
     }
 
+    @Override
+    public String description() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'description'");
+    }
+
 }
