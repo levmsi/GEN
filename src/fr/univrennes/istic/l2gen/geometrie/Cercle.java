@@ -19,9 +19,14 @@ public class Cercle implements IForme {
         return centre;
     }
 
+    
     @Override
     public String description(int indentation) {
-        return "Cercle centre=" + centre().x() + "," + centre().y() + " r=" + largeur() / 2;
+        String espaces = "";
+        for(int i=0; i < indentation; i++) {
+            espaces += "  ";
+        }
+        return espaces + "Cercle centre=" + centre().x() + "," + centre().y() + " r=" + largeur() / 2;
 
     }
 
