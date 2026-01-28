@@ -9,7 +9,7 @@ public class Groupe implements IForme {
     }
 
     @Override
-    public String description() {
+    public String description(int n) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'description'");
     }
