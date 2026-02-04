@@ -2,10 +2,11 @@ import fr.univrennes.istic.l2gen.geometrie.Cercle;
 import fr.univrennes.istic.l2gen.geometrie.Groupe;
 import fr.univrennes.istic.l2gen.geometrie.IForme;
 import fr.univrennes.istic.l2gen.geometrie.Ligne;
-import fr.univrennes.istic.l2gen.geometrie.Point;
 import fr.univrennes.istic.l2gen.geometrie.Polygone;
 import fr.univrennes.istic.l2gen.geometrie.Rectangle;
 import fr.univrennes.istic.l2gen.geometrie.Triangle;
+import fr.univrennes.istic.l2gen.geometrie.Carre;
+import fr.univrennes.istic.l2gen.geometrie.Point;
 
 public class App {
     public static void main(String[] args) throws Exception {
@@ -52,8 +53,6 @@ public class App {
 
         // Vérification finale que l'original n'est pas devenu rouge
         System.out.println("   Vérification Original intact : " + tOriginal.enSVG().contains("white"));
-
-        System.out.println("\n=== ✅ FIN DES TESTS ===");
 
         Groupe tableau = new Groupe();
         tableau.ajouter(new Cercle(256, 256, 128));
