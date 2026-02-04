@@ -48,7 +48,7 @@ public class App {
         // Vérification finale que l'original n'est pas devenu rouge
         System.out.println("   Vérification Original intact : " + tOriginal.enSVG().contains("white"));
 
-        System.out.println("\n=== ✅ FIN DES TESTS ===");
+        System.out.println("\n=== ✅ FIN DES TESTS TRIANGLE ===");
 
         IForme monCarre = new Carre(10, 20, 30);
 
