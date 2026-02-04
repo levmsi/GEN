@@ -3,9 +3,19 @@ package fr.univrennes.istic.l2gen.geometrie;
 import java.util.List;
 import java.util.ArrayList;
 
+/**
+ * La classe Ligne représente une ligne brisée constituée d'une liste de Points
+ * reliés en séquence.
+ * Elle implémente l'interface IForme pour permettre la manipulation
+ * géométrique.
+ */
 public class Ligne implements IForme {
     private List<Point> ligne;
 
+    /**
+     * Construit une nouvelle Ligne à partir d'une suite de coordonnées.
+     * * @param d Une suite de coordonnées (x1, y1, x2, y2, ...).
+     */
     public Ligne(double... d) {
         this.ligne = new ArrayList<>();
         for (int i = 0; i < d.length; i += 2) {
@@ -14,14 +24,28 @@ public class Ligne implements IForme {
         }
     }
 
+    /**
+     * Ajoute un sommet à la ligne.
+     * * @param p Le point à ajouter.
+     */
     public void ajouterSommet(Point p) {
         ligne.add(p);
     }
 
+    /**
+     * Ajoute un sommet à la ligne défini par ses coordonnées.
+     * * @param x La coordonnée X du point.
+     * 
+     * @param y La coordonnée Y du point.
+     */
     public void ajouterSommet(double x, double y) {
         ligne.add(new Point(x, y));
     }
 
+    /**
+     * Calcule le centre géométrique de la ligne (barycentre des sommets).
+     * * @return Le point central.
+     */
     @Override
     public Point centre() {
         double cumulX = 0;
@@ -33,6 +57,12 @@ public class Ligne implements IForme {
         return new Point(cumulX / ligne.size(), cumulY / ligne.size());
     }
 
+    /**
+     * Retourne une description textuelle de la ligne avec une indentation donnée.
+     * * @param i Le niveau d'indentation.
+     * 
+     * @return La description de la ligne.
+     */
     @Override
     public String description(int i) {
         String descriLigne = "";
@@ -46,10 +76,18 @@ public class Ligne implements IForme {
         return descriLigne;
     }
 
+    /**
+     * Retourne la liste des sommets constituant la ligne.
+     * * @return La liste des points.
+     */
     public List<Point> getSommets() {
         return ligne;
     }
 
+    /**
+     * Calcule la hauteur totale de la ligne (différence entre Y max et Y min).
+     * * @return La hauteur.
+     */
     @Override
     public double hauteur() {
         double yHaut = 0;
@@ -67,6 +105,10 @@ public class Ligne implements IForme {
         return Math.abs(yHaut - yBas);
     }
 
+    /**
+     * Calcule la largeur totale de la ligne (différence entre X max et X min).
+     * * @return La largeur.
+     */
     @Override
     public double largeur() {
         double xDroite = 0;
@@ -82,6 +124,88 @@ public class Ligne implements IForme {
             }
         }
         return Math.abs(xDroite - xGauche);
+    }
+
+    /**
+     * Colorie la forme. (Non spécifié pour Ligne, retourne l'instance courante).
+     * * @param couleurs Les couleurs à appliquer.
+     * 
+     * @return L'instance courante de la forme.
+     */
+    @Override
+    public IForme colorier(String... couleurs) {
+        return this;
+    }
+
+    /**
+     * Déplace la ligne de dx et dy.
+     * Le déplacement modifie les coordonnées de tous les sommets de la ligne.
+     * * @param dx Le déplacement en X.
+     * 
+     * @param dy Le déplacement en Y.
+     * @return L'instance courante de la forme déplacée.
+     */
+    @Override
+    public IForme deplacer(double dx, double dy) {
+        for (int i = 0; i < ligne.size(); i++) {
+            ligne.set(i, ligne.get(i).plus(dx, dy));
+        }
+        return this;
+    }
+
+    /**
+     * Crée une copie (duplication) de la ligne courante.
+     * La nouvelle ligne contient une copie des sommets de l'originale.
+     * * @return Une nouvelle instance de Ligne identique à l'originale.
+     */
+    @Override
+    public IForme dupliquer() {
+        Ligne copie = new Ligne();
+        for (Point p : this.ligne) {
+            copie.ajouterSommet(new Point(p.x(), p.y()));
+        }
+        return copie;
+    }
+
+    /**
+     * Génère la représentation SVG de la ligne.
+     * Produit une balise <polyline> avec les attributs points, fill et stroke.
+     * * @return Une chaîne de caractères contenant le code SVG.
+     */
+    @Override
+    public String enSVG() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("<polyline points=\"");
+        for (int i = 0; i < ligne.size(); i++) {
+            Point p = ligne.get(i);
+            sb.append(p.x()).append(" ").append(p.y());
+            if (i < ligne.size() - 1) {
+                sb.append(" ");
+            }
+        }
+        sb.append("\"\nfill=\"white\" stroke=\"black\"/>");
+        return sb.toString();
+    }
+
+    /**
+     * Redimensionne la ligne par rapport à son centre.
+     * Chaque point est rapproché ou éloigné du centre selon les facteurs px et py.
+     * * @param px Le facteur de redimensionnement en X.
+     * 
+     * @param py Le facteur de redimensionnement en Y.
+     * @return L'instance courante de la forme redimensionnée.
+     */
+    @Override
+    public IForme redimensionner(double px, double py) {
+        Point centre = this.centre();
+        for (int i = 0; i < ligne.size(); i++) {
+            Point p = ligne.get(i);
+            // Formule de l'homothétie centrée : C + (P - C) * facteur
+            double newX = centre.x() + (p.x() - centre.x()) * px;
+            double newY = centre.y() + (p.y() - centre.y()) * py;
+            ligne.set(i, new Point(newX, newY));
+        }
+        return this;
     }
 
 }
