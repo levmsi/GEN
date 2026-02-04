@@ -30,42 +30,25 @@ public class Rectangle implements IForme {
 
     }
 
+  
     @Override
     public Point centre(){
         return this.centre;
 
     }
 
+  
     @Override
     public double hauteur (){
         return this.hauteur;
 
     }
 
+    
     @Override
     public double largeur (){
         return this.largeur;
     }
 
-    @Override
-    public void deplacer(double dx, double dy) {
-        this.centre = this.centre.plus(dx, dy);
-    }
 
-    @Override
-    public IForme dupliquer() {
-        return new Rectangle(new Point(centre.x(), centre.y()), largeur, hauteur);
-    }
-
-    @Override
-    public void redimensionner(double newL, double newH){
-        this.largeur=newL;
-        this.hauteur=newH;
-    }
-
-    @Override
-    public String description() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'description'");
-    }
 }

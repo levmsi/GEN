@@ -11,9 +11,13 @@ public class Polygone implements IForme{
     }
 
     @Override
-    public String description() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'description'");
+    public String description(int n) {
+        String str = "";
+        for (int index = 0; index < n; index++) {
+            str += "  ";
+        }
+        str += "Le Polygone est une forme à nombre de côté variable et nombre de sommet variable";
+        return str;
     }
 
     @Override
