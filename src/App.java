@@ -50,9 +50,13 @@ public class App {
 
         System.out.println("\n=== ✅ FIN DES TESTS TRIANGLE ===");
 
+        System.out.println("=== DÉBUT DES TESTS DU CARRE ===\n");
+
         IForme monCarre = new Carre(10, 20, 30);
 
         System.out.println(monCarre.enSVG());
+
+        System.out.println("\n=== ✅ FIN DES TESTS CARRE ===");
 
     }
 }
