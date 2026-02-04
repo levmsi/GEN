@@ -16,7 +16,7 @@ public class Cercle implements IForme {
 
     @Override
     public Point centre() {
-        return centre;
+        return new Point(centre.x(), centre.y());
     }
 
     
@@ -42,7 +42,7 @@ public class Cercle implements IForme {
 
     
     public void deplacer(double x, double y) {
-        centre = new Point(x, y);
+        centre = new Point(centre.x() + x, centre.y() + y);
     }
 
    
