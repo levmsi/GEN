@@ -1,35 +1,63 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 /**
+<<<<<<< HEAD
  * La classe Ligne représente une ligne brisée constituée d'une liste de Points
  * reliés en séquence.
  * Elle implémente l'interface IForme pour permettre la manipulation
  * géométrique.
+=======
+ * Représente une ligne brisée (polyligne) constituée d'une suite de points.
+>>>>>>> b82505a (feat : cercle svg)
  */
 public class Ligne implements IForme {
-    private List<Point> ligne;
 
+<<<<<<< HEAD
     /**
      * Construit une nouvelle Ligne à partir d'une suite de coordonnées.
      * * @param d Une suite de coordonnées (x1, y1, x2, y2, ...).
+=======
+    private List<Point> ligne;
+    /** La couleur du trait (par défaut "black"). */
+    private String couleur = "black";
+
+    /**
+     * Construit une ligne à partir d'une suite de coordonnées.
+     * * @param d Une suite de doubles (x1, y1, x2, y2, ...).
+>>>>>>> b82505a (feat : cercle svg)
      */
     public Ligne(double... d) {
         this.ligne = new ArrayList<>();
-        for (int i = 0; i < d.length; i += 2) {
-            Point p = new Point(d[i], d[i++]);
+        // Correction : On s'assure de ne pas dépasser le tableau et on utilise i+1
+        for (int i = 0; i < d.length - 1; i += 2) {
+            Point p = new Point(d[i], d[i+1]);
             ligne.add(p);
         }
     }
 
     /**
+<<<<<<< HEAD
      * Ajoute un sommet à la ligne.
      * * @param p Le point à ajouter.
      */
+=======
+     * Constructeur privé pour la duplication.
+     * @param points La liste des points à copier.
+     */
+    private Ligne(List<Point> points, String c) {
+        this.ligne = new ArrayList<>();
+        for(Point p : points) {
+            this.ligne.add(new Point(p.x(), p.y()));
+        }
+        this.couleur = c;
+    }
+
+>>>>>>> b82505a (feat : cercle svg)
     public void ajouterSommet(Point p) {
-        ligne.add(p);
+        ligne.add(new Point(p.x(), p.y())); // Copie défensive recommandée
     }
 
     /**
@@ -42,17 +70,26 @@ public class Ligne implements IForme {
         ligne.add(new Point(x, y));
     }
 
+<<<<<<< HEAD
     /**
      * Calcule le centre géométrique de la ligne (barycentre des sommets).
      * * @return Le point central.
      */
+=======
+    public List<Point> getSommets() {
+        return ligne; // Idéalement, retourner une copie ou une liste non modifiable
+    }
+
+>>>>>>> b82505a (feat : cercle svg)
     @Override
     public Point centre() {
+        if (ligne.isEmpty()) return new Point(0,0);
+        
         double cumulX = 0;
         double cumulY = 0;
-        for (int i = 0; i < ligne.size(); i++) {
-            cumulX += ligne.get(i).x();
-            cumulY += ligne.get(i).y();
+        for (Point p : ligne) {
+            cumulX += p.x();
+            cumulY += p.y();
         }
         return new Point(cumulX / ligne.size(), cumulY / ligne.size());
     }
@@ -67,15 +104,18 @@ public class Ligne implements IForme {
     public String description(int i) {
         String descriLigne = "";
         for (int h = 0; h < i; h++) {
-            descriLigne += " ";
+            descriLigne += "  "; // Correction : 2 espaces par niveau d'indentation
         }
-        descriLigne += "Ligne ";
-        for (int j = 0; j < ligne.size(); j++) {
-            descriLigne += ligne.get(j).toString() + " ";
+        descriLigne += "Ligne";
+        // On n'affiche pas tous les points pour ne pas surcharger, ou alors formatés :
+        /* for (Point p : ligne) {
+            descriLigne += " [" + p.x() + ";" + p.y() + "]";
         }
+        */
         return descriLigne;
     }
 
+<<<<<<< HEAD
     /**
      * Retourne la liste des sommets constituant la ligne.
      * * @return La liste des points.
@@ -88,19 +128,18 @@ public class Ligne implements IForme {
      * Calcule la hauteur totale de la ligne (différence entre Y max et Y min).
      * * @return La hauteur.
      */
+=======
+>>>>>>> b82505a (feat : cercle svg)
     @Override
     public double hauteur() {
-        double yHaut = 0;
-        double yBas = 0;
-        for (int i = 0; i < ligne.size(); i++) {
-            if (i == 0) {
-                yBas = ligne.get(i).y();
-                yHaut = ligne.get(i).y();
-            } else if (ligne.get(i).y() < yBas) {
-                yBas = ligne.get(i).y();
-            } else if (ligne.get(i).y() > yHaut) {
-                yHaut = ligne.get(i).y();
-            }
+        if (ligne.isEmpty()) return 0;
+        
+        double yHaut = ligne.get(0).y();
+        double yBas = ligne.get(0).y();
+        
+        for (Point p : ligne) {
+            if (p.y() < yBas) yBas = p.y();
+            if (p.y() > yHaut) yHaut = p.y();
         }
         return Math.abs(yHaut - yBas);
     }
@@ -111,21 +150,20 @@ public class Ligne implements IForme {
      */
     @Override
     public double largeur() {
-        double xDroite = 0;
-        double xGauche = 0;
-        for (int i = 0; i < ligne.size(); i++) {
-            if (i == 0) {
-                xGauche = ligne.get(i).y();
-                xDroite = ligne.get(i).y();
-            } else if (ligne.get(i).y() < xGauche) {
-                xGauche = ligne.get(i).y();
-            } else if (ligne.get(i).y() > xDroite) {
-                xDroite = ligne.get(i).y();
-            }
+        if (ligne.isEmpty()) return 0;
+
+        // CORRECTION ICI : Vous utilisiez .y() au lieu de .x()
+        double xDroite = ligne.get(0).x();
+        double xGauche = ligne.get(0).x();
+        
+        for (Point p : ligne) {
+            if (p.x() < xGauche) xGauche = p.x();
+            if (p.x() > xDroite) xDroite = p.x();
         }
         return Math.abs(xDroite - xGauche);
     }
 
+<<<<<<< HEAD
     /**
      * Colorie la forme. (Non spécifié pour Ligne, retourne l'instance courante).
      * * @param couleurs Les couleurs à appliquer.
@@ -149,10 +187,59 @@ public class Ligne implements IForme {
     public IForme deplacer(double dx, double dy) {
         for (int i = 0; i < ligne.size(); i++) {
             ligne.set(i, ligne.get(i).plus(dx, dy));
+=======
+ 
+
+    @Override
+    public IForme deplacer(double x, double y) {
+ 
+        List<Point> nouvelleLigne = new ArrayList<>();
+        for (Point p : ligne) {
+            nouvelleLigne.add(new Point(p.x() + x, p.y() + y));
+        }
+        this.ligne = nouvelleLigne;
+        return this;
+    }
+
+    @Override
+    public IForme redimensionner(double nouvelleLargeur, double nouvelleHauteur) {
+        double lActuelle = largeur();
+        double hActuelle = hauteur();
+        
+        // Éviter la division par zéro
+        if (lActuelle == 0 || hActuelle == 0) return this;
+
+        double ratioX = nouvelleLargeur / lActuelle;
+        double ratioY = nouvelleHauteur / hActuelle;
+
+        // On a besoin du point de référence (minX, minY) pour redimensionner correctement
+        double minX = Double.MAX_VALUE;
+        double minY = Double.MAX_VALUE;
+        for(Point p : ligne) {
+            if(p.x() < minX) minX = p.x();
+            if(p.y() < minY) minY = p.y();
+        }
+
+        List<Point> nouvelleLigne = new ArrayList<>();
+        for (Point p : ligne) {
+            double nx = minX + (p.x() - minX) * ratioX;
+            double ny = minY + (p.y() - minY) * ratioY;
+            nouvelleLigne.add(new Point(nx, ny));
+        }
+        this.ligne = nouvelleLigne;
+        return this;
+    }
+
+    @Override
+    public IForme colorier(String... params) {
+        if (params.length > 0) {
+            this.couleur = params[0];
+>>>>>>> b82505a (feat : cercle svg)
         }
         return this;
     }
 
+<<<<<<< HEAD
     /**
      * Crée une copie (duplication) de la ligne courante.
      * La nouvelle ligne contient une copie des sommets de l'originale.
@@ -208,4 +295,23 @@ public class Ligne implements IForme {
         return this;
     }
 
+=======
+    @Override
+    public IForme dupliquer() {
+        return new Ligne(this.ligne, this.couleur);
+    }
+
+    @Override
+    public String enSVG() {
+        StringBuilder sb = new StringBuilder();
+        // SVG pour une polyligne : <polyline points="x1,y1 x2,y2..." ... />
+        sb.append("<polyline points=\"");
+        for (Point p : ligne) {
+            sb.append(p.x()).append(",").append(p.y()).append(" ");
+        }
+        // fill="none" car c'est une ligne, stroke prend la couleur
+        sb.append("\" stroke=\"").append(couleur).append("\" fill=\"none\" />");
+        return sb.toString();
+    }
+>>>>>>> b82505a (feat : cercle svg)
 }
