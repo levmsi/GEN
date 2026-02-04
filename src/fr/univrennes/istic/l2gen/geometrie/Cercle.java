@@ -7,7 +7,7 @@ package fr.univrennes.istic.l2gen.geometrie;
  * et un rayon.
  * </p>
  *
- * @author VotreNom
+ * @author Rolandin Enzo
  * @version 1.0
  */
 public class Cercle implements IForme {
@@ -17,6 +17,9 @@ public class Cercle implements IForme {
 
     /** Le rayon du cercle. */
     private double rayon;
+
+    /** La couleur de remplissage du cercle. */
+    private String couleur = "black";
 
     /**
      * Construit un nouveau Cercle à partir de coordonnées cartésiennes.
@@ -67,7 +70,6 @@ public class Cercle implements IForme {
         for(int i=0; i < indentation; i++) {
             espaces += "  ";
         }
-        // Note: largeur() / 2 équivaut au rayon
         return espaces + "Cercle centre=" + centre().x() + "," + centre().y() + " r=" + largeur() / 2;
     }
 
@@ -96,8 +98,9 @@ public class Cercle implements IForme {
      *
      * @param x Le décalage à appliquer sur l'axe X.
      * @param y Le décalage à appliquer sur l'axe Y.
+     * @return L'instance courante du cercle déplacé.
      */
-
+    @Override
     public IForme deplacer(double x, double y) {
         centre = new Point(centre.x() + x, centre.y() + y);
         return this;
@@ -106,29 +109,53 @@ public class Cercle implements IForme {
     /**
      * Crée et retourne une copie de ce cercle.
      *
-     * @return Une nouvelle instance de Cercle avec les mêmes propriétés.
+     * @return Une nouvelle instance de Cercle avec les mêmes propriétés et la même couleur.
      */
     @Override
-    
     public IForme dupliquer() {
-        return new Cercle(centre, rayon);
+        Cercle copie = new Cercle(centre, rayon);
+        copie.colorier(this.couleur);
+        return copie;
     }
 
     /**
      * Redimensionne le cercle en fonction de nouvelles dimensions de boite englobante.
      * <p>
      * Comme un cercle doit rester rond, le nouveau rayon sera calculé sur la base
-     * de la plus petite dimension fournie (minimum entre x et y) divisée par 2,
-     * ou simplement le minimum entre x et y si ces valeurs représentent le rayon attendu.
-     * (Selon la logique actuelle : rayon = min(x, y)).
+     * de la plus petite dimension fournie (minimum entre x et y).
      * </p>
      *
-     * @param x La nouvelle largeur souhaitée (ou facteur X).
-     * @param y La nouvelle hauteur souhaitée (ou facteur Y).
+     * @param x La nouvelle largeur souhaitée.
+     * @param y La nouvelle hauteur souhaitée.
+     * @return L'instance courante du cercle redimensionné.
      */
     @Override
     public IForme redimensionner(double x, double y) {
         rayon = Math.min(x, y);
-        return this; // On retourne l'objet lui-même
+        return this;
+    }
+
+    /**
+     * Définit la couleur de remplissage du cercle.
+     *
+     * @param params Les paramètres de couleur (le premier élément est utilisé comme couleur).
+     * @return L'instance courante du cercle colorié.
+     */
+    @Override
+    public IForme colorier(String... params) {
+        if (params.length > 0) {
+            this.couleur = params[0];
+        }
+        return this;
+    }
+
+    /**
+     * Retourne la représentation SVG du cercle.
+     *
+     * @return Une chaîne de caractères contenant la balise SVG du cercle.
+     */
+    @Override
+    public String enSVG() {
+        return "<circle cx=\"" + centre.x() + "\" cy=\"" + centre.y() + "\" r=\"" + rayon + "\" fill=\"" + couleur + "\" />";
     }
 }
