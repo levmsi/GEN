@@ -31,13 +31,10 @@ public class Triangle implements IForme {
         for (int i = 0; i < indentation; i++) {
             spaces += "  ";
         }
-        return spaces + "Triangle " + 
-               p1.x() + "," + p1.y() + " " + 
-               p2.x() + "," + p2.y() + " " + 
-               p3.x() + "," + p3.y();
+        return spaces + "Triangle " + p1.x() + "," + p1.y() + " " + p2.x() + "," + p2.y() + " " + p3.x() + "," + p3.y();
     }
 
-    //@Override
+    // @Override
     public String description() {
         return description(0);
     }
@@ -56,26 +53,26 @@ public class Triangle implements IForme {
         return maxY - minY;
     }
 
-    //@Override
+    // @Override
     public void deplacer(double dx, double dy) {
         this.p1 = this.p1.plus(dx, dy);
         this.p2 = this.p2.plus(dx, dy);
         this.p3 = this.p3.plus(dx, dy);
     }
 
-    //@Override
+    // @Override
     public IForme dupliquer() {
         return new Triangle(p1, p2, p3);
     }
 
-    //@Override
+    // @Override
     public void redimensionner(double px, double py) {
         this.p1 = new Point(p1.x() * px, p1.y() * py);
         this.p2 = new Point(p2.x() * px, p2.y() * py);
         this.p3 = new Point(p3.x() * px, p3.y() * py);
     }
 
-    //@Override
+    // @Override
     public String enSVG() {
         StringBuilder sb = new StringBuilder();
         sb.append("<polygon points=\"");
@@ -84,5 +81,10 @@ public class Triangle implements IForme {
         sb.append(p3.x()).append(" ").append(p3.y());
         sb.append("\" fill=\"white\" stroke=\"black\"/>");
         return sb.toString();
+    }
+
+    @Override
+    public String colorier() {
+        return "Colorier le triangle";
     }
 }
