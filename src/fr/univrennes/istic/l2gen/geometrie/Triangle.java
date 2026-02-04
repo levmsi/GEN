@@ -1,23 +1,54 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
+/**
+ * Représente une forme géométrique de type Triangle.
+ * Un triangle est défini par trois points (sommets) dans un plan 2D.
+ * Cette classe implémente l'interface IForme.
+ */
 public class Triangle implements IForme {
 
+    /** Le premier sommet du triangle. */
     private Point p1;
+    /** Le deuxième sommet du triangle. */
     private Point p2;
+    /** Le troisième sommet du triangle. */
     private Point p3;
 
+    /**
+     * Construit un nouveau Triangle à partir de trois objets Point existants.
+     *
+     * @param p1 Le premier point (sommet).
+     * @param p2 Le deuxième point (sommet).
+     * @param p3 Le troisième point (sommet).
+     */
     public Triangle(Point p1, Point p2, Point p3) {
         this.p1 = p1;
         this.p2 = p2;
         this.p3 = p3;
     }
 
+    /**
+     * Construit un nouveau Triangle à partir des coordonnées (double) de ses trois sommets.
+     *
+     * @param x1 La coordonnée X du premier sommet.
+     * @param y1 La coordonnée Y du premier sommet.
+     * @param x2 La coordonnée X du deuxième sommet.
+     * @param y2 La coordonnée Y du deuxième sommet.
+     * @param x3 La coordonnée X du troisième sommet.
+     * @param y3 La coordonnée Y du troisième sommet.
+     */
     public Triangle(double x1, double y1, double x2, double y2, double x3, double y3) {
         this.p1 = new Point(x1, y1);
         this.p2 = new Point(x2, y2);
         this.p3 = new Point(x3, y3);
     }
 
+    /**
+     * Calcule le centre géométrique (barycentre) du triangle.
+     * C'est la moyenne arithmétique des coordonnées des trois sommets.
+     *
+     * @return Un nouveau Point représentant le centre du triangle.
+     */
     @Override
     public Point centre() {
         double moyX = (p1.x() + p2.x() + p3.x()) / 3.0;
@@ -25,6 +56,13 @@ public class Triangle implements IForme {
         return new Point(moyX, moyY);
     }
 
+    /**
+     * Fournit une description textuelle du triangle avec une indentation spécifique.
+     * Format : "Triangle x1,y1 x2,y2 x3,y3".
+     *
+     * @param indentation Le niveau d'indentation (nombre de tabulations ou double-espaces).
+     * @return La chaîne de caractères décrivant le triangle.
+     */
     @Override
     public String description(int indentation) {
         String spaces = "";
@@ -34,10 +72,22 @@ public class Triangle implements IForme {
         return spaces + "Triangle " + p1.x() + "," + p1.y() + " " + p2.x() + "," + p2.y() + " " + p3.x() + "," + p3.y();
     }
 
+    /**
+     * Méthode utilitaire pour obtenir la description sans indentation.
+     * Appelle {@link #description(int)} avec une valeur de 0.
+     *
+     * @return La description du triangle sans espaces initiaux.
+     */
     public String description() {
         return description(0);
     }
 
+    /**
+     * Calcule la largeur totale de la boîte englobante du triangle.
+     * Correspond à la différence entre la coordonnée X maximale et minimale.
+     *
+     * @return La largeur du triangle.
+     */
     @Override
     public double largeur() {
         double minX = Math.min(p1.x(), Math.min(p2.x(), p3.x()));
@@ -45,6 +95,12 @@ public class Triangle implements IForme {
         return maxX - minX;
     }
 
+    /**
+     * Calcule la hauteur totale de la boîte englobante du triangle.
+     * Correspond à la différence entre la coordonnée Y maximale et minimale.
+     *
+     * @return La hauteur du triangle.
+     */
     @Override
     public double hauteur() {
         double minY = Math.min(p1.y(), Math.min(p2.y(), p3.y()));
@@ -52,6 +108,14 @@ public class Triangle implements IForme {
         return maxY - minY;
     }
 
+    /**
+     * Déplace le triangle selon un vecteur (dx, dy).
+     * Cette méthode renvoie une nouvelle instance de Triangle (Immutabilité).
+     *
+     * @param dx Le déplacement en X.
+     * @param dy Le déplacement en Y.
+     * @return Une nouvelle forme (Triangle) déplacée.
+     */
     @Override
     public IForme deplacer(double dx, double dy) {
         return new Triangle(
@@ -60,11 +124,24 @@ public class Triangle implements IForme {
                 this.p3.plus(dx, dy));
     }
 
+    /**
+     * Crée une copie exacte (clone) du triangle actuel.
+     *
+     * @return Une nouvelle instance de Triangle identique à l'original.
+     */
     @Override
     public IForme dupliquer() {
         return new Triangle(p1, p2, p3);
     }
 
+    /**
+     * Redimensionne le triangle en multipliant les coordonnées par des facteurs d'échelle.
+     * Cette méthode renvoie une nouvelle instance redimensionnée.
+     *
+     * @param px Le facteur d'échelle en X.
+     * @param py Le facteur d'échelle en Y.
+     * @return Une nouvelle forme (Triangle) redimensionnée.
+     */
     @Override
     public IForme redimensionner(double px, double py) {
         return new Triangle(
@@ -73,6 +150,12 @@ public class Triangle implements IForme {
                 new Point(p3.x() * px, p3.y() * py));
     }
 
+    /**
+     * Génère le code SVG représentant le triangle.
+     * Utilise la balise <polygon> avec les attributs de remplissage et de contour par défaut.
+     *
+     * @return Une chaîne de caractères contenant la balise XML SVG.
+     */
     @Override
     public String enSVG() {
         StringBuilder sb = new StringBuilder();
@@ -84,6 +167,12 @@ public class Triangle implements IForme {
         return sb.toString();
     }
 
+    /**
+     * (Optionnel) Permet de changer la couleur de la forme.
+     *
+     * @param couleurs Liste variable d'arguments pour les couleurs.
+     * @return null car non implémenté pour le moment.
+     */
     @Override
     public IForme colorier(String... couleurs) {
         return null;
