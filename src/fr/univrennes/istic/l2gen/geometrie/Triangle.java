@@ -13,6 +13,8 @@ public class Triangle implements IForme {
     private Point p2;
     /** Le troisième sommet du triangle. */
     private Point p3;
+    /** La couleur de remplissage du triangle (par défaut "white"). */
+    private String couleur = "white";
 
     /**
      * Construit un nouveau Triangle à partir de trois objets Point existants.
@@ -25,6 +27,19 @@ public class Triangle implements IForme {
         this.p1 = p1;
         this.p2 = p2;
         this.p3 = p3;
+    }
+
+    /**
+     * Construit un nouveau Triangle à partir de trois objets Point existants ET de la couleur.
+     *
+     * @param p1 Le premier point (sommet).
+     * @param p2 Le deuxième point (sommet).
+     * @param p3 Le troisième point (sommet).
+     * @param couleur La couleur de remplissage du triangle.
+     */
+    public Triangle(Point p1, Point p2, Point p3, String couleur) {
+        this(p1, p2, p3);
+        this.couleur = couleur;
     }
 
     /**
