@@ -1,5 +1,10 @@
+import fr.univrennes.istic.l2gen.geometrie.Cercle;
+import fr.univrennes.istic.l2gen.geometrie.Groupe;
 import fr.univrennes.istic.l2gen.geometrie.IForme;
+import fr.univrennes.istic.l2gen.geometrie.Ligne;
 import fr.univrennes.istic.l2gen.geometrie.Point;
+import fr.univrennes.istic.l2gen.geometrie.Polygone;
+import fr.univrennes.istic.l2gen.geometrie.Rectangle;
 import fr.univrennes.istic.l2gen.geometrie.Triangle;
 
 public class App {
@@ -12,7 +17,7 @@ public class App {
         Triangle tOriginal = new Triangle(0, 0, 10, 0, 0, 10);
         System.out.println("1. Création du triangle original :");
         System.out.println("   -> " + tOriginal.description());
-        
+
         // 2. Test Largeur / Hauteur
         System.out.println("\n2. Test Dimensions :");
         System.out.println("   Largeur (attendu 10.0) : " + tOriginal.largeur());
@@ -40,7 +45,7 @@ public class App {
         System.out.println("\n6. Test Couleur et SVG :");
         // Le triangle original doit être blanc
         System.out.println("   SVG Original (attendu white) :\n   " + tOriginal.enSVG());
-        
+
         // On colorie en rouge
         IForme tRouge = tOriginal.colorier("red");
         System.out.println("   SVG Rouge    (attendu red)   :\n   " + tRouge.enSVG());
@@ -50,5 +55,14 @@ public class App {
 
         System.out.println("\n=== ✅ FIN DES TESTS ===");
 
+        Groupe tableau = new Groupe();
+        tableau.ajouter(new Cercle(256, 256, 128));
+        tableau.ajouter(new Ligne(128, 128, 128, 256, 256, 128, 256, 256));
+        tableau.ajouter(new Polygone(128, 128, 128, 256, 256, 128, 256, 256));
+        tableau.ajouter(new Rectangle(256, 256, 256, 128));
+        tableau.ajouter(new Triangle(192, 128, 256, 128, 256, 256));
+        System.out.println(tableau.enSVG());
+
     }
+
 }
