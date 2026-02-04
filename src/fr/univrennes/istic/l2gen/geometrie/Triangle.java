@@ -55,10 +55,9 @@ public class Triangle implements IForme {
     @Override
     public IForme deplacer(double dx, double dy) {
         return new Triangle(
-            this.p1.plus(dx, dy),
-            this.p2.plus(dx, dy),
-            this.p3.plus(dx, dy)
-        );
+                this.p1.plus(dx, dy),
+                this.p2.plus(dx, dy),
+                this.p3.plus(dx, dy));
     }
 
     @Override
@@ -69,10 +68,9 @@ public class Triangle implements IForme {
     @Override
     public IForme redimensionner(double px, double py) {
         return new Triangle(
-            new Point(p1.x() * px, p1.y() * py),
-            new Point(p2.x() * px, p2.y() * py),
-            new Point(p3.x() * px, p3.y() * py)
-        );
+                new Point(p1.x() * px, p1.y() * py),
+                new Point(p2.x() * px, p2.y() * py),
+                new Point(p3.x() * px, p3.y() * py));
     }
 
     @Override
@@ -87,7 +85,7 @@ public class Triangle implements IForme {
     }
 
     @Override
-    public IForme colorier(String ... couleurs) {
+    public IForme colorier(String... couleurs) {
         return null;
     }
 }
