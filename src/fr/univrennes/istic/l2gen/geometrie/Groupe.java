@@ -153,8 +153,16 @@ public class Groupe implements IForme {
      */
     @Override
     public IForme colorier(String... couleurs) {
+        if (couleurs.length == 0)
+            return this;
+
+        int colorIndex = 0;
         for (IForme f : formes) {
-            f.colorier(couleurs);
+            // Applique la couleur courante à l'enfant
+            f.colorier(couleurs[colorIndex]);
+
+            // Passe à la couleur suivante, revient à 0 si on dépasse la fin du tableau
+            colorIndex = (colorIndex + 1) % couleurs.length;
         }
         return this;
     }
