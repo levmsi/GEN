@@ -15,9 +15,18 @@ public class Secteur implements IForme {
 
     @Override
     public String description(int indentation) {
-        String tab = "  ".repeat(indentation);
+        // On crée les espaces d'indentation (2 espaces par niveau)
+        String prefixe = "  ".repeat(indentation);
+
+        // On construit la chaîne EXACTE attendue par le test
+        // %d pour les entiers, %.1f pour une décimale
         return String.format("%sSecteur centre=%d,%d r=%.1f Angle=%.1f Arc=%.1f",
-                tab, (int) centre.x(), (int) centre.y(), rayon, this.angle, arc);
+                prefixe,
+                (int) centre.x(),
+                (int) centre.y(),
+                rayon,
+                angle,
+                arc);
     }
 
     @Override
