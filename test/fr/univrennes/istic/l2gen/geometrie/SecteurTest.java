@@ -30,11 +30,7 @@ public class SecteurTest {
         String desc = secteur.description(1);
 
         // On vérifie que la description contient les bonnes informations
-        assertTrue("Doit contenir le nom de la forme", desc.contains("Secteur"));
-        assertTrue("Doit contenir le rayon", desc.contains("r=128.0"));
-        assertTrue("Doit contenir l'angle", desc.contains("Angle=0.0"));
-        assertTrue("Doit contenir l'arc", desc.contains("Arc=60.0"));
-        assertTrue("Doit commencer par deux espaces (indentation=1)", desc.startsWith("  "));
+        assertEquals("  Secteur centre=256,256 r=128,0 Angle=0,0 Arc=60,0", desc);
     }
 
     @Test
