@@ -1,5 +1,8 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+
 import org.junit.Before;
 import org.junit.Test;
 
@@ -10,12 +13,15 @@ public class PolygoneTest {
     @Before
     public void setup() {
         // Initialisation avant chaque test [cite: 167, 170]
-        // Un carré en (10, 10) avec un côté de 50
-        p = new Polygone(10, 10, 50);
+        // Un Polygone en (10, 10) avec un côté de 50
+        p = new Polygone(10, 10, 15, 15, 20,20);
     }
 
     @Test
     public void testAjouterSommet() {
+        Point S = new Point(0, 0);
+        p.ajouterSommet(S);
+        assertTrue(p.getSommets().contains(S));
 
     }
 

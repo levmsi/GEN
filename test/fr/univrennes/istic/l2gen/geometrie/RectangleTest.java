@@ -63,19 +63,11 @@ public class RectangleTest {
 >>>>>>> 26aaf1dfca7ade13cf1eee0a2fbf38cc79596e4f
     }
 
-    @Test
+   @Test
     public void testDescription() {
-<<<<<<< HEAD
-        String desc = r.description(0);
-        assertTrue(desc.contains("Rectangle"));
-        assertTrue(desc.contains("Centre=100.0,100.0"));
-        assertTrue(desc.contains("L=50.0"));
-        assertTrue(desc.contains("H=20.0"));
-=======
         String res=rect.description(1);
         assertEquals("  Rectangle Centre=100.0,200.0 L=50.0 H=25.0 Couleur=white", res);
 
->>>>>>> 26aaf1dfca7ade13cf1eee0a2fbf38cc79596e4f
     }
 
     @Test
@@ -95,21 +87,9 @@ public class RectangleTest {
 
     @Test
     public void testEnSVG() {
-<<<<<<< HEAD
-        // Le SVG d'un rectangle utilise le coin supérieur gauche (x, y)
-        // Centre (100, 100), Largeur 50, Hauteur 20
-        // x = 100 - (50/2) = 75
-        // y = 100 - (20/2) = 90
-        String svg = r.enSVG();
-        assertTrue("Doit contenir la balise rect", svg.contains("<rect"));
-        assertTrue("Attribut x incorrect", svg.contains("x=\"75.0\""));
-        assertTrue("Attribut y incorrect", svg.contains("y=\"90.0\""));
-        assertTrue("Largeur incorrecte", svg.contains("width=\"50.0\""));
-        assertTrue("Hauteur incorrecte", svg.contains("height=\"20.0\""));
-=======
  
         String svg = rect.enSVG();
- 
+    
         assertTrue("Doit contenir la balise <rect>", svg.contains("<rect"));
         assertTrue("Doit contenir l'attribut x", svg.contains("x=\"75"));
         assertTrue("Doit contenir l'attribut y", svg.contains("y=\"187"));
@@ -155,12 +135,12 @@ public class RectangleTest {
         assertTrue(svg.contains("stroke=\"blue\""));
     }
 
+
     @Test
     public void testRedimensionner() {
         rect.redimensionner(80.0, 40.0);
         assertEquals(4000.0, rect.largeur(), 0.001);
         assertEquals(1000.0, rect.hauteur(), 0.001);
->>>>>>> 26aaf1dfca7ade13cf1eee0a2fbf38cc79596e4f
     }
 }
 

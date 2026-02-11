@@ -17,6 +17,7 @@ public class Rectangle implements IForme {
     private double hauteur;
     /** La couleur de remplissage du rectangle (par défaut "white"). */
     private String couleur = "white";
+    private String couleurTrait = "black";
 
     /**
      * Construit un nouveau Rectangle à partir de coordonnées et de dimensions.
@@ -99,13 +100,18 @@ public class Rectangle implements IForme {
      * @param couleurs La ou les couleurs à appliquer (ex: "red", "#FF0000").
      * @return L'instance courante du rectangle (this) pour permettre le chaînage (Fluent API).
      */
-    @Override
-    public IForme colorier(String... couleurs) {
-        if (couleurs.length > 0) {
-            this.couleur = couleurs[0];
-        }
-        return this;
+   @Override
+public IForme colorier(String... couleurs) {
+    if (couleurs.length > 0) {
+        this.couleur = couleurs[0];
     }
+   
+    if (couleurs.length > 1) {
+        this.couleurTrait = couleurs[1];
+    }
+  
+    return this;
+}
 
     /**
      * Déplace le rectangle selon un vecteur (dx, dy).
@@ -131,7 +137,7 @@ public class Rectangle implements IForme {
     @Override
     public IForme dupliquer() {
         Rectangle copie = new Rectangle(this.centre, this.largeur, this.hauteur);
-        copie.colorier(this.couleur); 
+        copie.colorier(this.couleur, this.couleurTrait); // On copie les deux couleurs
         return copie;
     }
 
@@ -143,14 +149,14 @@ public class Rectangle implements IForme {
      * @return Une chaîne contenant la balise SVG représentant le rectangle.
      */
     @Override
-    public String enSVG() {
-        double x = centre.x() - (largeur / 2);
-        double y = centre.y() - (hauteur / 2);
-        
-        return "<rect x=\"" + x + "\" y=\"" + y + 
-               "\" width=\"" + largeur + "\" height=\"" + hauteur + 
-               "\" fill=\"" + couleur + "\" stroke=\"black\"/>";
-    }
+public String enSVG() {
+    double x = centre.x() - (largeur / 2);
+    double y = centre.y() - (hauteur / 2);
+
+    return "<rect x=\"" + x + "\" y=\"" + y + 
+           "\" width=\"" + largeur + "\" height=\"" + hauteur + 
+           "\" fill=\"" + couleur + "\" stroke=\"" + couleurTrait + "\"/>";
+}
 
     /**
      * Redimensionne le rectangle en multipliant sa largeur et sa hauteur par des coefficients.
