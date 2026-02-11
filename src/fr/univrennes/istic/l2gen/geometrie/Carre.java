@@ -78,11 +78,15 @@ public class Carre implements IForme {
      */
     @Override
     public String enSVG() {
-        // Un carré en SVG peut s'écrire avec <rect> ou <polygon>
-        // Utilisons <rect> qui est plus simple pour un carré
+        // 1. On calcule les coordonnées du coin en haut à gauche
+        // On recule d'une demi-longueur de côté sur l'axe X et sur l'axe Y
+        double coinX = centre.x() - (cote / 2.0);
+        double coinY = centre.y() - (cote / 2.0);
+        
+        // 2. On génère la chaîne avec String.format (notez l'utilisation de coinX et coinY)
         return String.format(
                 "<rect x=\"%f\" y=\"%f\" width=\"%f\" height=\"%f\" fill=\"%s\" stroke=\"black\" />",
-                centre.x(), centre.y(), cote, cote, couleur);
+                coinX, coinY, cote, cote, couleur);
     }
 
     @Override

@@ -97,7 +97,7 @@ public class Polygone implements IForme {
     public Polygone(double... s) {
         this.points = new ArrayList<>();
         for (int i = 0; i < s.length; i += 2) {
-            this.points.add(new Point(i, i + 1));
+            this.points.add(new Point(s[i], s[i + 1]));
         }
     }
 
@@ -178,7 +178,7 @@ public class Polygone implements IForme {
     }
 
     /**
-     * [cite_start]Génère la représentation SVG du polygone[cite: 391].
+     * Génère la représentation SVG du polygone.
      * Format: <polygon points="x1 y1 x2 y2 ..." fill="white" stroke="black"/>
      * * @return Une chaîne de caractères contenant la balise SVG.
      */

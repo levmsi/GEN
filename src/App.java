@@ -63,11 +63,7 @@ public class App {
 
                 // System.out.println("=== DÉBUT DES TESTS DU CARRE ===\n");
 
-                // IForme monCarre = new Carre(10, 20, 30);
-
-                // System.out.println(monCarre.enSVG());
-
-                // System.out.println("\n=== ✅ FIN DES TESTS CARRE ===");
+                IForme monCarre = new Carre(10, 20, 30);
 
                 Groupe tableau = new Groupe();
                 tableau.ajouter(new Cercle(256, 256, 128));
@@ -75,6 +71,7 @@ public class App {
                 tableau.ajouter(new Polygone(128, 128, 128, 256, 256, 128, 256, 256));
                 tableau.ajouter(new Rectangle(256, 256, 256, 128));
                 tableau.ajouter(new Triangle(192, 128, 256, 128, 256, 256));
+                tableau.ajouter(monCarre);
 
                 System.out.println("--- Génération du fichier SVG Global ---");
 
@@ -87,7 +84,7 @@ public class App {
                                         + "</svg>";
 
                         // 3. On sauvegarde dans un fichier
-                        Path cheminFichier = Paths.get("ToutesLesFormes.svg");
+                        Path cheminFichier = Paths.get("Formes.svg");
                         Files.writeString(cheminFichier, contenuSvg);
 
                         System.out.println("✅ Fichier sauvegardé avec succès !");

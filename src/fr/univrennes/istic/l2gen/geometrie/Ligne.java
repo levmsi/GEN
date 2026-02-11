@@ -19,7 +19,7 @@ public class Ligne implements IForme {
     public Ligne(double... d) {
         this.ligne = new ArrayList<>();
         for (int i = 0; i < d.length; i += 2) {
-            Point p = new Point(d[i], d[i++]);
+            Point p = new Point(d[i], d[i + 1]);
             ligne.add(p);
         }
     }
