@@ -34,8 +34,8 @@ public class Secteur implements IForme {
 
     @Override
     public IForme deplacer(double dx, double dy) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deplacer'");
+         centre = new Point(centre.x() + dx, centre.y() + dy);
+        return this;
     }
 
     @Override
