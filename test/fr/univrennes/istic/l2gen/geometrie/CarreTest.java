@@ -1,5 +1,6 @@
-package fr.univrennes.istic.l2gen.geometrie;
+package test.fr.univrennes.istic.l2gen.geometrie;
 
+import fr.univrennes.istic.l2gen.geometrie.*;
 import org.junit.Test;
 import static org.junit.Assert.*;
 import org.junit.Before;
