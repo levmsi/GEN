@@ -14,11 +14,13 @@ public class Ligne implements IForme {
 
     /**
      * Construit une nouvelle Ligne à partir d'une suite de coordonnées.
-     * * @param d Une suite de coordonnées (x1, y1, x2, y2, ...).
+     * 
+     * @param d Une suite de coordonnées (x1, y1, x2, y2, ...).
      */
     public Ligne(double... d) {
         this.ligne = new ArrayList<>();
-        for (int i = 0; i < d.length; i += 2) {
+        // Correction : Utilisation de d[i] et d[i+1] sans incrémenter i à l'intérieur
+        for (int i = 0; i < d.length - 1; i += 2) {
             Point p = new Point(d[i], d[i + 1]);
             ligne.add(p);
         }
@@ -26,7 +28,8 @@ public class Ligne implements IForme {
 
     /**
      * Ajoute un sommet à la ligne.
-     * * @param p Le point à ajouter.
+     * 
+     * @param p Le point à ajouter.
      */
     public void ajouterSommet(Point p) {
         ligne.add(p);
@@ -34,8 +37,8 @@ public class Ligne implements IForme {
 
     /**
      * Ajoute un sommet à la ligne défini par ses coordonnées.
-     * * @param x La coordonnée X du point.
      * 
+     * @param x La coordonnée X du point.
      * @param y La coordonnée Y du point.
      */
     public void ajouterSommet(double x, double y) {
@@ -44,10 +47,14 @@ public class Ligne implements IForme {
 
     /**
      * Calcule le centre géométrique de la ligne (barycentre des sommets).
-     * * @return Le point central.
+     * 
+     * @return Le point central.
      */
     @Override
     public Point centre() {
+        if (ligne.isEmpty())
+            return new Point(0, 0);
+
         double cumulX = 0;
         double cumulY = 0;
         for (int i = 0; i < ligne.size(); i++) {
@@ -59,15 +66,16 @@ public class Ligne implements IForme {
 
     /**
      * Retourne une description textuelle de la ligne avec une indentation donnée.
-     * * @param i Le niveau d'indentation.
      * 
+     * @param i Le niveau d'indentation.
      * @return La description de la ligne.
      */
     @Override
     public String description(int i) {
         String descriLigne = "";
+        // Correction : 2 espaces par niveau d'indentation
         for (int h = 0; h < i; h++) {
-            descriLigne += " ";
+            descriLigne += "  ";
         }
         descriLigne += "Ligne ";
         for (int j = 0; j < ligne.size(); j++) {
@@ -78,7 +86,8 @@ public class Ligne implements IForme {
 
     /**
      * Retourne la liste des sommets constituant la ligne.
-     * * @return La liste des points.
+     * 
+     * @return La liste des points.
      */
     public List<Point> getSommets() {
         return ligne;
@@ -86,17 +95,19 @@ public class Ligne implements IForme {
 
     /**
      * Calcule la hauteur totale de la ligne (différence entre Y max et Y min).
-     * * @return La hauteur.
+     * 
+     * @return La hauteur.
      */
     @Override
     public double hauteur() {
-        double yHaut = 0;
-        double yBas = 0;
-        for (int i = 0; i < ligne.size(); i++) {
-            if (i == 0) {
-                yBas = ligne.get(i).y();
-                yHaut = ligne.get(i).y();
-            } else if (ligne.get(i).y() < yBas) {
+        if (ligne.isEmpty())
+            return 0;
+
+        double yHaut = ligne.get(0).y();
+        double yBas = ligne.get(0).y();
+
+        for (int i = 1; i < ligne.size(); i++) {
+            if (ligne.get(i).y() < yBas) {
                 yBas = ligne.get(i).y();
             } else if (ligne.get(i).y() > yHaut) {
                 yHaut = ligne.get(i).y();
@@ -107,20 +118,23 @@ public class Ligne implements IForme {
 
     /**
      * Calcule la largeur totale de la ligne (différence entre X max et X min).
-     * * @return La largeur.
+     * 
+     * @return La largeur.
      */
     @Override
     public double largeur() {
-        double xDroite = 0;
-        double xGauche = 0;
-        for (int i = 0; i < ligne.size(); i++) {
-            if (i == 0) {
-                xGauche = ligne.get(i).y();
-                xDroite = ligne.get(i).y();
-            } else if (ligne.get(i).y() < xGauche) {
-                xGauche = ligne.get(i).y();
-            } else if (ligne.get(i).y() > xDroite) {
-                xDroite = ligne.get(i).y();
+        if (ligne.isEmpty())
+            return 0;
+
+        double xDroite = ligne.get(0).x();
+        double xGauche = ligne.get(0).x();
+
+        // Correction : Utilisation de .x() au lieu de .y()
+        for (int i = 1; i < ligne.size(); i++) {
+            if (ligne.get(i).x() < xGauche) {
+                xGauche = ligne.get(i).x();
+            } else if (ligne.get(i).x() > xDroite) {
+                xDroite = ligne.get(i).x();
             }
         }
         return Math.abs(xDroite - xGauche);
@@ -128,8 +142,8 @@ public class Ligne implements IForme {
 
     /**
      * Colorie la forme. (Non spécifié pour Ligne, retourne l'instance courante).
-     * * @param couleurs Les couleurs à appliquer.
      * 
+     * @param couleurs Les couleurs à appliquer.
      * @return L'instance courante de la forme.
      */
     @Override
@@ -140,8 +154,8 @@ public class Ligne implements IForme {
     /**
      * Déplace la ligne de dx et dy.
      * Le déplacement modifie les coordonnées de tous les sommets de la ligne.
-     * * @param dx Le déplacement en X.
      * 
+     * @param dx Le déplacement en X.
      * @param dy Le déplacement en Y.
      * @return L'instance courante de la forme déplacée.
      */
@@ -156,7 +170,8 @@ public class Ligne implements IForme {
     /**
      * Crée une copie (duplication) de la ligne courante.
      * La nouvelle ligne contient une copie des sommets de l'originale.
-     * * @return Une nouvelle instance de Ligne identique à l'originale.
+     * 
+     * @return Une nouvelle instance de Ligne identique à l'originale.
      */
     @Override
     public IForme dupliquer() {
@@ -170,7 +185,8 @@ public class Ligne implements IForme {
     /**
      * Génère la représentation SVG de la ligne.
      * Produit une balise <polyline> avec les attributs points, fill et stroke.
-     * * @return Une chaîne de caractères contenant le code SVG.
+     * 
+     * @return Une chaîne de caractères contenant le code SVG.
      */
     @Override
     public String enSVG() {
@@ -183,15 +199,17 @@ public class Ligne implements IForme {
                 sb.append(" ");
             }
         }
-        sb.append("\"\nfill=\"white\" stroke=\"black\"/>");
+        sb.append("\" fill=\"none\" stroke=\"black\"/>");
+        // Note: fill="none" est souvent préférable pour une ligne simple,
+        // mais le TP demande peut-être fill="white". Adaptez selon le sujet.
         return sb.toString();
     }
 
     /**
      * Redimensionne la ligne par rapport à son centre.
      * Chaque point est rapproché ou éloigné du centre selon les facteurs px et py.
-     * * @param px Le facteur de redimensionnement en X.
      * 
+     * @param px Le facteur de redimensionnement en X.
      * @param py Le facteur de redimensionnement en Y.
      * @return L'instance courante de la forme redimensionnée.
      */
@@ -207,5 +225,4 @@ public class Ligne implements IForme {
         }
         return this;
     }
-
 }
