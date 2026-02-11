@@ -29,11 +29,10 @@ public class RectangleTest {
         assertEquals(190.0, rect.centre().y(), 0.001);
     }
 
-    @Test
+   @Test
     public void testDescription() {
-        String res=rect.description(1);
+        String res = rect.description(1);
         assertEquals("  Rectangle Centre=100.0,200.0 L=50.0 H=25.0 Couleur=white", res);
-
     }
 
     @Test
@@ -46,9 +45,9 @@ public class RectangleTest {
 
     @Test
     public void testEnSVG() {
- 
+    
         String svg = rect.enSVG();
- 
+    
         assertTrue("Doit contenir la balise <rect>", svg.contains("<rect"));
         assertTrue("Doit contenir l'attribut x", svg.contains("x=\"75"));
         assertTrue("Doit contenir l'attribut y", svg.contains("y=\"187"));
@@ -79,11 +78,14 @@ public class RectangleTest {
         assertTrue(svg.contains("stroke=\"blue\""));
     }
 
+
     @Test
     public void testRedimensionner() {
-        rect.redimensionner(80.0, 40.0);
-        assertEquals(4000.0, rect.largeur(), 0.001);
-        assertEquals(1000.0, rect.hauteur(), 0.001);
+   
+        rect.redimensionner(1.6, 1.6); 
+    
+        assertEquals(80.0, rect.largeur(), 0.001);
+        assertEquals(40.0, rect.hauteur(), 0.001);
     }
 }
 
