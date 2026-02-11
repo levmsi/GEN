@@ -3,6 +3,7 @@ package fr.univrennes.istic.l2gen.geometrie;
 public class Secteur implements IForme {
     private Point centre;
     private double rayon;
+    private String couleur = "black";
     private double angle;
     private double arc;
     private String couleur = "white";
@@ -32,8 +33,7 @@ public class Secteur implements IForme {
 
     @Override
     public Point centre() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'centre'");
+        return new Point(centre.x(), centre.y());
     }
 
     @Override
@@ -44,14 +44,15 @@ public class Secteur implements IForme {
 
     @Override
     public IForme deplacer(double dx, double dy) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'deplacer'");
+         centre = new Point(centre.x() + dx, centre.y() + dy);
+        return this;
     }
 
     @Override
     public IForme dupliquer() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dupliquer'");
+        Secteur copie = new Secteur(centre.x(), centre.y(), rayon, angle, arc);
+        copie.colorier(this.couleur);
+        return copie;
     }
 
     @Override
@@ -84,8 +85,7 @@ public class Secteur implements IForme {
 
     @Override
     public double largeur() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'largeur'");
+        return Math.max(rayon, (2 *  Math.PI * rayon) * angle / 360 );
     }
 
     @Override
