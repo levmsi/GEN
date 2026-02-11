@@ -9,7 +9,7 @@ public interface IForme {
 
     public String description(int n);
 
-    public IForme dupliquer() throws Exception;
+    public IForme dupliquer();
 
     public String enSVG();
 
