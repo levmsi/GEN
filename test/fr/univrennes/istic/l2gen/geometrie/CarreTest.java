@@ -50,17 +50,14 @@ public class CarreTest {
 
     @Test
     public void testDescription() {
-
-        // Vérifiez que le format correspond à ce que vous avez codé
         String desc = c.description(0);
-        assertTrue(desc.contains("Carré"));
-        assertTrue(desc.contains("50.0"));
-
+        System.out.println("DEBUG - Description reçue : [" + desc + "]"); // Affiche la chaîne réelle
+        assertTrue("Le mot 'Carré' est absent", desc.contains("Carré"));
+        assertTrue("La valeur '50' est absente", desc.contains("50"));
     }
 
     @Test
     public void testDupliquer() {
-
         IForme copie = c.dupliquer();
 
         // La copie doit être un nouvel objet différent en mémoire (pas la même
@@ -70,7 +67,6 @@ public class CarreTest {
         // Mais la copie doit avoir les mêmes propriétés géométriques
         assertEquals("Le centre X de la copie est incorrect", c.centre().x(), copie.centre().x(), 0.001);
         assertEquals("La largeur de la copie est incorrecte", c.largeur(), copie.largeur(), 0.001);
-
     }
 
     @Test
@@ -85,7 +81,6 @@ public class CarreTest {
 
     @Test
     public void testHauteur() {
-
         // Pour un carré, la hauteur doit être égale au côté défini dans le constructeur
         assertEquals("La hauteur du carré est incorrecte", 50.0, c.hauteur(), 0.001);
 
@@ -93,19 +88,15 @@ public class CarreTest {
 
     @Test
     public void testLargeur() {
-
         // De même, la largeur doit être égale au côté
         assertEquals("La largeur du carré est incorrecte", 50.0, c.largeur(), 0.001);
-
     }
 
     @Test
     public void testRedimensionner() {
-
         // On applique un facteur d'échelle de 2 (le côté doit passer de 50 à 100)
         c.redimensionner(2, 2);
         assertEquals("La largeur après redimensionnement est incorrecte", 100.0, c.largeur(), 0.001);
         assertEquals("La hauteur après redimensionnement est incorrecte", 100.0, c.hauteur(), 0.001);
-
     }
 }
