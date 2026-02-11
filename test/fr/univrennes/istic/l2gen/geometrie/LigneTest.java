@@ -1,6 +1,7 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
-import fr.univrennes.istic.l2gen.geometrie.*;
+import static org.junit.Assert.*;
+import org.junit.Before;
 import org.junit.Test;
 import java.util.List;
 
@@ -112,5 +113,4 @@ public class LigneTest {
         // Vérifie au moins une coordonnée
         assertTrue(svg.contains("10.0"));
     }
-
 }
