@@ -90,8 +90,7 @@ public class Secteur implements IForme {
 
     @Override
     public IForme redimensionner(double px, double py) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'redimensionner'");
+        this.deplacer(this.centre.x()*px, this.centre.y()*py);
     }
 
 }
