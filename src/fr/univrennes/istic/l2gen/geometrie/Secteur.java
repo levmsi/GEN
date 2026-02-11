@@ -1,7 +1,6 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
-public class Secteur implements IForme
-{
+public class Secteur implements IForme {
     private Point centre;
     private double rayon;
     private double angle;
@@ -17,8 +16,56 @@ public class Secteur implements IForme
     @Override
     public String description(int indentation) {
         String tab = "  ".repeat(indentation);
-        return String.format("%sSecteur centre=%d,%d r=%.1f Angle=%.1f Arc=%.1f", 
-        tab, (int)centre.x(), (int)centre.y(), rayon, angle, arc);
-}
+        return String.format("%sSecteur centre=%d,%d r=%.1f Angle=%.1f Arc=%.1f",
+                tab, (int) centre.x(), (int) centre.y(), rayon, this.angle, arc);
+    }
+
+    @Override
+    public Point centre() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'centre'");
+    }
+
+    @Override
+    public IForme colorier(String... couleurs) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'colorier'");
+    }
+
+    @Override
+    public IForme deplacer(double dx, double dy) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'deplacer'");
+    }
+
+    @Override
+    public IForme dupliquer() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'dupliquer'");
+    }
+
+    @Override
+    public String enSVG() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'enSVG'");
+    }
+
+    @Override
+    public double hauteur() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'hauteur'");
+    }
+
+    @Override
+    public double largeur() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'largeur'");
+    }
+
+    @Override
+    public IForme redimensionner(double px, double py) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'redimensionner'");
+    }
 
 }
