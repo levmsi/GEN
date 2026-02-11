@@ -206,10 +206,13 @@ public class Groupe implements IForme {
     public String enSVG() {
         StringBuilder sb = new StringBuilder();
         sb.append("<g>\n");
-        for (IForme f : formes) {
-            sb.append(f.enSVG()).append("\n");
+        
+        for (IForme f : this.formes) {
+            sb.append("  ").append(f.enSVG()).append("\n");
         }
+        
         sb.append("</g>");
+        
         return sb.toString();
     }
 
