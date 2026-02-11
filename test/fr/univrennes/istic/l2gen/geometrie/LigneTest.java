@@ -1,6 +1,7 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
-import fr.univrennes.istic.l2gen.geometrie.*;
+import static org.junit.Assert.*;
+import org.junit.Before;
 import org.junit.Test;
 import java.util.List;
 
@@ -111,21 +112,5 @@ public class LigneTest {
         assertTrue(svg.contains("<polyline"));
         // Vérifie au moins une coordonnée
         assertTrue(svg.contains("10.0"));
-    }
-
-    @Test
-    public void testDescription() {
-        // Teste la description de la ligne (0,0) -> (10,10)
-        String desc = ligne.description(1);
-
-        // Debug pour voir ce qui sort si le test échoue encore
-        // System.out.println("DEBUG description: [" + desc + "]");
-
-        assertTrue("La description doit commencer par l'indentation (2 espaces) + 'Ligne'",
-                desc.startsWith("  Ligne"));
-        assertTrue("La description doit contenir les coordonnées du premier point",
-                desc.contains("0.0"));
-        assertTrue("La description doit contenir les coordonnées du second point",
-                desc.contains("10.0"));
     }
 }

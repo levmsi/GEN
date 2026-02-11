@@ -73,9 +73,8 @@ public class Ligne implements IForme {
     @Override
     public String description(int i) {
         String descriLigne = "";
-        // Correction : 2 espaces par niveau d'indentation
         for (int h = 0; h < i; h++) {
-            descriLigne += "  ";
+            descriLigne += " ";
         }
         descriLigne += "Ligne ";
         for (int j = 0; j < ligne.size(); j++) {
