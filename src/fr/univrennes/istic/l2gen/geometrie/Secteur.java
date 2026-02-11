@@ -5,6 +5,7 @@ public class Secteur implements IForme {
     private double rayon;
     private double angle;
     private double arc;
+    private String couleur = "white";
 
     public Secteur(double x, double y, double rayon, double angleDebut, double arc) {
         this.centre = new Point(x, y);
@@ -55,8 +56,24 @@ public class Secteur implements IForme {
 
     @Override
     public String enSVG() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'enSVG'");
+        double cx = centre.x();
+        double cy = centre.y();
+
+        // Calcul des coordonnées du premier point (angle de départ)
+        double x1 = cx + rayon * Math.cos(Math.toRadians(angle));
+        double y1 = cy + rayon * Math.sin(Math.toRadians(angle));
+
+        // Calcul des coordonnées du deuxième point (angle + arc)
+        double x2 = cx + rayon * Math.cos(Math.toRadians(angle + arc));
+        double y2 = cy + rayon * Math.sin(Math.toRadians(angle + arc));
+
+        // Déterminer si l'arc est supérieur à 180 degrés (large-arc-flag)
+        int largeArcFlag = (arc > 180) ? 1 : 0;
+
+        // Construction de la chaîne SVG
+        return String.format(
+                "<path d=\"M %.1f %.1f L %.1f %.1f A %.1f %.1f 0 %d 1 %.1f %.1f Z\" fill=\"%s\" stroke=\"black\" />",
+                cx, cy, x1, y1, rayon, rayon, largeArcFlag, x2, y2, couleur);
     }
 
     @Override
