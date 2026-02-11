@@ -93,8 +93,12 @@ public class Polygone implements IForme {
      * Note: La logique interne fournie utilise les indices pour créer les points.
      * * @param s Une suite de valeurs (non utilisées directement pour les
      * coordonnées dans l'implémentation actuelle).
+     * @throws Exception 
      */
-    public Polygone(double... s) {
+    public Polygone(double... s) throws Exception {
+        if (s.length % 2 == 1 && s.length != 0) {
+            throw new IllegalArgumentException("il doit y avoir un x et un y");
+        }
         this.points = new ArrayList<>();
         for (int i = 0; i < s.length; i += 2) {
             this.points.add(new Point(s[i], s[i + 1]));
@@ -157,9 +161,10 @@ public class Polygone implements IForme {
     /**
      * [cite_start]Crée une copie profonde du polygone[cite: 338].
      * * @return Une nouvelle instance de Polygone identique à l'original.
+     * @throws Exception 
      */
     @Override
-    public IForme dupliquer() {
+    public IForme dupliquer() throws Exception {
         Polygone copie = new Polygone();
         // On vide la liste potentiellement créée par le constructeur par défaut si
         // nécessaire,
