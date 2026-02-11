@@ -59,8 +59,7 @@ public class Secteur implements IForme {
 
     @Override
     public double largeur() {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'largeur'");
+        return Math.max(rayon, (2 *  Math.PI * rayon) * angle / 360 );
     }
 
     @Override
