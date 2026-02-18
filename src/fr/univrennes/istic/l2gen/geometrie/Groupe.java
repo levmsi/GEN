@@ -230,4 +230,18 @@ public class Groupe implements IForme {
         }
         return this;
     }
+
+        /**
+        * Tourne toutes les formes du groupe d'un angle donné.
+        * 
+        * @param angle L'angle de rotation en degrés.
+        * @return L'instance courante du groupe.
+        */
+    @Override
+    public IForme tourner(int angle) {
+        for (IForme f : formes) {
+            f.tourner(angle);
+        }
+        return this;
+    }
 }

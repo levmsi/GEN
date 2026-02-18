@@ -93,4 +93,19 @@ public class TriangleTest {
         // Mais avec le même contenu SVG
         assertEquals("Le SVG de la copie doit être identique", t.enSVG(), copie.enSVG());
     }
+
+    @Test
+    public void testAligner() {
+        IForme tAligned = t.aligner(IForme.Alignement.GAUCHE, 20);
+        assertEquals(20.0, tAligned.centre().x(), 0.001);
+        
+        assertEquals(10.0 / 3.0, t.centre().x(), 0.001);
+    }
+    
+    @Test 
+    public void testTourner() {
+        assertEquals("Triangle 0.0,0.0 10.0,0.0 0.0,10.0, angle=0", t.description());
+        t.tourner(20);
+        assertEquals("Triangle 0.0,0.0 10.0,0.0 0.0,10.0, angle=20", t.description());
+    }
 }

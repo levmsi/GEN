@@ -227,4 +227,25 @@ public class Polygone implements IForme {
         }
         return this;
     }
+
+        /**
+        * [cite_start]Tourne le polygone d'un angle donné autour de son centre[cite:
+        * 338].
+        * * @param angle L'angle de rotation en degrés.
+        * @return L'instance courante du polygone tourné.
+        */
+    @Override
+    public IForme tourner(int angle) {
+        Point centre = this.centre();
+        double rad = Math.toRadians(angle);
+        for (int i = 0; i < points.size(); i++) {
+            Point p = points.get(i);
+            double x = p.x() - centre.x();
+            double y = p.y() - centre.y();
+            double newX = x * Math.cos(rad) - y * Math.sin(rad);
+            double newY = x * Math.sin(rad) + y * Math.cos(rad);
+            points.set(i, new Point(newX + centre.x(), newY + centre.y()));
+        }
+        return this;
+    }
 }

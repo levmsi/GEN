@@ -81,5 +81,10 @@ private Rectangle rect;
         assertEquals(80.0, rect.largeur(), 0.001);
         assertEquals(40.0, rect.hauteur(), 0.001);
     }
-}
 
+    @Test
+    public void testAligner() {
+        rect.aligner(IForme.Alignement.GAUCHE, 0);
+        assertEquals(0.0, rect.centre().x(), 0.001);
+    }
+}

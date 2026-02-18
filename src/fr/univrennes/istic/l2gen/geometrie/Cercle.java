@@ -158,4 +158,20 @@ public class Cercle implements IForme {
     public String enSVG() {
         return "<circle cx=\"" + centre.x() + "\" cy=\"" + centre.y() + "\" r=\"" + rayon + "\" fill=\"" + couleur + "\" />";
     }
+    
+     /**
+     * Tourne le cercle d'un angle donné.
+     * <p>
+     * Comme un cercle est symétrique, la rotation n'affecte pas sa forme ou son apparence.
+     * Par conséquent, cette méthode ne modifie pas le cercle et retourne simplement l'instance courante.
+     * </p>
+     *
+     * @param angle L'angle de rotation en degrés (non utilisé pour un cercle).
+     * @return L'instance courante du cercle (inchangée).
+     */
+    @Override
+    public IForme tourner(int angle) {
+        return this;
+    }
+
 }

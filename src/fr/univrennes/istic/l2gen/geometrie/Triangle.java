@@ -16,6 +16,8 @@ public class Triangle implements IForme {
     /** La couleur de remplissage du triangle (par défaut "white"). */
     private String couleur;
 
+    private int angle = 0;
+
     /**
      * Construit un nouveau Triangle à partir de trois objets Point existants.
      *
@@ -86,7 +88,7 @@ public class Triangle implements IForme {
         for (int i = 0; i < indentation; i++) {
             spaces += "  ";
         }
-        return spaces + "Triangle " + p1.x() + "," + p1.y() + " " + p2.x() + "," + p2.y() + " " + p3.x() + "," + p3.y();
+        return spaces + "Triangle " + p1.x() + "," + p1.y() + " " + p2.x() + "," + p2.y() + " " + p3.x() + "," + p3.y() + ", angle=" + this.angle;
     }
 
     /**
@@ -180,6 +182,9 @@ public class Triangle implements IForme {
         sb.append(p1.x()).append(" ").append(p1.y()).append(" ");
         sb.append(p2.x()).append(" ").append(p2.y()).append(" ");
         sb.append(p3.x()).append(" ").append(p3.y());
+        if(this.angle != 0) {
+            sb.append("transform=rotate(" + this.angle + ")");
+        }
         sb.append("\" fill=\"" + this.couleur + "\" stroke=\"black\"/>");
         return sb.toString();
     }
@@ -199,4 +204,11 @@ public class Triangle implements IForme {
         // On retourne un nouveau triangle identique géométriquement, mais avec la nouvelle couleur
         return new Triangle(this.p1, this.p2, this.p3, nouvelleCouleur);
     }
+
+    @Override 
+    public IForme tourner(int angle) {
+        this.angle = angle;
+        return this;
+    }
+
 }

@@ -90,4 +90,10 @@ public class PolygoneTest {
     public void testRedimensionner() {
 
     }
+
+    @Test
+    public void testAligner() {
+        p.aligner(IForme.Alignement.DROITE, 100);
+        assertEquals(100.0, p.centre().x(), 0.001);
+    }
 }

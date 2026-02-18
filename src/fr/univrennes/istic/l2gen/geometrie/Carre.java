@@ -118,8 +118,15 @@ public class Carre implements IForme {
     }
 
     @Override
+<<<<<<< HEAD
     public IForme tourner(int angle) {
     this.angle = (this.angle + angle) % 360; // On cumule les rotations
     return this; // API Fluent
     }
+=======
+    public IForme tourner(int angle) {  
+        return this;
+    }
+
+>>>>>>> e4f93b9843e4f1dec1285ee3467c5c5e7c89546c
 }

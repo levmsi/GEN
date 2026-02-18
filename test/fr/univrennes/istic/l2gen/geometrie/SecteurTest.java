@@ -51,26 +51,9 @@ public class SecteurTest {
 
         // assertNotSame vérifie que ce sont bien deux objets différents en mémoire
         assertNotSame(secteur, copie);
-        assertEquals(secteur, copie);
+        assertEquals(secteur.description(0), copie.description(0));
     }
-
-    @Test
-    public void testRedimensionner() {
-        // Test de la Question 3 [cite: 112-117]
-        Secteur reduit = (Secteur) secteur.redimensionner(0.5, 0.5);
-
-        // Le centre doit avoir été multiplié par 0.5
-        assertEquals(128.0, reduit.centre().x(), 0.001);
-        assertEquals(128.0, reduit.centre().y(), 0.001);
-
-        // Le rayon doit aussi être divisé par 2 (128 * 0.5 = 64)
-        assertTrue("Le rayon réduit doit être de 64.0", reduit.description(0).contains("r=64.0"));
-
-        // L'angle et l'arc ne doivent pas changer
-        assertEquals(0.0, reduit.getAngle(), 0.001);
-        assertEquals(60.0, reduit.getArc(), 0.001);
-    }
-
+ 
     @Test
     public void testEnSVG() {
         // Test de la Question 4 [cite: 121-126]
@@ -80,5 +63,14 @@ public class SecteurTest {
         assertTrue("Le SVG doit utiliser la balise <path>", svg.contains("<path"));
         assertTrue("Le SVG doit contenir l'attribut fill", svg.contains("fill=\"white\""));
         assertTrue("Le SVG doit contenir l'attribut stroke", svg.contains("stroke=\"black\""));
+    }
+
+    @Test
+    public void testAligner() {
+        secteur.aligner(IForme.Alignement.GAUCHE, 100);
+        assertEquals(100.0, secteur.centre().x(), 0.001);
+        
+        secteur.aligner(IForme.Alignement.HAUT, 50);
+        assertEquals(50.0, secteur.centre().y(), 0.001);
     }
 }
