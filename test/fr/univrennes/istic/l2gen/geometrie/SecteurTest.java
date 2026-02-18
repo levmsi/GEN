@@ -50,8 +50,8 @@ public class SecteurTest {
         IForme copie = secteur.dupliquer();
 
         // assertNotSame vérifie que ce sont bien deux objets différents en mémoire
-        assertNotSame("Dupliquer doit créer une nouvelle instance", secteur, copie);
-        assertEquals("La copie doit avoir le même X", secteur.centre().x(), copie.centre().x(), 0.001);
+        assertNotSame(secteur, copie);
+        assertEquals(secteur, copie);
     }
 
     @Test

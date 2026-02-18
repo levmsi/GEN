@@ -164,8 +164,19 @@ public class Polygone implements IForme {
      * @throws Exception 
      */
     @Override
-    public IForme dupliquer() throws Exception {
-        Polygone copie = new Polygone();
+    public IForme dupliquer() {
+        Polygone copie;
+        try {
+            copie = new Polygone();
+            copie.points.clear();
+        for (Point p : this.points) {
+            copie.ajouterSommet(new Point(p.x(), p.y()));
+        }
+        return copie;
+        } catch (Exception e) {
+            // TODO Auto-generated catch block
+            e.printStackTrace();
+        }
         // On vide la liste potentiellement créée par le constructeur par défaut si
         // nécessaire,
         // ou on utilise un constructeur vide s'il existait. Ici on réutilise la logique
@@ -175,11 +186,7 @@ public class Polygone implements IForme {
         // Vu le constructeur existant, on va assumer qu'on peut manipuler la liste
         // directement ou créer une nouvelle instance propre.
         // Pour rester simple et sûr :
-        copie.points.clear();
-        for (Point p : this.points) {
-            copie.ajouterSommet(new Point(p.x(), p.y()));
-        }
-        return copie;
+        return null;
     }
 
     /**

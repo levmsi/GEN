@@ -4,6 +4,7 @@ public class Carre implements IForme {
     private Point centre;
     private double cote;
     private String couleur = "white";
+    private int angle = 0;
 
     public Carre(double x, double y, String cote) {
 
@@ -82,17 +83,23 @@ public class Carre implements IForme {
         // On recule d'une demi-longueur de côté sur l'axe X et sur l'axe Y
         double coinX = centre.x() - (cote / 2.0);
         double coinY = centre.y() - (cote / 2.0);
-        
+
+        // On n'ajoute la rotation que si l'angle est différent de 0
+    String transformation = "";
+    if (this.angle != 0) {
+        transformation = String.format(" transform=\"rotate(%d, %.1f, %.1f)\"",
+        this.angle, centre.x(), centre.y());
+    }
         // 2. On génère la chaîne avec String.format (notez l'utilisation de coinX et coinY)
         return String.format(
                 "<rect x=\"%f\" y=\"%f\" width=\"%f\" height=\"%f\" fill=\"%s\" stroke=\"black\" />",
-                coinX, coinY, cote, cote, couleur);
+                coinX, coinY, cote, cote, couleur, transformation);
     }
 
     @Override
     public String description(int indentation) {
         String margin = "  ".repeat(indentation);
-        return String.format("%sCarré (x=%f, y=%f) côté=%f", margin, centre.x(), centre.y(), cote);
+        return String.format("%sCarré (x=%f, y=%f) côté=%f angle=%d", margin, centre.x(), centre.y(), cote, this.angle );
     }
 
     @Override
@@ -108,5 +115,11 @@ public class Carre implements IForme {
     @Override
     public double largeur() {
         return cote;
+    }
+
+    @Override
+    public IForme tourner(int angle) {
+    this.angle = (this.angle + angle) % 360; // On cumule les rotations
+    return this; // API Fluent
     }
 }

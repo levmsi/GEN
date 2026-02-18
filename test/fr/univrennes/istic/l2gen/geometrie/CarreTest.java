@@ -99,4 +99,15 @@ public class CarreTest {
         assertEquals("La largeur après redimensionnement est incorrecte", 100.0, c.largeur(), 0.001);
         assertEquals("La hauteur après redimensionnement est incorrecte", 100.0, c.hauteur(), 0.001);
     }
+
+    @Test
+public void testTourner() {
+    // 1. On tourne le carré de 45 degrés
+    c.tourner(45);
+    
+    // 2. On vérifie l'Oracle via la méthode description()
+    // Le sujet précise que "angle=xxx" doit apparaître
+    String desc = c.description(0);
+    assertTrue("La description devrait contenir 'angle=45'", desc.contains("angle=45"));
+}
 }
