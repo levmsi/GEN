@@ -53,7 +53,7 @@ public class Secteur implements IForme {
     @Override
     public IForme dupliquer() {
         Secteur copie = new Secteur(centre.x(), centre.y(), rayon, angle, arc);
-        copie.colorier(this.couleur);
+ 
         return copie;
     }
 

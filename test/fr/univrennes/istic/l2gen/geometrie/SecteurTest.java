@@ -51,7 +51,7 @@ public class SecteurTest {
 
         // assertNotSame vérifie que ce sont bien deux objets différents en mémoire
         assertNotSame(secteur, copie);
-        assertEquals(secteur, copie);
+        assertEquals(secteur.description(0), copie.description(0));
     }
  
     @Test
