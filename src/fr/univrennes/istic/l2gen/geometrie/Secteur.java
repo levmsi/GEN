@@ -87,11 +87,7 @@ public class Secteur implements IForme {
 
     @Override
     public double largeur() {
-<<<<<<< HEAD
-        return Math.max(rayon, (2 * Math.PI * rayon) * angle / 360);
-=======
         return rayon * 2;
->>>>>>> e4f93b9843e4f1dec1285ee3467c5c5e7c89546c
     }
 
     @Override

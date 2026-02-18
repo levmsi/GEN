@@ -84,7 +84,7 @@ private Rectangle rect;
 
     @Test
     public void testAligner() {
-        rect.aligner(IForme.Alignement.GAUCHE, 0);
+        rect.aligner(Alignement.GAUCHE, 0);
         assertEquals(0.0, rect.centre().x(), 0.001);
     }
 }

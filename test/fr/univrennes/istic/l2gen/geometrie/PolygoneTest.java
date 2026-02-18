@@ -93,7 +93,7 @@ public class PolygoneTest {
 
     @Test
     public void testAligner() {
-        p.aligner(IForme.Alignement.DROITE, 100);
+        p.aligner(Alignement.DROITE, 100);
         assertEquals(100.0, p.centre().x(), 0.001);
     }
 }

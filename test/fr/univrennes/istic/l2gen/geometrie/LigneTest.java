@@ -131,7 +131,7 @@ public class LigneTest {
 
     @Test
     public void testAligner() {
-        ligne.aligner(IForme.Alignement.HAUT, 10);
+        ligne.aligner(Alignement.HAUT, 10);
         assertEquals(10.0, ligne.centre().y(), 0.001);
     }
 }
