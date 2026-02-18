@@ -11,6 +11,7 @@ import java.util.ArrayList;
  */
 public class Ligne implements IForme {
     private List<Point> ligne;
+    private int angle = 0;
 
     /**
      * Construit une nouvelle Ligne à partir d'une suite de coordonnées.
@@ -80,6 +81,7 @@ public class Ligne implements IForme {
         for (int j = 0; j < ligne.size(); j++) {
             descriLigne += ligne.get(j).toString() + " ";
         }
+        descriLigne += "Angle=" + this.angle;
         return descriLigne;
     }
 
@@ -225,10 +227,29 @@ public class Ligne implements IForme {
         return this;
     }
 
+    /**
+     * Applique une rotation à la ligne.
+     * Cette méthode met à jour l'attribut angle de la forme en y ajoutant la valeur
+     * passée en paramètre.
+     * Concrètement, cela modifie la description de la forme pour inclure
+     * "Angle=xxx".
+     *
+     * @param angle L'angle de rotation en degrés à ajouter à l'angle courant.
+     * @return L'instance courante de la Ligne (this) pour permettre le chaînage
+     *         d'instructions.
+     */
     @Override
     public IForme tourner(int angle) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'tourner'");
+        this.angle += angle;
+        return this;
     }
 
+    /**
+     * Récupère l'angle de rotation actuel de la forme.
+     * 
+     * @return L'angle en degrés.
+     */
+    public int getAngle() {
+        return this.angle;
+    }
 }
