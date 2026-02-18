@@ -99,4 +99,10 @@ public class CarreTest {
         assertEquals("La largeur après redimensionnement est incorrecte", 100.0, c.largeur(), 0.001);
         assertEquals("La hauteur après redimensionnement est incorrecte", 100.0, c.hauteur(), 0.001);
     }
+
+    @Test
+    public void testAligner() {
+        c.aligner(IForme.Alignement.DROITE, 100);
+        assertEquals(100.0, c.centre().x(), 0.001);
+    }
 }

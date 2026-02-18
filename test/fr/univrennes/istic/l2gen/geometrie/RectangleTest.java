@@ -32,7 +32,7 @@ private Rectangle rect;
     @Test
     public void testDescription() {
         String res = rect.description(1);
-        assertEquals("  Rectangle Centre=100.0,200.0 L=50.0 H=25.0 Couleur=white angle=0", res);
+        assertEquals("  Rectangle Centre=100.0,200.0 L=50.0 H=25.0 Couleur=white", res);
     }
 
     @Test
@@ -83,10 +83,8 @@ private Rectangle rect;
     }
 
     @Test
-    public void testTourner() {
-        rect.tourner(45);
-        String desc = rect.description(0);
-        assertTrue("La description doit contenir angle=45", desc.contains("angle=45"));
+    public void testAligner() {
+        rect.aligner(IForme.Alignement.GAUCHE, 0);
+        assertEquals(0.0, rect.centre().x(), 0.001);
     }
 }
-

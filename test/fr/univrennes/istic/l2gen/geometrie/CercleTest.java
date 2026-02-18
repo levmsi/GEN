@@ -100,4 +100,10 @@ public class CercleTest {
         // J'assume ici que redimensionner prend (largeur, hauteur) et ajuste le diamètre.
         assertEquals("Le rayon après redimensionnement est incorrect", 40.0, c.largeur(), 0.001);
     }
+
+    @Test
+    public void testAligner() {
+        c.aligner(IForme.Alignement.BAS, 20);
+        assertEquals(20.0, c.centre().y(), 0.001);
+    }
 }
