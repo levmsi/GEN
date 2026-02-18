@@ -19,6 +19,8 @@ public class Rectangle implements IForme {
     private String couleur = "white";
     private String couleurTrait = "black";
 
+    private int angle = 0;
+
     /**
      * Construit un nouveau Rectangle à partir de coordonnées et de dimensions.
      *
@@ -60,7 +62,7 @@ public class Rectangle implements IForme {
             espaces += "  ";
         }
         return espaces + "Rectangle Centre=" + centre.x() + "," + centre.y() 
-               + " L=" + largeur + " H=" + hauteur + " Couleur=" + couleur;
+       + " L=" + largeur + " H=" + hauteur + " Couleur=" + couleur + " angle=" + this.angle;
     }
 
     /**
@@ -137,7 +139,8 @@ public IForme colorier(String... couleurs) {
     @Override
     public IForme dupliquer() {
         Rectangle copie = new Rectangle(this.centre, this.largeur, this.hauteur);
-        copie.colorier(this.couleur, this.couleurTrait); // On copie les deux couleurs
+        copie.colorier(this.couleur, this.couleurTrait);
+        copie.tourner(this.angle);
         return copie;
     }
 
@@ -148,15 +151,18 @@ public IForme colorier(String... couleurs) {
      *
      * @return Une chaîne contenant la balise SVG représentant le rectangle.
      */
+    
     @Override
-public String enSVG() {
-    double x = centre.x() - (largeur / 2);
-    double y = centre.y() - (hauteur / 2);
+    public String enSVG() {
+        double x = centre.x() - (largeur / 2);
+        double y = centre.y() - (hauteur / 2);
 
-    return "<rect x=\"" + x + "\" y=\"" + y + 
-           "\" width=\"" + largeur + "\" height=\"" + hauteur + 
-           "\" fill=\"" + couleur + "\" stroke=\"" + couleurTrait + "\"/>";
-}
+        String transform = (this.angle != 0) ? " transform=\"rotate(" + this.angle + ")\"" : "";
+
+        return "<rect x=\"" + x + "\" y=\"" + y + 
+            "\" width=\"" + largeur + "\" height=\"" + hauteur + 
+            "\" fill=\"" + couleur + "\" stroke=\"" + couleurTrait + "\"" + transform + "/>";
+    }
 
     /**
      * Redimensionne le rectangle en multipliant sa largeur et sa hauteur par des coefficients.
@@ -171,4 +177,11 @@ public String enSVG() {
         this.hauteur = this.hauteur * py;
         return this;
     }
+
+    @Override
+    public IForme tourner(int angle) {
+        this.angle += angle;
+        return this;
+    }   
+
 }
