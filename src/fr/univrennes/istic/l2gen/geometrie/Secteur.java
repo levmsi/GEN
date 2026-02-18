@@ -93,4 +93,11 @@ public class Secteur implements IForme {
         this.deplacer(this.centre.x()*px, this.centre.y()*py);
     }
 
+    @Override
+    public IForme tourner(int angle) {
+        this.angle += angle;
+        return this;
+    }
+
+
 }

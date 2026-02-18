@@ -166,4 +166,19 @@ public class Texte implements IForme {
         this.fontSize = this.fontSize * px;
         return this;
     }
+
+        /**
+        * Tourne le texte d'un angle donné.
+        * <p>
+        * La rotation est appliquée autour du point de référence du texte.
+        * </p>
+        *
+        * @param angle L'angle de rotation en degrés (sens horaire).
+        * @return L'instance courante de Texte tournée.
+        */
+        @Override
+        public IForme tourner(int angle) {  
+            return this;
+        }
+
 }

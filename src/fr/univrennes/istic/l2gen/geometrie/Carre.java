@@ -109,4 +109,10 @@ public class Carre implements IForme {
     public double largeur() {
         return cote;
     }
+
+    @Override
+    public IForme tourner(int angle) {  
+        return this;
+    }
+
 }
