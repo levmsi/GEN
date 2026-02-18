@@ -5,8 +5,8 @@ import java.util.Locale;
 public class Secteur implements IForme {
     private final Point centre;
     private final double rayon;
-    private String couleur = "white"; // "white" pour passer testEnSVG
-    private final double angle;
+    private String couleur = "white"; 
+    private double angle; // Retrait du final pour permettre la rotation ou le clonage
     private final double arc;
 
     public Secteur(double x, double y, double rayon, double angle, double arc) {
@@ -19,14 +19,8 @@ public class Secteur implements IForme {
     @Override
     public String description(int indentation) {
         String prefixe = "  ".repeat(indentation);
-        // Utilisation de Locale.FRANCE pour forcer la virgule (ex: 128,0) demandée par ton test
         return String.format(Locale.FRANCE, "%sSecteur centre=%d,%d r=%.1f Angle=%.1f Arc=%.1f",
-                prefixe,
-                (int) centre.x(),
-                (int) centre.y(),
-                rayon,
-                angle,
-                arc);
+                prefixe, (int) centre.x(), (int) centre.y(), rayon, angle, arc);
     }
 
     @Override
@@ -51,14 +45,32 @@ public class Secteur implements IForme {
     @Override
     public IForme dupliquer() {
         Secteur copie = new Secteur(centre.x(), centre.y(), rayon, angle, arc);
- 
+        copie.colorier(this.couleur); // Correction : on garde la couleur
         return copie;
+    }
+
+    @Override
+    public IForme redimensionner(double px, double py) {
+        // Note : On utilise souvent px pour le rayon. 
+        // Si py est différent, ce n'est plus un secteur circulaire parfait.
+        Secteur nouveau = new Secteur(centre.x() * px, centre.y() * py, rayon * px, angle, arc);
+        nouveau.colorier(this.couleur);
+        return nouveau;
+    }
+
+    @Override
+    public IForme tourner(int angleAdditionnel) {
+        // Correction de l'erreur final : on crée un nouveau secteur tourné
+        Secteur nouveau = new Secteur(centre.x(), centre.y(), rayon, this.angle + angleAdditionnel, arc);
+        nouveau.colorier(this.couleur);
+        return nouveau;
     }
 
     @Override
     public String enSVG() {
         double cx = centre.x();
         double cy = centre.y();
+        // Calcul des points de l'arc
         double x1 = cx + rayon * Math.cos(Math.toRadians(angle));
         double y1 = cy + rayon * Math.sin(Math.toRadians(angle));
         double x2 = cx + rayon * Math.cos(Math.toRadians(angle + arc));
@@ -67,38 +79,17 @@ public class Secteur implements IForme {
         int largeArcFlag = (Math.abs(arc) > 180) ? 1 : 0;
         int sweepFlag = (arc > 0) ? 1 : 0;
 
-        // SVG utilise toujours le point "." pour les décimales, d'où Locale.US ici
         return String.format(Locale.US,
                 "<path d=\"M %.1f %.1f L %.1f %.1f A %.1f %.1f 0 %d %d %.1f %.1f Z\" fill=\"%s\" stroke=\"black\" />",
                 cx, cy, x1, y1, rayon, rayon, largeArcFlag, sweepFlag, x2, y2, couleur);
     }
 
     @Override
-    public double hauteur() {
-        return rayon * 2;
-    }
+    public double hauteur() { return rayon * 2; }
 
     @Override
-    public double largeur() {
-        return rayon * 2;
-    }
+    public double largeur() { return rayon * 2; }
 
-    @Override
-    public IForme redimensionner(double px, double py) {
-        // Applique le facteur au centre ET au rayon comme attendu par le test
-        Secteur nouveau = new Secteur(centre.x() * px, centre.y() * py, rayon * px, angle, arc);
-        nouveau.colorier(this.couleur);
-        return nouveau;
-    }
-
-    @Override
-    public IForme tourner(int angle) {
-        this.angle += angle;
-        return this;
-    }
-
-
-    // Getters nécessaires pour testRedimensionner
     public double getAngle() { return angle; }
     public double getArc() { return arc; }
 }
