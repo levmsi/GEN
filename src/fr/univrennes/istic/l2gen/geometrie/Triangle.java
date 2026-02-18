@@ -199,4 +199,9 @@ public class Triangle implements IForme {
         // On retourne un nouveau triangle identique géométriquement, mais avec la nouvelle couleur
         return new Triangle(this.p1, this.p2, this.p3, nouvelleCouleur);
     }
+
+    @Override
+    public IForme tourner(int angle) {  
+        return this;
+    }
 }

@@ -224,4 +224,11 @@ public class Ligne implements IForme {
         }
         return this;
     }
+
+    @Override
+    public IForme tourner(int angle) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'tourner'");
+    }
+
 }
