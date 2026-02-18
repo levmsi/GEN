@@ -22,28 +22,29 @@ public interface IForme {
     public IForme redimensionner(double px, double py);
 
     public IForme tourner(int angle);
-
-    public default IForme aligner(Alignement alignement, double cible) {
-        double delta;
-        switch (alignement) {
-            case GAUCHE:
-                delta = cible - this.centre().x();
-                return this.deplacer(delta, 0);
-            case DROITE:
-                delta = cible - this.centre().x();
-                return this.deplacer(delta, 0);
-            case HAUT:
-                delta = cible - this.centre().y();
-                return this.deplacer(0, delta);
-            case BAS:
-                delta = cible - this.centre().y();
-                return this.deplacer(0, delta);
-            default:
-                throw new IllegalArgumentException("Alignement inconnu: " + alignement);
-        }
+public default IForme aligner(Alignement alignement, double cible) {
+    double dx = 0;
+    double dy = 0;
+    switch (alignement) {
+        case GAUCHE:
+            // Cible - bord gauche (centre - largeur/2)
+            dx = cible - (this.centre().x() - this.largeur() / 2.0);
+            break;
+        case DROITE:
+            // Cible - bord droit (centre + largeur/2)
+            dx = cible - (this.centre().x() + this.largeur() / 2.0);
+            break;
+        case HAUT:
+            // Cible - bord haut (centre - hauteur/2)
+            dy = cible - (this.centre().y() - this.hauteur() / 2.0);
+            break;
+        case BAS:
+            // Cible - bord bas (centre + hauteur/2)
+            dy = cible - (this.centre().y() + this.hauteur() / 2.0);
+            break;
+        default:
+            throw new IllegalArgumentException("Alignement inconnu: " + alignement);
     }
-
-    public enum Alignement {
-        HAUT, BAS, DROITE, GAUCHE
+    return this.deplacer(dx, dy);
     }
 }
