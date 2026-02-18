@@ -113,4 +113,19 @@ public class LigneTest {
         // Vérifie au moins une coordonnée
         assertTrue(svg.contains("10.0"));
     }
+
+    @Test
+    public void testTourner() {
+        // 1. État initial
+        assertEquals(0, ligne.getAngle());
+
+        // 2. Rotation de 90 degrés
+        ligne.tourner(90);
+        assertEquals(90, ligne.getAngle());
+
+        // 3. Rotation supplémentaire (cumul)
+        ligne.tourner(45);
+        assertEquals(135, ligne.getAngle()); // 90 + 45 = 135
+        assertTrue(ligne.description(0).contains("Angle=135"));
+    }
 }
