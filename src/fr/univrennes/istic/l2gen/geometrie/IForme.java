@@ -42,8 +42,4 @@ public interface IForme {
                 throw new IllegalArgumentException("Alignement inconnu: " + alignement);
         }
     }
-
-    public enum Alignement {
-        HAUT, BAS, DROITE, GAUCHE
-    }
 }
