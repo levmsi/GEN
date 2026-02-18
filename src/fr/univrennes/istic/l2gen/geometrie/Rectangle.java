@@ -29,7 +29,7 @@ public class Rectangle implements IForme {
      * @param largeur La largeur du rectangle.
      * @param hauteur La hauteur du rectangle.
      */
-    public Rectangle(double x, double y, double largeur, double hauteur){
+    public Rectangle(double x, double y, double largeur, double hauteur) {
         this.centre = new Point(x, y);
         this.largeur = largeur;
         this.hauteur = hauteur;
@@ -42,7 +42,7 @@ public class Rectangle implements IForme {
      * @param largeur La largeur du rectangle.
      * @param hauteur La hauteur du rectangle.
      */
-    public Rectangle(Point centre, double largeur, double hauteur){
+    public Rectangle(Point centre, double largeur, double hauteur) {
         this.centre = centre;
         this.largeur = largeur;
         this.hauteur = hauteur;
@@ -52,13 +52,14 @@ public class Rectangle implements IForme {
      * Retourne une description textuelle de l'objet Rectangle.
      * La description inclut le centre, la largeur, la hauteur et la couleur.
      *
-     * @param indentation Le niveau d'indentation (nombre de tabulations ou d'espaces) pour l'affichage.
+     * @param indentation Le niveau d'indentation (nombre de tabulations ou
+     *                    d'espaces) pour l'affichage.
      * @return Une chaîne de caractères décrivant le rectangle.
      */
     @Override
-    public String description(int indentation){
+    public String description(int indentation) {
         String espaces = "";
-        for(int i=0; i < indentation; i++) {
+        for (int i = 0; i < indentation; i++) {
             espaces += "  ";
         }
         return espaces + "Rectangle Centre=" + centre.x() + "," + centre.y() 
@@ -71,7 +72,7 @@ public class Rectangle implements IForme {
      * @return Le point centre.
      */
     @Override
-    public Point centre(){
+    public Point centre() {
         return this.centre;
     }
 
@@ -81,7 +82,7 @@ public class Rectangle implements IForme {
      * @return La hauteur.
      */
     @Override
-    public double hauteur (){
+    public double hauteur() {
         return this.hauteur;
     }
 
@@ -91,7 +92,7 @@ public class Rectangle implements IForme {
      * @return La largeur.
      */
     @Override
-    public double largeur (){
+    public double largeur() {
         return this.largeur;
     }
 
@@ -100,20 +101,21 @@ public class Rectangle implements IForme {
      * Si plusieurs couleurs sont fournies, seule la première est utilisée.
      *
      * @param couleurs La ou les couleurs à appliquer (ex: "red", "#FF0000").
-     * @return L'instance courante du rectangle (this) pour permettre le chaînage (Fluent API).
+     * @return L'instance courante du rectangle (this) pour permettre le chaînage
+     *         (Fluent API).
      */
-   @Override
-public IForme colorier(String... couleurs) {
-    if (couleurs.length > 0) {
-        this.couleur = couleurs[0];
+    @Override
+    public IForme colorier(String... couleurs) {
+        if (couleurs.length > 0) {
+            this.couleur = couleurs[0];
+        }
+
+        if (couleurs.length > 1) {
+            this.couleurTrait = couleurs[1];
+        }
+
+        return this;
     }
-   
-    if (couleurs.length > 1) {
-        this.couleurTrait = couleurs[1];
-    }
-  
-    return this;
-}
 
     /**
      * Déplace le rectangle selon un vecteur (dx, dy).
@@ -121,7 +123,8 @@ public IForme colorier(String... couleurs) {
      *
      * @param dx Le déplacement en X.
      * @param dy Le déplacement en Y.
-     * @return L'instance courante du rectangle (this) pour permettre le chaînage (Fluent API).
+     * @return L'instance courante du rectangle (this) pour permettre le chaînage
+     *         (Fluent API).
      */
     @Override
     public IForme deplacer(double dx, double dy) {
@@ -146,7 +149,7 @@ public IForme colorier(String... couleurs) {
 
     /**
      * Génère la représentation SVG du rectangle.
-     * Calcule les coordonnées du coin supérieur gauche à partir du centre, 
+     * Calcule les coordonnées du coin supérieur gauche à partir du centre,
      * car la balise SVG &lt;rect&gt; utilise l'origine (x,y) en haut à gauche.
      *
      * @return Une chaîne contenant la balise SVG représentant le rectangle.
@@ -165,11 +168,13 @@ public IForme colorier(String... couleurs) {
     }
 
     /**
-     * Redimensionne le rectangle en multipliant sa largeur et sa hauteur par des coefficients.
+     * Redimensionne le rectangle en multipliant sa largeur et sa hauteur par des
+     * coefficients.
      *
      * @param px Le coefficient multiplicateur pour la largeur.
      * @param py Le coefficient multiplicateur pour la hauteur.
-     * @return L'instance courante du rectangle (this) pour permettre le chaînage (Fluent API).
+     * @return L'instance courante du rectangle (this) pour permettre le chaînage
+     *         (Fluent API).
      */
     @Override
     public IForme redimensionner(double px, double py) {
