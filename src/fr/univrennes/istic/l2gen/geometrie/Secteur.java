@@ -44,15 +44,8 @@ public class Secteur implements IForme {
 
     @Override
     public IForme deplacer(double dx, double dy) {
-<<<<<<< HEAD
         centre = new Point(centre.x() + dx, centre.y() + dy);
         return this;
-=======
-        // Retourne un NOUVEAU secteur pour l'immutabilité
-        Secteur nouveau = new Secteur(centre.x() + dx, centre.y() + dy, rayon, angle, arc);
-        nouveau.colorier(this.couleur);
-        return nouveau;
->>>>>>> e4f93b9843e4f1dec1285ee3467c5c5e7c89546c
     }
 
     @Override

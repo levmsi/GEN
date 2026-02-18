@@ -87,4 +87,39 @@ private Rectangle rect;
         rect.aligner(Alignement.GAUCHE, 0);
         assertEquals(0.0, rect.centre().x(), 0.001);
     }
+
+    @Test
+    public void testAlignerGauche() {
+        // rect centré en (100, 200), largeur 50 → bord gauche à x=75
+        rect.aligner(Alignement.GAUCHE, 50.0);
+        // le bord gauche doit être à 50, donc centre.x = 50 + 25 = 75
+        assertEquals(75.0, rect.centre().x(), 0.001);
+        assertEquals(200.0, rect.centre().y(), 0.001);
+    }
+
+    @Test
+    public void testAlignerDroite() {
+        // bord droit à x=75, donc centre.x = 75 - 25 = 50
+        rect.aligner(Alignement.DROITE, 75.0);
+        assertEquals(50.0, rect.centre().x(), 0.001);
+        assertEquals(200.0, rect.centre().y(), 0.001);
+    }
+
+    @Test
+    public void testAlignerHaut() {
+        // bord haut à y=187.5, donc centre.y = 187.5 + 12.5 = 200 → pas de mouvement
+        // on teste avec cible=100 : centre.y = 100 + 12.5 = 112.5
+        rect.aligner(Alignement.HAUT, 100.0);
+        assertEquals(100.0, rect.centre().x(), 0.001);
+        assertEquals(112.5, rect.centre().y(), 0.001);
+    }
+
+    @Test
+    public void testAlignerBas() {
+        // bord bas à y=212.5, on cible 300 : centre.y = 300 - 12.5 = 287.5
+        rect.aligner(Alignement.BAS, 300.0);
+        assertEquals(100.0, rect.centre().x(), 0.001);
+        assertEquals(287.5, rect.centre().y(), 0.001);
+    }
+
 }
