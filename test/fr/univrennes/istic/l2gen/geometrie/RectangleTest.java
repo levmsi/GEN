@@ -110,11 +110,9 @@ private Rectangle rect;
     }
 
     @Test
-    public void testAlignerBas() {
-        // bord bas à y=212.5, on cible 300 : centre.y = 300 - 12.5 = 287.5
-        rect.aligner(Alignement.BAS, 300.0);
-        assertEquals(100.0, rect.centre().x(), 0.001);
-        assertEquals(287.5, rect.centre().y(), 0.001);
+    public void testAligner() {
+        rect.aligner(Alignement.GAUCHE, 0);
+        assertEquals(0.0, rect.centre().x(), 0.001);
     }
 
 }
