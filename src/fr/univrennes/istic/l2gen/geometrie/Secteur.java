@@ -44,7 +44,7 @@ public class Secteur implements IForme {
 
     @Override
     public IForme deplacer(double dx, double dy) {
-         centre = new Point(centre.x() + dx, centre.y() + dy);
+        centre = new Point(centre.x() + dx, centre.y() + dy);
         return this;
     }
 
@@ -85,7 +85,7 @@ public class Secteur implements IForme {
 
     @Override
     public double largeur() {
-        return Math.max(rayon, (2 *  Math.PI * rayon) * angle / 360 );
+        return Math.max(rayon, (2 * Math.PI * rayon) * angle / 360);
     }
 
     @Override

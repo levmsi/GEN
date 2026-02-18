@@ -12,7 +12,7 @@ public class CercleTest {
     public void setup() {
         // CORRECTION : Ne pas ré-déclarer 'Cercle c', sinon l'attribut reste null.
         // J'assume ici un constructeur (x, y, rayon). Ajustez selon votre classe (ex: 0, 5).
-        c = new Cercle(0, 0, 5.0); 
+        c = new Cercle(0, 0, 5.0);
     }
 
     @Test
