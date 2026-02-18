@@ -38,8 +38,9 @@ public class Secteur implements IForme {
 
     @Override
     public IForme deplacer(double dx, double dy) {
-        centre = new Point(centre.x() + dx, centre.y() + dy);
-        return this;
+        Secteur nouveau = new Secteur(centre.x() + dx, centre.y() + dy, rayon, angle, arc);
+        nouveau.colorier(this.couleur);
+        return nouveau;
     }
 
     @Override
