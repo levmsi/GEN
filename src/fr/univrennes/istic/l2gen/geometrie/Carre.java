@@ -7,12 +7,14 @@ public class Carre implements IForme {
     private int angle = 0;
 
     public Carre(Point centre, double cote) {
-    
+
+        this.centre = centre;
+        this.couleur = "black";
         this.cote = cote;
     }
 
     /**
-     * @param x Coordonnée X du coin supérieur gauche
+     * @param x    Coordonnée X du coin supérieur gauche
      * @param y    Coordonnée Y du coin supérieur gauche.
      * @param cote Longueur du côté du carré.
      */
@@ -86,12 +88,13 @@ public class Carre implements IForme {
         double coinY = centre.y() - (cote / 2.0);
 
         // On n'ajoute la rotation que si l'angle est différent de 0
-    String transformation = "";
-    if (this.angle != 0) {
-        transformation = String.format(" transform=\"rotate(%d, %.1f, %.1f)\"",
-        this.angle, centre.x(), centre.y());
-    }
-        // 2. On génère la chaîne avec String.format (notez l'utilisation de coinX et coinY)
+        String transformation = "";
+        if (this.angle != 0) {
+            transformation = String.format(" transform=\"rotate(%d, %.1f, %.1f)\"",
+                    this.angle, centre.x(), centre.y());
+        }
+        // 2. On génère la chaîne avec String.format (notez l'utilisation de coinX et
+        // coinY)
         return String.format(
                 "<rect x=\"%f\" y=\"%f\" width=\"%f\" height=\"%f\" fill=\"%s\" stroke=\"black\" />",
                 coinX, coinY, cote, cote, couleur, transformation);
@@ -100,7 +103,7 @@ public class Carre implements IForme {
     @Override
     public String description(int indentation) {
         String margin = "  ".repeat(indentation);
-        return String.format("%sCarré (x=%f, y=%f) côté=%f angle=%d", margin, centre.x(), centre.y(), cote, this.angle );
+        return String.format("%sCarré (x=%f, y=%f) côté=%f angle=%d", margin, centre.x(), centre.y(), cote, this.angle);
     }
 
     @Override
@@ -121,8 +124,7 @@ public class Carre implements IForme {
     @Override
 
     public IForme tourner(int angle) {
-    this.angle = (this.angle + angle) % 360; // On cumule les rotations
-    return this; // API Fluent
+        this.angle = (this.angle + angle) % 360; // On cumule les rotations
+        return this; // API Fluent
     }
 }
-

@@ -103,7 +103,7 @@ public class CercleTest {
 
     @Test
     public void testAligner() {
-        c.aligner(IForme.Alignement.BAS, 20);
+        c.aligner(Alignement.BAS, 20);
         assertEquals(20.0, c.centre().y(), 0.001);
     }
 }

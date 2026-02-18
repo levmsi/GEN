@@ -153,6 +153,4 @@ public void testAlignerDROITE() {
     assertEquals(275.0, c.centre().x(), 0.1);
 }
 
-
-
 }
