@@ -29,19 +29,19 @@ public interface IForme {
         switch (alignement) {
             case GAUCHE:
                 // Cible - bord gauche (centre - largeur/2)
-                dx = cible - (this.centre().x());
+                dx = cible - (this.centre().x() - this.largeur() / 2.0);
                 break;
             case DROITE:
                 // Cible - bord droit (centre + largeur/2)
-                dx = cible - (this.centre().x());
+                dx = cible - (this.centre().x() + this.largeur() / 2.0);
                 break;
             case HAUT:
                 // Cible - bord haut (centre - hauteur/2)
-                dy = cible - (this.centre().y());
+                dy = cible - (this.centre().y() - this.hauteur() / 2.0);
                 break;
             case BAS:
                 // Cible - bord bas (centre + hauteur/2)
-                dy = cible - (this.centre().y() );
+                dy = cible - (this.centre().y() + this.hauteur() / 2.0);
                 break;
             default:
                 throw new IllegalArgumentException("Alignement inconnu: " + alignement);
