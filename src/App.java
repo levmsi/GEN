@@ -1,3 +1,4 @@
+import fr.univrennes.istic.l2gen.geometrie.Carre;
 import fr.univrennes.istic.l2gen.geometrie.Cercle;
 import fr.univrennes.istic.l2gen.geometrie.Groupe;
 import fr.univrennes.istic.l2gen.geometrie.IForme;
@@ -5,13 +6,11 @@ import fr.univrennes.istic.l2gen.geometrie.Ligne;
 import fr.univrennes.istic.l2gen.geometrie.Polygone;
 import fr.univrennes.istic.l2gen.geometrie.Rectangle;
 import fr.univrennes.istic.l2gen.geometrie.Triangle;
+import fr.univrennes.istic.l2gen.visustats.Camembert;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-
-import fr.univrennes.istic.l2gen.geometrie.Carre;
-import fr.univrennes.istic.l2gen.geometrie.Point;
 
 public class App {
         public static void main(String[] args) throws Exception {
@@ -73,13 +72,21 @@ public class App {
                 tableau.ajouter(new Triangle(192, 128, 256, 128, 256, 256));
                 tableau.ajouter(monCarre);
 
+                Groupe camenbert = new Groupe();
+                Camembert c = new Camembert (110 ,110 , 100);
+                c.ajouterSecteur ( " red " , 0.15);
+                c.ajouterSecteur ( " blue " , 0.2);
+                c.ajouterSecteur ( " green " , 0.65);
+                camenbert.ajouter(c);
+         
+
                 System.out.println("--- Génération du fichier SVG Global ---");
 
                 try {
                         // On ajoute l'en-tête (avec une taille suffisamment grande pour tout voir)
                         String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\">\n"
                                         // On insère le rendu de TOUT le groupe
-                                        + tableau.enSVG() + "\n" 
+                                        + camenbert.enSVG() + "\n" 
                                         // On ferme la balise principale
                                         + "</svg>";
 
