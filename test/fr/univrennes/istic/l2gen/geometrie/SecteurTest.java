@@ -26,7 +26,7 @@ public class SecteurTest {
 
     @Test
     public void testDescription() {
-        // Test de la Question 2 [cite: 107-111]
+        // Test de la Question 2 
         String desc = secteur.description(1);
 
         // On vérifie que la description contient les bonnes informations
@@ -56,7 +56,7 @@ public class SecteurTest {
  
     @Test
     public void testEnSVG() {
-        // Test de la Question 4 [cite: 121-126]
+        // Test de la Question 4
         String svg = secteur.enSVG();
 
         // Un secteur en SVG se dessine avec la balise complexe <path>
