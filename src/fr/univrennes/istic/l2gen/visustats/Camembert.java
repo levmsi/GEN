@@ -4,13 +4,15 @@ import fr.univrennes.istic.l2gen.geometrie.IForme;
 import fr.univrennes.istic.l2gen.geometrie.Point;
 
 public class Camembert implements IForme {
-    private String nom;
-    private double valeur;
-    private String couleur;
+    private double rayon;
 
-    public Camembert(String nom, double valeur) {
-        this.nom = nom;
-        this.valeur = valeur;
+    public Camembert(Point point, double rayon) {
+
+        this.rayon = rayon;
+    }
+
+    public Camembert(double x, double y, double rayon) {
+        this.rayon = rayon;
     }
 
     @Override
@@ -20,9 +22,12 @@ public class Camembert implements IForme {
 
     @Override
     public IForme colorier(String... couleurs) {
-        if (couleurs.length > 0) {
-            this.couleur = couleurs[0];
+        if (couleurs.length <= 0) {
+            return this;
         }
+        for (String string : couleurs) {
+        }
+
         return this;
     }
 
