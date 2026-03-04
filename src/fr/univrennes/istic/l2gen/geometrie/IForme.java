@@ -1,7 +1,5 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
-import javax.swing.GroupLayout.Alignment;
-
 public interface IForme {
     public Point centre();
 
