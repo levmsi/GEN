@@ -73,11 +73,16 @@ public class App {
                 tableau.ajouter(monCarre);
 
                 Groupe camenbert = new Groupe();
-                Camembert c = new Camembert (110 ,110 , 100);
-                c.ajouterSecteur ( "red" , 0.25);
-                c.ajouterSecteur ( "blue" , 0.5);
-                c.ajouterSecteur ( "green" , 0.25);
-                camenbert.ajouter(c);
+                
+
+                Camembert q = new Camembert (50 ,50 , 100);
+                q.ajouterSecteur ( "red" , 0.25);
+                q.ajouterSecteur ( "blue" , 0.5);
+                q.ajouterSecteur ( "green" , 0.25);
+                q.tourner(45);
+                camenbert.ajouter(q.redimensionner(2, 2));
+
+                
 
 
                 System.out.println("--- Génération du fichier SVG Formes ---");
