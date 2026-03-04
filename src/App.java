@@ -74,9 +74,9 @@ public class App {
 
                 Groupe camenbert = new Groupe();
                 Camembert c = new Camembert (110 ,110 , 100);
-                c.ajouterSecteur ( " red " , 0.15);
-                c.ajouterSecteur ( " blue " , 0.2);
-                c.ajouterSecteur ( " green " , 0.65);
+                c.ajouterSecteur ( "red" , 0.25);
+                c.ajouterSecteur ( "blue" , 0.5);
+                c.ajouterSecteur ( "green" , 0.25);
                 camenbert.ajouter(c);
          
 
@@ -91,7 +91,7 @@ public class App {
                                         + "</svg>";
 
                         // 3. On sauvegarde dans un fichier
-                        Path cheminFichier = Paths.get("Formes.svg");
+                        Path cheminFichier = Paths.get("Camembert.svg");
                         Files.writeString(cheminFichier, contenuSvg);
 
                         System.out.println("✅ Fichier sauvegardé avec succès !");
