@@ -27,6 +27,9 @@ public class Texte implements IForme {
     /** La couleur de remplissage du texte (par défaut "black"). */
     private String couleur = "black";
 
+    /** L'angle de rotation du texte en degrés. */
+    private int angle = 0;
+
     /**
      * Construit un nouvel objet Texte.
      *
@@ -113,16 +116,23 @@ public class Texte implements IForme {
      * Génère la représentation SVG du texte.
      * <p>
      * Le format généré inclut les attributs x, y, font-size, text-anchor="middle",
-     * fill et stroke.
+     * fill, stroke, et potentiellement transform pour la rotation.
      * </p>
      *
      * @return Une chaîne contenant la balise SVG &lt;text&gt;.
      */
     @Override
     public String enSVG() {
-        return String.format(
-                "<text x=\"%f\" y=\"%f\" font-size=\"%f\" text-anchor=\"middle\" fill=\"%s\" stroke=\"%s\">%s</text>",
-                position.x(), position.y(), fontSize, couleur, couleur, texte);
+        String transformAttr = "";
+        if (this.angle != 0) {
+            // Applique une rotation autour de la position (x, y) du texte
+            transformAttr = String.format(java.util.Locale.US, " transform=\"rotate(%d, %f, %f)\"",
+                    this.angle, position.x(), position.y());
+        }
+
+        return String.format(java.util.Locale.US,
+                "<text x=\"%f\" y=\"%f\" font-size=\"%f\" text-anchor=\"middle\" fill=\"%s\" stroke=\"%s\"%s>%s</text>",
+                position.x(), position.y(), fontSize, couleur, couleur, transformAttr, texte);
     }
 
     /**
@@ -167,18 +177,19 @@ public class Texte implements IForme {
         return this;
     }
 
-        /**
-        * Tourne le texte d'un angle donné.
-        * <p>
-        * La rotation est appliquée autour du point de référence du texte.
-        * </p>
-        *
-        * @param angle L'angle de rotation en degrés (sens horaire).
-        * @return L'instance courante de Texte tournée.
-        */
-        @Override
-        public IForme tourner(int angle) {  
-            return this;
-        }
+    /**
+     * Tourne le texte d'un angle donné.
+     * <p>
+     * La rotation est appliquée autour du point de référence du texte.
+     * </p>
+     *
+     * @param angle L'angle de rotation en degrés (sens horaire).
+     * @return L'instance courante de Texte tournée.
+     */
+    @Override
+    public IForme tourner(int angle) {
+        this.angle += angle;
+        return this;
+    }
 
 }
