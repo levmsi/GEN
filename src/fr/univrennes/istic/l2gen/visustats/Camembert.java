@@ -1,6 +1,7 @@
 package fr.univrennes.istic.l2gen.visustats;
 
 import fr.univrennes.istic.l2gen.geometrie.IForme;
+import fr.univrennes.istic.l2gen.geometrie.Point;
 
 public class Camembert implements IForme {
     private String nom;
@@ -64,6 +65,12 @@ public class Camembert implements IForme {
     public IForme tourner(int angle) {
         // La rotation n'est pas applicable à un camembert
         return this;
+    }
+
+    @Override
+    public Point centre() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'centre'");
     }
 
 }
