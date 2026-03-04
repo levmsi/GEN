@@ -20,7 +20,6 @@ public class Ligne implements IForme {
      */
     public Ligne(double... d) {
         this.ligne = new ArrayList<>();
-        // Correction : Utilisation de d[i] et d[i+1] sans incrémenter i à l'intérieur
         for (int i = 0; i < d.length - 1; i += 2) {
             Point p = new Point(d[i], d[i + 1]);
             ligne.add(p);
