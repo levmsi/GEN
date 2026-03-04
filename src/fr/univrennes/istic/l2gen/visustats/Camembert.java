@@ -8,10 +8,9 @@ public class Camembert implements IForme {
     private double valeur;
     private String couleur;
 
-    public Camembert(String nom, double valeur, String couleur) {
+    public Camembert(String nom, double valeur) {
         this.nom = nom;
         this.valeur = valeur;
-        this.couleur = couleur;
     }
 
     @Override
@@ -35,7 +34,7 @@ public class Camembert implements IForme {
 
     @Override
     public IForme dupliquer() {
-        return new Camembert(this.nom, this.valeur, this.couleur);
+        return new Camembert(this.nom, this.valeur);
     }
 
     @Override
