@@ -12,6 +12,7 @@ import java.util.ArrayList;
 public class Ligne implements IForme {
     private List<Point> ligne;
     private int angle = 0;
+    private String couleur = "black";
 
     /**
      * Construit une nouvelle Ligne à partir d'une suite de coordonnées.
@@ -20,7 +21,6 @@ public class Ligne implements IForme {
      */
     public Ligne(double... d) {
         this.ligne = new ArrayList<>();
-        // Correction : Utilisation de d[i] et d[i+1] sans incrémenter i à l'intérieur
         for (int i = 0; i < d.length - 1; i += 2) {
             Point p = new Point(d[i], d[i + 1]);
             ligne.add(p);
@@ -149,6 +149,9 @@ public class Ligne implements IForme {
      */
     @Override
     public IForme colorier(String... couleurs) {
+        if (couleurs != null && couleurs.length > 0) {
+            this.couleur = couleurs[0];
+        }
         return this;
     }
 
@@ -186,8 +189,7 @@ public class Ligne implements IForme {
     /**
      * Génère la représentation SVG de la ligne.
      * Produit une balise <polyline> avec les attributs points, fill et stroke.
-     * 
-     * @return Une chaîne de caractères contenant le code SVG.
+     * * @return Une chaîne de caractères contenant le code SVG.
      */
     @Override
     public String enSVG() {
@@ -200,9 +202,8 @@ public class Ligne implements IForme {
                 sb.append(" ");
             }
         }
-        sb.append("\" fill=\"none\" stroke=\"black\"/>");
-        // Note: fill="none" est souvent préférable pour une ligne simple,
-        // mais le TP demande peut-être fill="white". Adaptez selon le sujet.
+        sb.append("\" fill=\"none\" stroke=\"").append(this.couleur).append("\"/>");
+
         return sb.toString();
     }
 
