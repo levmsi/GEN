@@ -74,9 +74,9 @@ public class App {
 
                 Groupe camenbert = new Groupe();
                 Camembert c = new Camembert (110 ,110 , 100);
-                c.ajouterSecteur ( "red" , 0.25);
-                c.ajouterSecteur ( "blue" , 0.5);
-                c.ajouterSecteur ( "green" , 0.25);
+                c.ajouterSecteur ( "red" , 0.15);
+                c.ajouterSecteur ( "blue" , 0.2);
+                c.ajouterSecteur ( "green" , 0.65);
                 camenbert.ajouter(c);
 
 

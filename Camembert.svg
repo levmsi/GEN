@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
 <g>
   <g>
-  <path d="M 110.0 110.0 L 210.0 110.0 A 100.0 100.0 0 0 1 110.0 210.0 Z" fill="red" stroke="black" />
-  <path d="M 110.0 110.0 L 110.0 210.0 A 100.0 100.0 0 0 1 110.0 10.0 Z" fill="blue" stroke="black" />
-  <path d="M 110.0 110.0 L 110.0 10.0 A 100.0 100.0 0 0 1 210.0 110.0 Z" fill="green" stroke="black" />
+  <path d="M 110.0 110.0 L 210.0 110.0 A 100.0 100.0 0 0 1 168.8 190.9 Z" fill="red" stroke="black" />
+  <path d="M 110.0 110.0 L 168.8 190.9 A 100.0 100.0 0 0 1 51.2 190.9 Z" fill="blue" stroke="black" />
+  <path d="M 110.0 110.0 L 51.2 190.9 A 100.0 100.0 0 1 1 210.0 110.0 Z" fill="green" stroke="black" />
 </g>
 </g>
 </svg>
