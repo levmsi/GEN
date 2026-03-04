@@ -78,9 +78,31 @@ public class App {
                 c.ajouterSecteur ( "blue" , 0.5);
                 c.ajouterSecteur ( "green" , 0.25);
                 camenbert.ajouter(c);
+
+
+                System.out.println("--- Génération du fichier SVG Formes ---");
+
+                try {
+                        // On ajoute l'en-tête (avec une taille suffisamment grande pour tout voir)
+                        String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\">\n"
+                                        // On insère le rendu de TOUT le groupe
+                                        + tableau.enSVG() + "\n" 
+                                        // On ferme la balise principale
+                                        + "</svg>";
+
+                        // 3. On sauvegarde dans un fichier
+                        Path cheminFichier = Paths.get("Formes.svg");
+                        Files.writeString(cheminFichier, contenuSvg);
+
+                        System.out.println("✅ Fichier sauvegardé avec succès !");
+                        System.out.println("👉 Ouvre le fichier : " + cheminFichier.toAbsolutePath());
+
+                } catch (Exception e) {
+                        System.out.println("❌ Erreur : " + e.getMessage());
+                }
          
 
-                System.out.println("--- Génération du fichier SVG Global ---");
+                System.out.println("--- Génération du fichier SVG Camembert ---");
 
                 try {
                         // On ajoute l'en-tête (avec une taille suffisamment grande pour tout voir)
