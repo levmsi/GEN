@@ -102,55 +102,55 @@ public class CarreTest {
 
     @Test
     public void testTourner() {
-    // 1. On tourne le carré de 45 degrés
-    c.tourner(45);
-    
-    // 2. On vérifie l'Oracle via la méthode description()
-    // Le sujet précise que "angle=xxx" doit apparaître
-    String desc = c.description(0);
-    assertTrue("La description devrait contenir 'angle=45'", desc.contains("angle=45"));
-}
+        // 1. On tourne le carré de 45 degrés
+        c.tourner(45);
+
+        // 2. On vérifie l'Oracle via la méthode description()
+        // Le sujet précise que "angle=xxx" doit apparaître
+        String desc = c.description(0);
+        assertTrue("La description devrait contenir 'angle=45'", desc.contains("angle=45"));
+    }
+
     @Test
-public void testAlignerHAUT() {
-    // Un carré de côté 50 placé n'importe où
-    Carre c = new Carre(new Point(0, 0), 50);
-    
-    // On aligne le HAUT sur la ligne y = 100
-    c.aligner(Alignement.HAUT, 100);
-    
-    // Oracle : le haut est à 100, donc le centre est à 100 + (50/2) = 125
-    assertEquals(125.0, c.centre().y(), 0.1);
-}
+    public void testAlignerHAUT() {
+        // Un carré de côté 50 placé n'importe où
+        Carre c = new Carre(new Point(0, 0), 50);
 
-@Test
-public void testAlignerBAS() {
-    Carre c = new Carre(new Point(0, 0), 50);
-    
-    // On aligne le BAS sur la ligne y = 200
-    c.aligner(Alignement.BAS, 200);
-    
-    // Oracle : le bas est à 200, donc le centre est à 200 - (50/2) = 175
-    assertEquals(175.0, c.centre().y(), 0.1);
-}
+        // On aligne le HAUT sur la ligne y = 100
+        c.aligner(Alignement.HAUT, 100);
 
-@Test
-public void testAlignerGAUCHE() {
-    Carre c = new Carre(new Point(0, 0), 50);
-    
-    c.aligner(Alignement.GAUCHE, 50);
-    
-    // Oracle : gauche à 50 -> centre x = 50 + 25 = 75
-    assertEquals(75.0, c.centre().x(), 0.1);
-}
+        // Oracle : le haut est à 100, donc le centre est à 100 + (50/2) = 125
+        assertEquals(125.0, c.centre().y(), 0.1);
+    }
 
-@Test
-public void testAlignerDROITE() {
-    Carre c = new Carre(new Point(0, 0), 50);
-    
-    c.aligner(Alignement.DROITE, 300);
-    
-    // Oracle : droite à 300 -> centre x = 300 - 25 = 275
-    assertEquals(275.0, c.centre().x(), 0.1);
-}
+    @Test
+    public void testAlignerBAS() {
+        Carre c = new Carre(new Point(0, 0), 50);
 
+        // On aligne le BAS sur la ligne y = 200
+        c.aligner(Alignement.BAS, 200);
+
+        // Oracle : le bas est à 200, donc le centre est à 200 - (50/2) = 175
+        assertEquals(175.0, c.centre().y(), 0.1);
+    }
+
+    @Test
+    public void testAlignerGAUCHE() {
+        Carre c = new Carre(new Point(0, 0), 50);
+
+        c.aligner(Alignement.GAUCHE, 50);
+
+        // Oracle : gauche à 50 -> centre x = 50 + 25 = 75
+        assertEquals(75.0, c.centre().x(), 0.1);
+    }
+
+    @Test
+    public void testAlignerDROITE() {
+        Carre c = new Carre(new Point(0, 0), 50);
+
+        c.aligner(Alignement.DROITE, 300);
+
+        // Oracle : droite à 300 -> centre x = 300 - 25 = 275
+        assertEquals(275.0, c.centre().x(), 0.1);
+    }
 }
