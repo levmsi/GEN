@@ -10,7 +10,7 @@ public interface IForme {
     public String description(int n);
 
     public IForme dupliquer();
- 
+
     public String enSVG();
 
     public double hauteur();

@@ -5,7 +5,7 @@ import java.util.Locale;
 public class Secteur implements IForme {
     private final Point centre;
     private final double rayon;
-    private String couleur = "white"; 
+    private String couleur = "white";
     private double angle; // Retrait du final pour permettre la rotation ou le clonage
     private final double arc;
 

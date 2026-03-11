@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
+<g>
+  <g>
+  <path d="M 100.0 100.0 L 241.4 241.4 A 200.0 200.0 0 0 1 -41.4 241.4 Z" fill="red" stroke="black" />
+  <path d="M 100.0 100.0 L -41.4 241.4 A 200.0 200.0 0 0 1 241.4 -41.4 Z" fill="blue" stroke="black" />
+  <path d="M 100.0 100.0 L 241.4 -41.4 A 200.0 200.0 0 0 1 241.4 241.4 Z" fill="green" stroke="black" />
+</g>
+</g>
+</svg>
