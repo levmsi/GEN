@@ -121,4 +121,20 @@ public class DiagColonnes implements IDataVisualiseur {
     public IDataVisualiseur setOptions(String... options) {
         return this;
     }
+
+    @Override
+public IForme redimensionner(double px, double py) {
+    // 1. Vérification du contrat (DbC)
+    if (px <= 0 || py <= 0) {
+        throw new IllegalArgumentException("Les facteurs d'échelle doivent être strictement positifs.");
+    }
+
+    // 2. Délégation : on redimensionne chaque barre interne
+    for (IForme f : formes) {
+        f.redimensionner(px, py);
+    }
+    
+    // 3. Retourne l'instance pour l'API fluente
+    return this;
+}
 }
