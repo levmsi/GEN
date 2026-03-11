@@ -1,99 +1,126 @@
 package fr.univrennes.istic.l2gen.projet;
 
+import fr.univrennes.istic.l2gen.geometrie.Groupe;
+import fr.univrennes.istic.l2gen.visustats.Camembert;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import javax.swing.*;
 
 public class Navigateur extends JFrame {
 
-    private JLabel labelCarte;
-    private JLabel labelInfosRégion;
+    private JLabel labelImage;
+    private JLabel labelInfosSecteur;
 
     public Navigateur() {
-        setTitle("Navigateur des Régions de France - Swing");
-        setSize(900, 700); // Taille ajustée pour cette carte plus petite
+        setTitle("Visualisation du Camembert - Swing");
+        setSize(900, 700);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
-        // 1. Créer le panneau de la carte
-        JPanel panneauCarte = new JPanel();
-        panneauCarte.setLayout(new BorderLayout());
+        // ==========================================
+        // 1. CRÉATION DU CAMEMBERT ET SAUVEGARDE SVG (VOTRE CODE)
+        // ==========================================
+        Groupe camembertGroupe = new Groupe();
+        Camembert q = new Camembert(50, 50, 100);
+        q.ajouterSecteur("red", 0.25);
+        q.ajouterSecteur("blue", 0.5);
+        q.ajouterSecteur("green", 0.25);
+        q.tourner(45);
+        camembertGroupe.ajouter(q.redimensionner(2, 2));
 
-        ImageIcon iconCarte = chargerImageIconDepuisInternet();
+        sauvegarderEnSVG(camembertGroupe, "camembert.svg");
+
+        // ==========================================
+        // 2. INTERFACE GRAPHIQUE SWING
+        // ==========================================
+        JPanel panneauImage = new JPanel(new BorderLayout());
+
+        // AU LIEU DE CHARGER UN FICHIER, ON CRÉE L'IMAGE EN MÉMOIRE !
+        ImageIcon iconCamembert = new ImageIcon(creerImageCamembertMemoire());
         
-        if (iconCarte != null) {
-            labelCarte = new JLabel(iconCarte);
-            panneauCarte.add(labelCarte, BorderLayout.CENTER);
+        labelImage = new JLabel(iconCamembert);
+        panneauImage.add(labelImage, BorderLayout.CENTER);
 
-            // 2. Ajouter l'interactivité
-            labelCarte.addMouseListener(new MouseAdapter() {
-                @Override
-                public void mouseClicked(MouseEvent e) {
-                    simulerDetectionRégion(e.getX(), e.getY());
-                }
-            });
-        } else {
-            labelCarte = new JLabel("Erreur lors du chargement de l'image.", SwingConstants.CENTER);
-            panneauCarte.add(labelCarte, BorderLayout.CENTER);
-        }
+        labelImage.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent e) {
+                simulerDetectionSecteur(e.getX(), e.getY());
+            }
+        });
 
-        // 3. Créer le panneau d'information
         JPanel panneauInfos = new JPanel();
         panneauInfos.setLayout(new BoxLayout(panneauInfos, BoxLayout.Y_AXIS));
-        panneauInfos.setBorder(BorderFactory.createTitledBorder("Informations Régionales"));
+        panneauInfos.setBorder(BorderFactory.createTitledBorder("Informations du Graphique"));
 
-        labelInfosRégion = new JLabel("Cliquez sur une région pour voir ses détails.");
-        labelInfosRégion.setAlignmentX(Component.CENTER_ALIGNMENT);
+        labelInfosSecteur = new JLabel("Cliquez sur une partie du camembert.");
+        labelInfosSecteur.setAlignmentX(Component.CENTER_ALIGNMENT);
         panneauInfos.add(Box.createVerticalStrut(20));
-        panneauInfos.add(labelInfosRégion);
+        panneauInfos.add(labelInfosSecteur);
 
-        // 4. Créer un JSplitPane
-        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, panneauCarte, panneauInfos);
-        splitPane.setDividerLocation(650); // Marge pour l'image (l'image d'origine fait 645px de large)
+        JSplitPane splitPane = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, panneauImage, panneauInfos);
+        splitPane.setDividerLocation(600); 
         
         add(splitPane);
     }
 
-    private void simulerDetectionRégion(int x, int y) {
-        // Affiche les coordonnées pour vous aider à délimiter vos régions plus tard
-        String region = "Coordonnées cliquées : X=" + x + ", Y=" + y;
-        labelInfosRégion.setText("Région : " + region);
+    /**
+     * MAGIE SWING : On dessine le camembert pixel par pixel en mémoire.
+     * C'est l'équivalent Java d'une image PNG générée à la volée.
+     */
+    private BufferedImage creerImageCamembertMemoire() {
+        // On crée une image vide (avec fond transparent = ARGB) de 500x500 pixels
+        BufferedImage image = new BufferedImage(500, 500, BufferedImage.TYPE_INT_ARGB);
+        
+        // On récupère le pinceau de Java
+        Graphics2D g2d = image.createGraphics();
+        
+        // On active l'anti-aliasing pour que les bords soient lisses (pas de pixels moches)
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        // Paramètres du camembert (centré dans l'image de 500x500)
+        int x = 50, y = 50, largeur = 400, hauteur = 400;
+        int angleDepart = 45; // Equivalent au q.tourner(45)
+
+        // Secteur Rouge (0.25 = 25% de 360° = 90°)
+        g2d.setColor(Color.RED);
+        g2d.fillArc(x, y, largeur, hauteur, angleDepart, 90);
+        
+        // Secteur Bleu (0.50 = 50% de 360° = 180°)
+        angleDepart += 90; // On décale le point de départ
+        g2d.setColor(Color.BLUE);
+        g2d.fillArc(x, y, largeur, hauteur, angleDepart, 180);
+
+        // Secteur Vert (0.25 = 25% de 360° = 90°)
+        angleDepart += 180;
+        g2d.setColor(Color.GREEN);
+        g2d.fillArc(x, y, largeur, hauteur, angleDepart, 90);
+
+        // On libère le pinceau
+        g2d.dispose();
+
+        return image;
     }
 
-    /**
-     * Méthode robuste pour télécharger une image en contournant les sécurités de base des serveurs
-     */
-    private ImageIcon chargerImageIconDepuisInternet() {
+    private void sauvegarderEnSVG(Groupe groupe, String nomFichier) {
         try {
-            // On utilise l'URL spéciale de Wikimedia qui redirige directement vers le vrai fichier PNG
-            URL imgUrl = new URL("https://commons.wikimedia.org/wiki/Special:FilePath/Carte_France_geo_dep.png");
-            
-            // On ouvre une connexion explicite
-            HttpURLConnection connection = (HttpURLConnection) imgUrl.openConnection();
-            
-            // TRÈS IMPORTANT : On dit à Wikipédia qu'on est un navigateur (Mozilla) sinon il nous bloque
-            connection.setRequestProperty("User-Agent", "Mozilla/5.0");
-            
-            // On télécharge et on lit l'image de manière synchrone (le programme attend que ce soit fini)
-            InputStream in = connection.getInputStream();
-            Image image = ImageIO.read(in);
-            
-            if (image != null) {
-                return new ImageIcon(image);
-            } else {
-                return null;
-            }
-            
+            String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\">\n"
+                              + groupe.enSVG() + "\n" 
+                              + "</svg>";
+            Path cheminFichier = Paths.get(nomFichier);
+            Files.writeString(cheminFichier, contenuSvg);
+            System.out.println("✅ Fichier SVG généré : " + cheminFichier.toAbsolutePath());
         } catch (Exception e) {
-            System.err.println("Impossible de charger l'image : ");
-            e.printStackTrace(); // Ceci affichera l'erreur exacte dans votre console
-            return null;
+            System.err.println("❌ Erreur lors de la création du SVG : " + e.getMessage());
         }
+    }
+
+    private void simulerDetectionSecteur(int x, int y) {
+        labelInfosSecteur.setText("Clic aux coordonnées : X=" + x + ", Y=" + y);
     }
 
     public static void main(String[] args) {
