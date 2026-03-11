@@ -1,9 +1,9 @@
-package fr.univrennes.istic.l2gen.projet;
+package fr.univrennes.istic.l2gen.ui;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ExtracteurDVF {
+public class ExtracteurDATA {
 
     // Classe interne pour représenter une transaction immobilière
     public static class Transaction {

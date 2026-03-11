@@ -1,11 +1,10 @@
 package fr.univrennes.istic.l2gen.visustats;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import fr.univrennes.istic.l2gen.geometrie.IForme;
 import fr.univrennes.istic.l2gen.geometrie.Point;
 import fr.univrennes.istic.l2gen.geometrie.Secteur;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Camembert implements IForme {
     private Point centre;
@@ -98,6 +97,10 @@ public class Camembert implements IForme {
         return rayon * 2;
     }
 
+    public double getRayon() {
+        return rayon;
+    }
+
     @Override
     public IForme redimensionner(double px, double py) {
         this.rayon *= px;
@@ -120,4 +123,10 @@ public class Camembert implements IForme {
         return this.centre;
     }
 
+    // ==========================================
+    // FONCTION MANQUANTE AJOUTÉE ICI
+    // ==========================================
+    public List<Secteur> getSecteurs() {
+        return this.secteurs;
+    }
 }
