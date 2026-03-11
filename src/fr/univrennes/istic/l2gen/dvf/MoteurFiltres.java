@@ -1,6 +1,6 @@
-package fr.univrennes.istic.l2gen.ui;
+package fr.univrennes.istic.l2gen.dvf;
 
-import fr.univrennes.istic.l2gen.ui.ExtracteurDATA.Transaction;
+import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;

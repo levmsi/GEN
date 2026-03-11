@@ -1,4 +1,4 @@
-package fr.univrennes.istic.l2gen.ui;
+package fr.univrennes.istic.l2gen.dvf;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
