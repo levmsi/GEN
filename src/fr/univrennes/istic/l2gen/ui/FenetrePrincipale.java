@@ -1,9 +1,9 @@
 package fr.univrennes.istic.l2gen.ui;
 
+import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
-import java.awt.*;
 
 public class FenetrePrincipale extends JFrame {
 
