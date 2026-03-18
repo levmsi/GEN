@@ -1,7 +1,9 @@
 package fr.univrennes.istic.l2gen.ui;
 
-import fr.univrennes.istic.l2gen.visustats.Camembert;
-import fr.univrennes.istic.l2gen.geometrie.Groupe;
+import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA;
+import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
+import fr.univrennes.istic.l2gen.dvf.MoteurFiltres;
+import fr.univrennes.istic.l2gen.dvf.MoteurFiltres.CritereTri;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
@@ -12,14 +14,14 @@ import javax.swing.event.DocumentListener;
 import java.awt.*;
 import java.awt.event.*;
 import java.awt.image.BufferedImage;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
+import java.io.File;
+import java.util.ArrayList;
+import java.util.List;
 
 public class FenetrePrincipale extends JFrame {
 
     // ==========================================
-    // PALETTE DE COULEURS PROFESSIONNELLE
+    // PALETTE DE COULEURS
     // ==========================================
     private final Color COLOR_BG_APP = new Color(244, 247, 252);
     private final Color COLOR_PANEL_BG = Color.WHITE;
@@ -39,6 +41,9 @@ public class FenetrePrincipale extends JFrame {
     private JLabel labelResumeHtml;
     private JLabel labelImageApercu;
 
+    // --- Données globales ---
+    private List<Transaction> donneesGlobales = new ArrayList<>();
+
     public FenetrePrincipale() {
         setTitle("DVF Analytics Pro - 2024");
         setSize(1280, 800);
@@ -54,7 +59,7 @@ public class FenetrePrincipale extends JFrame {
         JLabel labelTitreApp = new JLabel("DVF Analytics Dashboard");
         labelTitreApp.setFont(new Font("Segoe UI", Font.BOLD, 24));
         labelTitreApp.setForeground(Color.WHITE);
-        JLabel labelStatus = new JLabel("● Base de données 2024 active");
+        JLabel labelStatus = new JLabel("● Base de données 2024");
         labelStatus.setFont(new Font("Segoe UI", Font.PLAIN, 12));
         labelStatus.setForeground(new Color(165, 214, 167));
         panelHeader.add(labelTitreApp, BorderLayout.WEST);
@@ -119,8 +124,8 @@ public class FenetrePrincipale extends JFrame {
         comboTypeBien = creerComboBox(new String[]{"Tous les types", "Appartement", "Maison", "Local Industriel", "Dépendance"});
         panelBatiment.add(comboTypeBien);
         panelBatiment.add(Box.createVerticalStrut(10));
-        panelBatiment.add(creerLabel("Surface Habitable :"));
-        comboSurfaceHab = creerComboBox(new String[]{"Toutes surfaces", "< 30m² (Studio)", "30-50m² (T2/T3)", "50-80m² (T4)", "> 80m²"});
+        panelBatiment.add(creerLabel("Surface de Terrain Minimum :"));
+        comboSurfaceHab = creerComboBox(new String[]{"Toutes surfaces", "> 30m²", "> 50m²", "> 100m²", "> 500m²"});
         panelBatiment.add(comboSurfaceHab);
         panneauFiltres.add(panelBatiment);
         panneauFiltres.add(Box.createVerticalStrut(15));
@@ -148,8 +153,8 @@ public class FenetrePrincipale extends JFrame {
         btnGenerer.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnGenerer.setMaximumSize(new Dimension(Short.MAX_VALUE, 45));
         
-        // --- C'EST ICI QU'ON UTILISE VOS CLASSES DU PROJET ---
-        btnGenerer.addActionListener(e -> genererVraiGraphiqueDuProjet());
+        // LIAISON DU BOUTON AU MOTEUR DE GÉNÉRATION
+        btnGenerer.addActionListener(e -> genererRapportHTML());
         
         panneauFiltres.add(btnGenerer);
 
@@ -168,47 +173,97 @@ public class FenetrePrincipale extends JFrame {
         setupPlaceholderLogic();
         setupLiveUpdateListeners();
         mettreAJourPrevisualisation();
+
+        // CHARGEMENT DES DONNÉES AU DÉMARRAGE
+        chargerDonneesInitiales();
     }
 
     // ==========================================
-    // ACTION DE GÉNÉRATION (UTILISATION DE VOS CLASSES)
+    // MÉTHODES DE LIAISON DES DONNÉES
     // ==========================================
-    private void genererVraiGraphiqueDuProjet() {
+
+    private void chargerDonneesInitiales() {
+        Thread chargementThread = new Thread(() -> {
+            try {
+                donneesGlobales = ExtracteurDATA.chargerFichier("ValeursFoncieres-2024.txt");
+                if (donneesGlobales.isEmpty()) {
+                    SwingUtilities.invokeLater(() -> 
+                        JOptionPane.showMessageDialog(FenetrePrincipale.this, 
+                            "Attention : Le fichier de données n'a pas été trouvé ou est vide.", 
+                            "Données introuvables", JOptionPane.WARNING_MESSAGE)
+                    );
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        });
+        chargementThread.start();
+    }
+
+    private void genererRapportHTML() {
+        if (donneesGlobales == null || donneesGlobales.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Les données sont en cours de chargement ou le fichier est introuvable.", "Veuillez patienter", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // 1. Récupération des filtres de l'interface
+        boolean isVille = radioVille.isSelected();
+        String nomZone = txtLocalisationSaisie.getText().trim();
+        if (nomZone.equals(placeholderActuel)) nomZone = "";
+
+        String prixMin = txtPrixMin.getText().trim();
+        String prixMax = txtPrixMax.getText().trim();
+
+        String typeBien = (String) comboTypeBien.getSelectedItem();
+        if (comboTypeBien.getSelectedIndex() == 0) typeBien = "Tous";
+
+        // Déduction de la surface minimum en fonction du choix de la combobox
+        String surfaceMin = "0";
+        int surfaceIndex = comboSurfaceHab.getSelectedIndex();
+        if (surfaceIndex == 1) surfaceMin = "30";
+        else if (surfaceIndex == 2) surfaceMin = "50";
+        else if (surfaceIndex == 3) surfaceMin = "100";
+        else if (surfaceIndex == 4) surfaceMin = "500";
+
+        // 2. Application des filtres métier (Nouvelle signature)
+        List<Transaction> transactionsFiltrees = MoteurFiltres.appliquerFiltres(
+            donneesGlobales, isVille, nomZone, prixMin, prixMax, typeBien, surfaceMin
+        );
+
+        if (transactionsFiltrees.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Aucune transaction ne correspond à vos filtres actuels.\nEssayez d'élargir vos critères.", "Aucun résultat", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+
+        // 3. Utilisation de votre nouvelle fonction de tri (On trie par PRIX croissant par défaut)
+        MoteurFiltres.trierTransactions(transactionsFiltrees, CritereTri.PRIX, true);
+
+        // 4. Lancement de la génération HTML
+        String titreDuRapport = "Analyse DVF - " + (nomZone.isEmpty() ? "National" : nomZone);
+        GenerateurHTML.genererEtOuvrirHTML(transactionsFiltrees, titreDuRapport);
+
+        // 5. Forcer l'ouverture sécurisée (Correction pour le bug Chrome sur les PC Linux de la fac)
+        forcerOuvertureNavigateur(new File("visualisation.html"));
+    }
+
+    /**
+     * Tente d'ouvrir le fichier HTML généré avec Firefox si on détecte que l'on est
+     * sur une machine Linux (comme à l'Université), sinon laisse le comportement normal.
+     */
+    private void forcerOuvertureNavigateur(File htmlFile) {
         try {
-            // 1. On utilise votre classe Groupe
-            Groupe rapportGraphique = new Groupe();
-            
-            // 2. On instancie VOTRE vraie classe Camembert
-            Camembert monCamembert = new Camembert(300, 300, 200);
-            
-            // On ajoute des secteurs pour simuler des données (ça vient de votre code)
-            monCamembert.ajouterSecteur("red", 0.50);
-            monCamembert.ajouterSecteur("blue", 0.30);
-            monCamembert.ajouterSecteur("green", 0.20);
-            
-            rapportGraphique.ajouter(monCamembert);
-            
-            // 3. On génère le code SVG
-            String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">\n"
-                              + rapportGraphique.enSVG() + "\n" 
-                              + "</svg>";
-            
-            // 4. On sauvegarde le fichier
-            Path cheminFichier = Paths.get("Rapport_DVF_Genere.svg");
-            Files.writeString(cheminFichier, contenuSvg);
-            
-            JOptionPane.showMessageDialog(this, 
-                "Succès ! Le fichier a été généré avec VOTRE classe Camembert.\n" +
-                "Il est sauvegardé ici : " + cheminFichier.toAbsolutePath(), 
-                "Génération terminée", JOptionPane.INFORMATION_MESSAGE);
-                
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Erreur : " + ex.getMessage(), "Erreur", JOptionPane.ERROR_MESSAGE);
+            String os = System.getProperty("os.name").toLowerCase();
+            if (os.contains("nix") || os.contains("nux") || os.contains("aix")) {
+                System.out.println("Système Linux détecté : Forçage de l'ouverture avec Firefox.");
+                Runtime.getRuntime().exec(new String[]{"firefox", htmlFile.getAbsolutePath()});
+            }
+        } catch (Exception e) {
+            System.err.println("Erreur lors de l'ouverture forcée de Firefox : " + e.getMessage());
         }
     }
 
     // ==========================================
-    // MÉTHODES UTILITAIRES
+    // MÉTHODES UTILITAIRES (UI)
     // ==========================================
     private JPanel creerPanelCategorie(String titre) {
         JPanel panel = new JPanel();
@@ -326,7 +381,7 @@ public class FenetrePrincipale extends JFrame {
         }
 
         if (comboTypeBien.getSelectedIndex() > 0) addRow.accept("Type de bien", (String) comboTypeBien.getSelectedItem());
-        if (comboSurfaceHab.getSelectedIndex() > 0) addRow.accept("Surface habitable", (String) comboSurfaceHab.getSelectedItem());
+        if (comboSurfaceHab.getSelectedIndex() > 0) addRow.accept("Surface minimum", (String) comboSurfaceHab.getSelectedItem());
 
         addRow.accept("Indicateur calculé", (String) comboStatistique.getSelectedItem());
         addRow.accept("Format visuel", (String) comboTypeGraphique.getSelectedItem());
@@ -347,9 +402,6 @@ public class FenetrePrincipale extends JFrame {
         }
     }
 
-    /**
-     * Vrai graphique Camembert (pas de Donut !)
-     */
     private BufferedImage creerImageCamembertDemo() {
         BufferedImage image = new BufferedImage(350, 350, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g2d = image.createGraphics();
@@ -365,8 +417,6 @@ public class FenetrePrincipale extends JFrame {
 
         g2d.setColor(new Color(21, 101, 192));
         g2d.fillArc(x, y, w, h, 280, 80);
-
-        // J'AI SUPPRIMÉ LA LIGNE QUI DESSINAIT LE TROU DU DONUT ICI
         
         g2d.dispose();
         return image;
