@@ -96,7 +96,7 @@ public class Carre implements IForme {
         // 2. On génère la chaîne avec String.format (notez l'utilisation de coinX et
         // coinY)
         return String.format(
-                "<rect x=\"%f\" y=\"%f\" width=\"%f\" height=\"%f\" fill=\"%s\" stroke=\"black\" />",
+                "<rect x=\"%f\" y=\"%f\" width=\"%f\" height=\"%f\" fill=\"%s\" stroke=\"black\"%s />",
                 coinX, coinY, cote, cote, couleur, transformation);
     }
 

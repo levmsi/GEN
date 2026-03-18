@@ -29,34 +29,65 @@ public class DiagBarres implements IDataVisualiseur {
         return this;
     }
 
-@Override
-public IDataVisualiseur agencer() {
-    this.formes.clear();
-    double y = 50;
-    double hauteurBarre = 30;
-    double espace = 10;
-    double echelle = 2.0; // Facteur pour agrandir le dessin
+    @Override
+    public IDataVisualiseur agencer() {
+        this.formes.clear();
+        if (series.isEmpty())
+            return this;
 
-    if (!series.isEmpty()) {
-        double[] donnees = series.get(0);
-        for (int i = 0; i < donnees.length; i++) {
-            // Création d'une barre horizontale
-            // On utilise Carre(Point, cote) puis on redimensionne
-            IForme barre = new Carre(new Point(50, y + i * (hauteurBarre + espace)), hauteurBarre);
-            
-            // On étire le carré sur l'axe X pour en faire une barre
-            // px = la valeur de la donnée, py = 1 (on garde la hauteur de base)
-            barre.redimensionner(donnees[i] * echelle, 1);
-            
-            // TRÈS IMPORTANT : Donne une couleur par défaut pour le test
-            barre.colorier("blue");
-            
-            this.formes.add(barre);
+        // --- PARAMÈTRES ---
+        double xAxeY = 80.0;
+        double ySol = 400.0; // Le bas du graphique
+        double largeurBarre = 60.0; // Les barres empilées sont souvent plus larges
+        double espaceEntreGroupes = 100.0;
+        double hMaxGraph = 300.0; // Hauteur totale maximum du cumul
+        double fontSize = 12.0;
+
+        // 1. TROUVER LE MAXIMUM DE LA SOMME (pour l'échelle)
+        // Contrairement à avant, on cherche la somme la plus grande d'un groupe
+        double maxSomme = 0;
+        for (double[] serie : series) {
+            double somme = 0;
+            for (double d : serie)
+                somme += d;
+            if (somme > maxSomme)
+                maxSomme = somme;
         }
-    }
-    return this;
-}
+        if (maxSomme == 0)
+            maxSomme = 1;
 
+        // 2. GÉNÉRATION DES EMPILEMENTS
+        for (int j = 0; j < series.size(); j++) {
+            double[] donnees = series.get(j);
+            double xGroupe = xAxeY + 50 + j * (largeurBarre + espaceEntreGroupes);
+
+            // Variable pour garder trace de l'endroit où on s'est arrêté d'empiler
+            double yCumule = ySol;
+
+            for (int i = 0; i < donnees.length; i++) {
+                // Hauteur de la portion actuelle
+                double hauteurPortion = (donnees[i] / maxSomme) * hMaxGraph;
+
+                // On dessine le rectangle
+                // Il commence à (yCumule - hauteur) pour monter
+                IForme portion = new Rectangle(xGroupe, yCumule - hauteurPortion, largeurBarre, hauteurPortion);
+                this.formes.add(portion);
+
+                // ON MET À JOUR LE CUMUL : la prochaine portion sera au-dessus
+                yCumule -= hauteurPortion;
+            }
+
+            // Légende sous la pile (ex: "2010")
+            if (legendes != null && j < legendes.length) {
+                this.formes.add(new Texte(xGroupe + largeurBarre / 2, ySol + 20, fontSize, legendes[j]));
+            }
+        }
+
+        // 3. AXE HORIZONTAL
+        this.formes.add(new Ligne(xAxeY, ySol, xAxeY + 500, ySol));
+
+        return this;
+    }
     // --- Implémentation de IForme (Contrats et Délégation) ---
 
     @Override
@@ -120,7 +151,8 @@ public IDataVisualiseur agencer() {
 
     @Override
     public IForme tourner(int angle) {
-        for (IForme f : formes) f.tourner(angle);
+        for (IForme f : formes)
+            f.tourner(angle);
         return this;
     }
 
