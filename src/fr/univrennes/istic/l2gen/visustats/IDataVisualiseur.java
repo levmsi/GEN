@@ -24,7 +24,7 @@ public interface IDataVisualiseur extends IForme {
     /**
      * Définit les légendes des catégories (ex: "Ventes", "Pertes").
      * * @param legendes Liste des noms de catégories.
-     * 
+     *
      * @pre legendes != null
      * @return L'instance actuelle.
      */

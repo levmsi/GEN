@@ -1,34 +1,36 @@
-package test.fr.univrennes.istic.l2gen;
+package fr.univrennes.istic.l2gen;
 
 import fr.univrennes.istic.l2gen.visustats.*;
 import java.io.FileWriter;
-import java.io.IOException;
 
 public class TestVisualisation {
     public static void main(String[] args) {
-        // 1. Créer le diagramme
-        IDataVisualiseur diag = new DiagColonnes("Test Prix M2");
+        // 1. Initialisation
+        IDataVisualiseur monDiag = new DiagBarres("Prix Immobilier");
         
-        // 2. Ajouter des données de test (ex: prix fictifs)
-        diag.ajouterDonnees("Prix", 450.0, 300.0, 550.0, 200.0);
-        diag.legender("Rennes", "Nantes", "Paris", "Brest");
+        // 2. Données de test
+        monDiag.ajouterDonnees("Janvier", 100.0, 150.0, 80.0, 200.0);
+        monDiag.legender("Rennes", "Nantes", "Brest", "Vannes");
         
-        // 3. Calculer les positions et générer le SVG
-    diag.agencer();
-    String contenuSVG = diag.enSVG();
-    System.out.println("DEBUG SVG : " + contenuSVG); // Regarde dans la console si du texte s'affiche
+        // 3. Calcul de l'agencement
+        monDiag.agencer();
+        
+        // 4. Génération du fichier HTML
+        // On ajoute le xmlns pour que le navigateur reconnaisse le format SVG
+        String svgInterne = monDiag.enSVG();
+        String html = "<html>" +
+                    "<body>" +
+                    "<h1>Visualisation DVF - Test</h1>" +
+                    "<svg width='1000' height='800' xmlns='http://www.w3.org/2000/svg' style='border:1px solid black;'>" +
+                    svgInterne +
+                    "</svg>" +
+                    "</body>" +
+                    "</html>";
 
-        // 4. Créer le fichier HTML
-        String html = "<html><body><h1>Mon Diagramme</h1>"
-            + "<svg width='1000' height='600' viewBox='0 0 1000 1000' xmlns='http://www.w3.org/2000/svg'>" 
-            + contenuSVG
-            + "</svg>"
-            + "</body></html>";
-
-        try (FileWriter fw = new FileWriter("output/test.html")) {
-            fw.write(html);
-            System.out.println("Fichier généré dans output/test.html !");
-        } catch (IOException e) {
+        try (FileWriter writer = new FileWriter("output/mon_diagramme.html")) {
+            writer.write(html);
+            System.out.println("Succès ! Ouvrez 'output/mon_diagramme.html' dans votre navigateur.");
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
