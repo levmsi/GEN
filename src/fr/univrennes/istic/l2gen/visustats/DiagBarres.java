@@ -29,31 +29,33 @@ public class DiagBarres implements IDataVisualiseur {
         return this;
     }
 
-    @Override
-    public IDataVisualiseur agencer() {
-        this.formes.clear();
-        double yInitial = 50;
-        double hauteurBarre = 30; // La hauteur devient fixe pour des barres horizontales
-        double espace = 15;
+@Override
+public IDataVisualiseur agencer() {
+    this.formes.clear();
+    double y = 50;
+    double hauteurBarre = 30;
+    double espace = 10;
+    double echelle = 2.0; // Facteur pour agrandir le dessin
 
-        if (!series.isEmpty()) {
-            double[] donnees = series.get(0);
-            for (int i = 0; i < donnees.length; i++) {
-                double valeur = donnees[i];
-                // On crée un "Carré" de base
-                // On le place sur l'axe Y de manière descendante
-                IForme barre = new Carre(new Point(100, yInitial + i * (hauteurBarre + espace)), hauteurBarre);
-                
-                // On redimensionne sur l'axe X pour créer la longueur de la barre
-                // px = facteur d'échelle pour la largeur (la donnée)
-                // py = 1 (on garde la hauteur fixe définie par le Carré)
-                barre.redimensionner(valeur / 10.0, 1); 
-                
-                this.formes.add(barre);
-            }
+    if (!series.isEmpty()) {
+        double[] donnees = series.get(0);
+        for (int i = 0; i < donnees.length; i++) {
+            // Création d'une barre horizontale
+            // On utilise Carre(Point, cote) puis on redimensionne
+            IForme barre = new Carre(new Point(50, y + i * (hauteurBarre + espace)), hauteurBarre);
+            
+            // On étire le carré sur l'axe X pour en faire une barre
+            // px = la valeur de la donnée, py = 1 (on garde la hauteur de base)
+            barre.redimensionner(donnees[i] * echelle, 1);
+            
+            // TRÈS IMPORTANT : Donne une couleur par défaut pour le test
+            barre.colorier("blue");
+            
+            this.formes.add(barre);
         }
-        return this;
     }
+    return this;
+}
 
     // --- Implémentation de IForme (Contrats et Délégation) ---
 
