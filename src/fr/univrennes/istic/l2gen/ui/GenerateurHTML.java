@@ -1,12 +1,12 @@
 package fr.univrennes.istic.l2gen.ui;
 
+import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA;
 import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
 import java.awt.Desktop;
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
 import java.util.List;
 
 public class GenerateurHTML {
@@ -55,22 +55,8 @@ public class GenerateurHTML {
     // TEST AUTONOME
     // ==========================================
     public static void main(String[] args) {
-        List<Transaction> testData = new ArrayList<>();
-        
-        // Ajout de données fictives pour le test
-        for(int i=0; i<10; i++) testData.add(creerFake("Maison"));
-        for(int i=0; i<15; i++) testData.add(creerFake("Appartement"));
-        for(int i=0; i<5; i++)  testData.add(creerFake("Dépendance"));
-        for(int i=0; i<2; i++)  testData.add(creerFake("Local"));
+       List<ExtracteurDATA.Transaction> data = ExtracteurDATA.chargerFichier("ValeursFoncieres-2024.txt");
 
-        genererEtOuvrirHTML(testData, "Répartition Immobilière 2024");
-    }
-
-    private static Transaction creerFake(String type) {
-        Transaction t = new Transaction();
-        t.typeLocal = type;
-        t.valeurFonciere = "200000,00";
-        t.commune = "Rennes";
-        return t;
+        genererEtOuvrirHTML(data, "Répartition Immobilière 2024");
     }
 }

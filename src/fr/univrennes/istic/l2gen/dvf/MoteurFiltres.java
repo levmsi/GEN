@@ -147,30 +147,26 @@ public class MoteurFiltres {
 
         listeTest.add(t1); listeTest.add(t2); listeTest.add(t3);
 
-        // Affichage initial
-        System.out.println("--- Liste d'origine ---");
-        listeTest.forEach(System.out::println);
+       System.out.println("\n--- TEST 5 : Filtrage (Garder uniquement les Maisons) ---");
+        
+        // On utilise appliquerFiltres en lui demandant spécifiquement des "Maison"
+        List<Transaction> listeFiltree = appliquerFiltres(
+            listeTest, 
+            false, null,   // On ne filtre pas par ville
+            "0", "0",      // Pas de limite de prix min/max
+            "Maison",      // C'est ici qu'on masque tout ce qui n'est pas une "Maison" !
+            "0"            // Pas de limite de surface de terrain
+        );
 
-        // TEST 1 : Tri par PRIX CROISSANT (Le moins cher en premier)
-        System.out.println("\n--- Tri par PRIX (Croissant) ---");
-        trierTransactions(listeTest, CritereTri.PRIX, true);
-        listeTest.forEach(System.out::println); // Attendu : Brest (150k), Rennes (250k), Paris (850k)
+        System.out.println("Résultat après filtrage :");
+        listeFiltree.forEach(System.out::println); 
+        // Attendu : Paris (Appartement) a disparu. Il ne reste que Rennes et Brest.
 
-        // TEST 2 : Tri par PRIX DÉCROISSANT (Le plus cher en premier)
-        System.out.println("\n--- Tri par PRIX (Décroissant) ---");
-        trierTransactions(listeTest, CritereTri.PRIX, false);
-        listeTest.forEach(System.out::println); // Attendu : Paris (850k), Rennes (250k), Brest (150k)
-
-        // TEST 3 : Tri Alphabétique par VILLE
-        System.out.println("\n--- Tri par VILLE (Alphabétique) ---");
-        trierTransactions(listeTest, CritereTri.COMMUNE, true);
-        listeTest.forEach(System.out::println); // Attendu : Brest, Paris, Rennes
-
-        // TEST 4 : Tri Chronologique par DATE
-        System.out.println("\n--- Tri par DATE (Plus ancien au plus récent) ---");
-        trierTransactions(listeTest, CritereTri.DATE, true);
-        listeTest.forEach(System.out::println); // Attendu : Paris (Janvier), Rennes (Février), Brest (Mars)
-
-        System.out.println("\n=== TOUS LES TESTS SONT PASSÉS ! ===");
+        // En bonus, on peut trier cette nouvelle liste masquée
+        System.out.println("\n--- TEST 5 (suite) : Tri de la liste filtrée par PRIX (Croissant) ---");
+        trierTransactions(listeFiltree, CritereTri.PRIX, true);
+        
+        listeFiltree.forEach(System.out::println); 
+        // Attendu : Brest (150k) en premier, puis Rennes (250k).
     }
 }
