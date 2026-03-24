@@ -19,7 +19,10 @@ public class Cercle implements IForme {
     private double rayon;
 
     /** La couleur de remplissage du cercle. */
-    private String couleur = "black";
+    private String couleur = "white";
+
+    private String couleurTrait = "black";
+
 
     /**
      * Construit un nouveau Cercle à partir de coordonnées cartésiennes.
@@ -156,7 +159,7 @@ public class Cercle implements IForme {
      */
     @Override
     public String enSVG() {
-        return "<circle cx=\"" + centre.x() + "\" cy=\"" + centre.y() + "\" r=\"" + rayon + "\" fill=\"" + couleur + "\" />";
+        return "<circle cx=\"" + centre.x() + "\" cy=\"" + centre.y() + "\" r=\"" + rayon + "\" fill=\"" + couleur + "\" stroke=\"" + couleurTrait + "\" />";
     }
     
      /**

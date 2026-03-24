@@ -163,8 +163,8 @@ public class Rectangle implements IForme {
         String transform = (this.angle != 0) ? " transform=\"rotate(" + this.angle + ")\"" : "";
 
         return "<rect x=\"" + x + "\" y=\"" + y + 
-            "\" width=\"" + largeur + "\" height=\"" + hauteur + 
-            "\" fill=\"" + couleur + "\" stroke=\"" + couleurTrait + "\"" + transform + "/>";
+            "\" width=\"" + this.largeur + "\" height=\"" + this.hauteur + 
+            "\" fill=\"" + this.couleur + "\" stroke=\"" + this.couleurTrait + "\"" + transform + "/>";
     }
 
     /**

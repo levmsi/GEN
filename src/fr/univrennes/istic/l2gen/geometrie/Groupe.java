@@ -161,8 +161,11 @@ public class Groupe implements IForme {
             // Applique la couleur courante à l'enfant
             f.colorier(couleurs[colorIndex]);
 
-            // Passe à la couleur suivante, revient à 0 si on dépasse la fin du tableau
-            colorIndex = (colorIndex + 1) % couleurs.length;
+            // Passe à la couleur suivante
+            if (colorIndex == couleurs.length) {
+                break;
+            }
+            colorIndex++;
         }
         return this;
     }
@@ -242,6 +245,66 @@ public class Groupe implements IForme {
         for (IForme f : formes) {
             f.tourner(angle);
         }
+        return this;
+    }
+
+    public List<IForme> getFormes() {
+        return formes;
+    }
+
+    /* *
+    * Vide ce groupe de tous ses elements
+    * @return IForme : ce groupe qui ne contient plus aucun element
+    */
+    public IForme vider() {
+        for (IForme f : formes) {
+            f = null;
+        }
+        return this;
+    }
+
+    /**
+    * @param alignement direction HAUT , BAS , DROITE , GAUCHE tc .
+    * @param cible ligne horizontale ou verticale sur laquelle
+    * doivent s’aligner chacun des elements du groupe
+    * @return IForme
+    */
+    public IForme aligner(Alignement alignement, double cible) {
+        double dx = 0;
+        double dy = 0;
+        switch (alignement) {
+            case GAUCHE:
+                // Cible - bord gauche (centre - largeur/2)
+                dx = cible - (this.centre().x() - this.largeur() / 2.0);
+                break;
+            case DROITE:
+                // Cible - bord droit (centre + largeur/2)
+                dx = cible - (this.centre().x() + this.largeur() / 2.0);
+                break;
+            case HAUT:
+                // Cible - bord haut (centre - hauteur/2)
+                dy = cible - (this.centre().y() - this.hauteur() / 2.0);
+                break;
+            case BAS:
+                // Cible - bord bas (centre + hauteur/2)
+                dy = cible - (this.centre().y() + this.hauteur() / 2.0);
+                System.out.println(dy);
+                break;
+            default:
+                throw new IllegalArgumentException("Alignement inconnu: " + alignement);
+        }
+        return this.deplacer(dx, dy);
+    }
+
+    /* *
+    * @param alignement direction HAUT , BAS , DROITE , GAUCHE tc .
+    * @param cible ligne horizontale ou verticale sur laquelle
+    * doivent s ’ empiler chacun des elements du groupe
+    * @param separation : distance entre chaque element empile
+    * @return IForme
+    */
+    public IForme empilerElements (Alignement alignement , double cible , double separation ) {
+        aligner(alignement, cible + separation);
         return this;
     }
 }

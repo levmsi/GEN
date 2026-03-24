@@ -1,15 +1,16 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
+import java.util.Locale;
+
 public class Carre implements IForme {
     private Point centre;
     private double cote;
     private String couleur = "white";
+    private String couleurTrait = "black";
     private int angle = 0;
 
     public Carre(Point centre, double cote) {
-
         this.centre = centre;
-        this.couleur = "black";
         this.cote = cote;
     }
 
@@ -19,8 +20,7 @@ public class Carre implements IForme {
      * @param cote Longueur du côté du carré.
      */
     public Carre(double x, double y, double cote) {
-        this.centre = new Point(x, y);
-        this.cote = cote;
+        this(new Point(x, y), cote);
     }
 
     /**
@@ -96,8 +96,9 @@ public class Carre implements IForme {
         // 2. On génère la chaîne avec String.format (notez l'utilisation de coinX et
         // coinY)
         return String.format(
-                "<rect x=\"%f\" y=\"%f\" width=\"%f\" height=\"%f\" fill=\"%s\" stroke=\"black\"%s />",
-                coinX, coinY, cote, cote, couleur, transformation);
+                Locale.US,
+                "<rect x=\"%f\" y=\"%f\" width=\"%f\" height=\"%f\" fill=\"%s\" stroke=\"%s\" />",
+                coinX, coinY, cote, cote, couleur, couleurTrait, transformation);
     }
 
     @Override
@@ -128,3 +129,4 @@ public class Carre implements IForme {
         return this; // API Fluent
     }
 }
+

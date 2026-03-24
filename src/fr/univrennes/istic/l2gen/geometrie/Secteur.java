@@ -5,12 +5,18 @@ import java.util.Locale;
 public class Secteur implements IForme {
     private final Point centre;
     private final double rayon;
-    private String couleur = "white";
+    private String couleur = "white"; 
+    private String couleurTrait = "black";
     private double angle; // Retrait du final pour permettre la rotation ou le clonage
-    private final double arc;
+    private double arc;
 
     public Secteur(double x, double y, double rayon, double angle, double arc) {
-        this.centre = new Point(x, y);
+        this(new Point(x, y), rayon, angle, arc);
+    
+    }
+
+    public Secteur(Point p, double rayon, double angle, double arc) {
+        this.centre = p;
         this.rayon = rayon;
         this.angle = angle;
         this.arc = arc;
@@ -19,7 +25,7 @@ public class Secteur implements IForme {
     @Override
     public String description(int indentation) {
         String prefixe = "  ".repeat(indentation);
-        return String.format(Locale.FRANCE, "%sSecteur centre=%d,%d r=%.1f Angle=%.1f Arc=%.1f",
+        return String.format(Locale.US, "%sSecteur centre=%d,%d r=%.1f Angle=%.1f Arc=%.1f",
                 prefixe, (int) centre.x(), (int) centre.y(), rayon, angle, arc);
     }
 
@@ -81,8 +87,8 @@ public class Secteur implements IForme {
         int sweepFlag = (arc > 0) ? 1 : 0;
 
         return String.format(Locale.US,
-                "<path d=\"M %.1f %.1f L %.1f %.1f A %.1f %.1f 0 %d %d %.1f %.1f Z\" fill=\"%s\" stroke=\"black\" />",
-                cx, cy, x1, y1, rayon, rayon, largeArcFlag, sweepFlag, x2, y2, couleur);
+                "<path d=\"M %.2f %.2f L %.2f %.2f A %.2f %.2f 0 %d %d %.2f %.2f Z\" fill=\"%s\" stroke=\"%s\" />",
+                cx, cy, x1, y1, rayon, rayon, largeArcFlag, sweepFlag, x2, y2, couleur, couleurTrait);
     }
 
     @Override
@@ -93,4 +99,7 @@ public class Secteur implements IForme {
 
     public double getAngle() { return angle; }
     public double getArc() { return arc; }
+    public String getCouleur() {
+        return this.couleur;
+    }
 }

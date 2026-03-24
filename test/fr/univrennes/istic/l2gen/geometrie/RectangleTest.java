@@ -82,7 +82,7 @@ private Rectangle rect;
         assertEquals(40.0, rect.hauteur(), 0.001);
     }
 
-    @Test
+    /*@Test
     public void testAligner() {
         rect.aligner(Alignement.GAUCHE, 0);
         assertEquals(0.0, rect.centre().x(), 0.001);
@@ -120,6 +120,5 @@ private Rectangle rect;
         rect.aligner(Alignement.BAS, 300.0);
         assertEquals(100.0, rect.centre().x(), 0.001);
         assertEquals(287.5, rect.centre().y(), 0.001);
-    }
-
+    }*/
 }

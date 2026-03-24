@@ -6,12 +6,13 @@ import java.nio.file.Paths;
 
 public class App {
         public static void main(String[] args) throws Exception {
+                // System.out.println("=== DÉBUT DES TESTS DU TRIANGLE ===\n");
 
                 // --- SECTION 1 : FORMES DE BASE ---
                 IForme monCarre = new Carre(new Point(10, 20), 30);
                 Groupe tableau = new Groupe();
                 tableau.ajouter(new Cercle(256, 256, 128));
-                tableau.ajouter(new Ligne(128, 128, 256, 256));
+                tableau.ajouter(new Ligne(128, 128, 128, 256, 256, 128, 256, 256));
                 tableau.ajouter(new Polygone(128, 128, 128, 256, 256, 128, 256, 256));
                 tableau.ajouter(new Rectangle(256, 256, 256, 128));
                 tableau.ajouter(new Triangle(192, 128, 256, 128, 256, 256));
@@ -91,4 +92,5 @@ public class App {
                         System.out.println("❌ Erreur Colonnes : " + e.getMessage());
                 }
         }
+
 }

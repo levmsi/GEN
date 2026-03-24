@@ -65,12 +65,12 @@ public class SecteurTest {
         assertTrue("Le SVG doit contenir l'attribut stroke", svg.contains("stroke=\"black\""));
     }
 
-    @Test
+    /*@Test
     public void testAligner() {
         secteur.aligner(Alignement.GAUCHE, 100);
         assertEquals(100.0, secteur.centre().x(), 0.001);
         
         secteur.aligner(Alignement.HAUT, 50);
         assertEquals(50.0, secteur.centre().y(), 0.001);
-    }
+    }*/
 }

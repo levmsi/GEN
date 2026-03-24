@@ -10,6 +10,9 @@ import java.util.List;
  */
 public class Polygone implements IForme {
     private ArrayList<Point> points;
+    private String couleur = "white";
+    private String couleurTrait = "black";
+
 
     /**
      * Calcule le centre géométrique du polygone.
@@ -140,6 +143,9 @@ public class Polygone implements IForme {
      */
     @Override
     public IForme colorier(String... couleurs) {
+        if (couleurs.length > 0) {
+            this.couleur = couleurs[0];
+        }
         return this;
     }
 
@@ -205,7 +211,7 @@ public class Polygone implements IForme {
                 sb.append(" ");
             }
         }
-        sb.append("\" fill=\"white\" stroke=\"black\"/>");
+        sb.append("\" fill=\""+ couleur +"\" stroke=\"" + couleurTrait + "\"/>");
         return sb.toString();
     }
 

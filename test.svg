@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
+  <g>
+  <g>
+  <polyline points="100.0 200.0 400.0 200.0" fill="none" stroke="black"/>
+  <text x="228.400000" y="220.000000" font-size="12.000000" fill="black" stroke="black">Tuturu</text>
+  <g>
+  <rect x="100.0" y="190.0" width="60.0" height="10.0" fill="white" stroke="black"/>
+  <rect x="160.0" y="180.0" width="60.0" height="20.0" fill="white" stroke="black"/>
+  <rect x="220.0" y="170.0" width="60.0" height="30.0" fill="white" stroke="black"/>
+  <rect x="280.0" y="195.0" width="60.0" height="5.0" fill="white" stroke="black"/>
+  <rect x="340.0" y="160.0" width="60.0" height="40.0" fill="white" stroke="black"/>
+</g>
+</g>
+</g>
+</svg>
