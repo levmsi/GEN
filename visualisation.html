@@ -3,39 +3,58 @@
 <head>
     <meta charset='UTF-8'>
     <style>
-        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; padding: 40px; text-align: center; }
-        .card { background: white; padding: 30px; border-radius: 15px; 
-                box-shadow: 0 10px 25px rgba(0,0,0,0.1); display: inline-block; }
-        h1 { color: #1a73e8; margin-bottom: 5px; }
-        .count { color: #5f6368; font-size: 1.1em; margin-bottom: 20px; }
-        .graph-box { background: #ffffff; border: 1px solid #e0e0e0; border-radius: 8px; padding: 20px; }
+        :root { --primary: #2563eb; --bg: #f3f4f6; --text: #1f2937; --card-bg: #ffffff; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); padding: 20px; margin: 0; }
+        .dashboard { max-width: 1200px; margin: 0 auto; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 2px solid #e5e7eb; }
+        .header h1 { color: var(--primary); margin: 0; font-size: 1.8em; }
+        .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .kpi-card { background: var(--card-bg); padding: 15px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 4px solid var(--primary); }
+        .kpi-title { font-size: 0.8em; color: #6b7280; text-transform: uppercase; margin-bottom: 5px; }
+        .kpi-value { font-size: 1.5em; font-weight: bold; color: var(--text); }
+        .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+        .panel { background: var(--card-bg); padding: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+        .panel h2 { margin-top: 0; font-size: 1.2em; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; }
     </style>
 </head>
 <body>
-<div class='card'>
-    <h1>Répartition Immobilière 2024</h1>
-    <p class='count'>Analyse sur 50000 biens trouvés</p>
-    <div class='graph-box'>
-<svg width='500' height='300' viewBox='0 0 500 300' xmlns='http://www.w3.org/2000/svg'>
+<div class='dashboard'>
+    <div class='header'><div><h1>Analyse DVF - National</h1></div></div>
+    <div class='kpi-grid'>
+        <div class='kpi-card'><div class='kpi-title'>Total Transactions</div><div class='kpi-value'>50000</div></div>
+        <div class='kpi-card'><div class='kpi-title'>Prix Moyen</div><div class='kpi-value'>295 839 €</div></div>
+        <div class='kpi-card'><div class='kpi-title'>Prix Max</div><div class='kpi-value'>84 535 416 €</div></div>
+        <div class='kpi-card'><div class='kpi-title'>Surface Terrain Moy.</div><div class='kpi-value'>2181 m²</div></div>
+    </div>
+    <div class='main-grid'>
+        <div class='panel'>
+            <h2>Répartition par Type de bien</h2>
+            <div style='text-align: center; margin-top: 20px;'>
+<svg width='550' height='300' viewBox='0 0 550 300' xmlns='http://www.w3.org/2000/svg'>
 <g>
-  <path d="M 150.0 150.0 L 250.0 150.0 A 100.0 100.0 0 0 1 248.5 167.3 Z" fill="#e74c3c" stroke="black" />
-  <path d="M 150.0 150.0 L 248.5 167.3 A 100.0 100.0 0 0 1 196.2 238.7 Z" fill="#3498db" stroke="black" />
+  <path d="M 150.0 150.0 L 250.0 150.0 A 100.0 100.0 0 0 1 210.9 229.3 Z" fill="#e74c3c" stroke="black" />
+  <path d="M 150.0 150.0 L 210.9 229.3 A 100.0 100.0 0 0 1 196.2 238.7 Z" fill="#3498db" stroke="black" />
   <path d="M 150.0 150.0 L 196.2 238.7 A 100.0 100.0 0 0 1 147.2 250.0 Z" fill="#2ecc71" stroke="black" />
   <path d="M 150.0 150.0 L 147.2 250.0 A 100.0 100.0 0 0 1 52.6 172.9 Z" fill="#f1c40f" stroke="black" />
   <path d="M 150.0 150.0 L 52.6 172.9 A 100.0 100.0 0 1 1 250.0 150.0 Z" fill="#9b59b6" stroke="black" />
 </g>
 <rect x='320' y='50' width='15' height='15' fill='#e74c3c' rx='3' />
-<text x='345' y='62' font-family='sans-serif' font-size='14' fill='#333'>Local industriel. commercial ou assimilé (3%)</text>
+<text x='345' y='62' font-family='sans-serif' font-size='14' fill='#333'>Maison (15%)</text>
 <rect x='320' y='75' width='15' height='15' fill='#3498db' rx='3' />
-<text x='345' y='87' font-family='sans-serif' font-size='14' fill='#333'>Maison (15%)</text>
+<text x='345' y='87' font-family='sans-serif' font-size='14' fill='#333'>Local industriel. commercial ou assimilé (3%)</text>
 <rect x='320' y='100' width='15' height='15' fill='#2ecc71' rx='3' />
 <text x='345' y='112' font-family='sans-serif' font-size='14' fill='#333'>Appartement (8%)</text>
 <rect x='320' y='125' width='15' height='15' fill='#f1c40f' rx='3' />
 <text x='345' y='137' font-family='sans-serif' font-size='14' fill='#333'>Dépendance (21%)</text>
 <rect x='320' y='150' width='15' height='15' fill='#9b59b6' rx='3' />
 <text x='345' y='162' font-family='sans-serif' font-size='14' fill='#333'>Inconnu (54%)</text>
-</svg>    </div>
-    <p style='margin-top:20px; font-size:0.8em; color:#999;'>Généré par le moteur géométrique L2-GEN</p>
+</svg>            </div>
+        </div>
+        <div class='panel'>
+            <h2>Détails</h2>
+            <p style='font-size:0.9em; color:#4b5563;'>Graphique généré dynamiquement à partir des filtres de sélection.</p>
+        </div>
+    </div>
 </div>
 </body>
 </html>
