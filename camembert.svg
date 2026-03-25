@@ -1,9 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="600" height="600">
 <g>
   <g>
-  <path d="M 100.0 100.0 L 300.0 100.0 A 200.0 200.0 0 0 1 100.0 300.0 Z" fill="red" stroke="black" />
-  <path d="M 100.0 100.0 L 100.0 300.0 A 200.0 200.0 0 0 1 100.0 -100.0 Z" fill="blue" stroke="black" />
-  <path d="M 100.0 100.0 L 100.0 -100.0 A 200.0 200.0 0 0 1 300.0 100.0 Z" fill="green" stroke="black" />
+  <circle cx="50.0" cy="50.0" r="100.0" fill="white" stroke="black" />
+  <path d="M 50.00 50.00 L 150.00 50.00 A 100.00 100.00 0 0 1 50.00 150.00 Z" fill="red" stroke="black" />
+  <path d="M 50.00 50.00 L 50.00 150.00 A 100.00 100.00 0 0 1 50.00 -50.00 Z" fill="blue" stroke="black" />
+  <path d="M 50.00 50.00 L 50.00 -50.00 A 100.00 100.00 0 0 1 150.00 50.00 Z" fill="green" stroke="black" />
 </g>
 </g>
 </svg>

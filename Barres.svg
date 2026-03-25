@@ -1,46 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600">
   <rect width="100%" height="100%" fill="white" />
 <g>
-  <text x="350.000000" y="30.000000" font-size="18.000000" text-anchor="middle" fill="black" stroke="black">Emissions de CO2 (en Mt)</text>
+  <text x="350.000000" y="30.000000" font-size="18.000000" fill="black" stroke="black">Emissions de CO2 (en Mt)</text>
   <polyline points="95.0 380.0 100.0 380.0" fill="none" stroke="black"/>
-  <text x="55.000000" y="385.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">6026</text>
+  <text x="55.000000" y="385.000000" font-size="12.000000" fill="black" stroke="black">6026</text>
   <polyline points="95.0 310.0 100.0 310.0" fill="none" stroke="black"/>
-  <text x="55.000000" y="315.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">12052</text>
+  <text x="55.000000" y="315.000000" font-size="12.000000" fill="black" stroke="black">12052</text>
   <polyline points="95.0 240.0 100.0 240.0" fill="none" stroke="black"/>
-  <text x="55.000000" y="245.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">18078</text>
+  <text x="55.000000" y="245.000000" font-size="12.000000" fill="black" stroke="black">18078</text>
   <polyline points="95.0 170.0 100.0 170.0" fill="none" stroke="black"/>
-  <text x="55.000000" y="175.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">24104</text>
+  <text x="55.000000" y="175.000000" font-size="12.000000" fill="black" stroke="black">24104</text>
   <polyline points="95.0 100.0 100.0 100.0" fill="none" stroke="black"/>
-  <text x="55.000000" y="105.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">30130</text>
+  <text x="55.000000" y="105.000000" font-size="12.000000" fill="black" stroke="black">30130</text>
   <rect x="101.0" y="426.76734152007964" width="180.0" height="23.232658479920342" fill="blue" stroke="black"/>
   <rect x="101.0" y="357.06936608031856" width="180.0" height="69.69797543976104" fill="green" stroke="black"/>
   <rect x="101.0" y="171.20809824095585" width="180.0" height="185.86126783936274" fill="red" stroke="black"/>
   <rect x="101.0" y="113.12645204115503" width="180.0" height="58.08164619980086" fill="yellow" stroke="black"/>
   <rect x="101.0" y="100.00000000000001" width="180.0" height="13.126452041154995" fill="brown" stroke="black"/>
-  <text x="191.000000" y="480.000000" font-size="14.000000" text-anchor="middle" fill="black" stroke="black">2010</text>
+  <text x="191.000000" y="480.000000" font-size="14.000000" fill="black" stroke="black">2010</text>
   <rect x="321.0" y="420.9591769000996" width="180.0" height="29.04082309990043" fill="blue" stroke="black"/>
   <rect x="321.0" y="348.93793561234645" width="180.0" height="72.02124128775307" fill="green" stroke="black"/>
   <rect x="321.0" y="145.6521739130435" width="180.0" height="203.285761699303" fill="red" stroke="black"/>
   <rect x="321.0" y="89.89379356123467" width="180.0" height="55.75838035180883" fill="yellow" stroke="black"/>
   <rect x="321.0" y="75.95419847328247" width="180.0" height="13.939595087952208" fill="brown" stroke="black"/>
-  <text x="411.000000" y="480.000000" font-size="14.000000" text-anchor="middle" fill="black" stroke="black">2016</text>
+  <text x="411.000000" y="480.000000" font-size="14.000000" fill="black" stroke="black">2016</text>
   <rect x="541.0" y="420.9591769000996" width="180.0" height="29.04082309990043" fill="blue" stroke="black"/>
   <rect x="541.0" y="348.93793561234645" width="180.0" height="72.02124128775307" fill="green" stroke="black"/>
   <rect x="541.0" y="145.6521739130435" width="180.0" height="203.285761699303" fill="red" stroke="black"/>
   <rect x="541.0" y="89.89379356123467" width="180.0" height="55.75838035180883" fill="yellow" stroke="black"/>
   <rect x="541.0" y="75.95419847328247" width="180.0" height="13.939595087952208" fill="brown" stroke="black"/>
-  <text x="631.000000" y="480.000000" font-size="14.000000" text-anchor="middle" fill="black" stroke="black">2020</text>
+  <text x="631.000000" y="480.000000" font-size="14.000000" fill="black" stroke="black">2020</text>
   <polyline points="100.0 450.0 721.0 450.0" fill="none" stroke="black"/>
   <polyline points="100.0 450.0 100.0 80.0" fill="none" stroke="black"/>
   <rect x="100.0" y="507.5" width="15.0" height="15.0" fill="blue" stroke="black"/>
-  <text x="155.000000" y="520.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">Afrique</text>
+  <text x="155.000000" y="520.000000" font-size="12.000000" fill="black" stroke="black">Afrique</text>
   <rect x="225.0" y="507.5" width="15.0" height="15.0" fill="green" stroke="black"/>
-  <text x="280.000000" y="520.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">Amérique</text>
+  <text x="280.000000" y="520.000000" font-size="12.000000" fill="black" stroke="black">Amérique</text>
   <rect x="350.0" y="507.5" width="15.0" height="15.0" fill="red" stroke="black"/>
-  <text x="405.000000" y="520.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">Asie</text>
+  <text x="405.000000" y="520.000000" font-size="12.000000" fill="black" stroke="black">Asie</text>
   <rect x="475.0" y="507.5" width="15.0" height="15.0" fill="yellow" stroke="black"/>
-  <text x="530.000000" y="520.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">Europe</text>
+  <text x="530.000000" y="520.000000" font-size="12.000000" fill="black" stroke="black">Europe</text>
   <rect x="600.0" y="507.5" width="15.0" height="15.0" fill="brown" stroke="black"/>
-  <text x="655.000000" y="520.000000" font-size="12.000000" text-anchor="middle" fill="black" stroke="black">Océanie</text>
+  <text x="655.000000" y="520.000000" font-size="12.000000" fill="black" stroke="black">Océanie</text>
 </g>
 </svg>

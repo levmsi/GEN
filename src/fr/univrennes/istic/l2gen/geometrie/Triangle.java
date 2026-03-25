@@ -14,7 +14,8 @@ public class Triangle implements IForme {
     /** Le troisième sommet du triangle. */
     private Point p3;
     /** La couleur de remplissage du triangle (par défaut "white"). */
-    private String couleur;
+    private String couleur = "white";
+    private String couleurTrait = "black";
 
     private int angle = 0;
 
@@ -29,20 +30,6 @@ public class Triangle implements IForme {
         this.p1 = p1;
         this.p2 = p2;
         this.p3 = p3;
-        this.couleur = "white";
-    }
-
-    /**
-     * Constructeur PRIVÉ : utilisé pour cloner le triangle en gardant sa couleur
-     *
-     * @param p1 Le premier point (sommet).
-     * @param p2 Le deuxième point (sommet).
-     * @param p3 Le troisième point (sommet).
-     * @param couleur La couleur de remplissage du triangle.
-     */
-    public Triangle(Point p1, Point p2, Point p3, String couleur) {
-        this(p1, p2, p3);
-        this.couleur = couleur;
     }
 
     /**
@@ -137,10 +124,10 @@ public class Triangle implements IForme {
      */
     @Override
     public IForme deplacer(double dx, double dy) {
-        return new Triangle(
-                this.p1.plus(dx, dy),
-                this.p2.plus(dx, dy),
-                this.p3.plus(dx, dy), this.couleur);     
+        this.p1 = p1.plus(new Point(dx, dy));
+        this.p2 = p2.plus(new Point(dx, dy));
+        this.p3 = p3.plus(new Point(dx, dy));
+        return this;
     }
 
     /**
@@ -150,7 +137,9 @@ public class Triangle implements IForme {
      */
     @Override
     public IForme dupliquer() {
-        return new Triangle(p1, p2, p3 , this.couleur);
+        Triangle t = new Triangle(p1, p2, p3);
+        t.colorier(this.couleur);
+        return t;
     }
 
     /**
@@ -163,10 +152,12 @@ public class Triangle implements IForme {
      */
     @Override
     public IForme redimensionner(double px, double py) {
-        return new Triangle(
+        Triangle t = new Triangle(
                 new Point(p1.x() * px, p1.y() * py),
                 new Point(p2.x() * px, p2.y() * py),
-                new Point(p3.x() * px, p3.y() * py), this.couleur);
+                new Point(p3.x() * px, p3.y() * py));
+        t.colorier(this.couleur);
+        return t;
     }
 
     /**
@@ -185,7 +176,7 @@ public class Triangle implements IForme {
         if(this.angle != 0) {
             sb.append("transform=rotate(" + this.angle + ")");
         }
-        sb.append("\" fill=\"" + this.couleur + "\" stroke=\"black\"/>");
+        sb.append("\" fill=\"" + this.couleur + "\" stroke=\"" + couleurTrait + "\"/>");
         return sb.toString();
     }
 
@@ -201,8 +192,7 @@ public class Triangle implements IForme {
         if (couleurs.length > 0) {
             nouvelleCouleur = couleurs[0];
         }
-        // On retourne un nouveau triangle identique géométriquement, mais avec la nouvelle couleur
-        return new Triangle(this.p1, this.p2, this.p3, nouvelleCouleur);
+        return this;
     }
 
     @Override 

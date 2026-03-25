@@ -1,5 +1,7 @@
 package fr.univrennes.istic.l2gen.geometrie;
 
+import java.util.Locale;
+
 /**
  * La classe Texte représente une chaîne de caractères positionnée graphiquement
  * dans un plan 2D.
@@ -39,7 +41,11 @@ public class Texte implements IForme {
      * @param texte    La chaîne de caractères à afficher.
      */
     public Texte(double x, double y, double fontSize, String texte) {
-        this.position = new Point(x, y);
+        this(new Point(x, y), fontSize, texte);
+    }
+
+    public Texte(Point position, double fontSize, String texte) {
+        this.position = position;
         this.fontSize = fontSize;
         this.texte = texte;
     }
@@ -51,7 +57,7 @@ public class Texte implements IForme {
      */
     @Override
     public Point centre() {
-        return position;
+        return new Point(this.position.x()+(this.largeur()/2), this.position.y());
     }
 
     /**
@@ -123,17 +129,24 @@ public class Texte implements IForme {
      */
     @Override
     public String enSVG() {
-        String transformAttr = "";
-        if (this.angle != 0) {
-            // Applique une rotation autour de la position (x, y) du texte
-            transformAttr = String.format(java.util.Locale.US, " transform=\"rotate(%d, %f, %f)\"",
-                    this.angle, position.x(), position.y());
-        }
-
-        return String.format(java.util.Locale.US,
-                "<text x=\"%f\" y=\"%f\" font-size=\"%f\" text-anchor=\"middle\" fill=\"%s\" stroke=\"%s\"%s>%s</text>",
-                position.x(), position.y(), fontSize, couleur, couleur, transformAttr, texte);
+        return String.format(
+            Locale.US,
+            "<text x=\"%f\" y=\"%f\" font-size=\"%f\" fill=\"%s\" stroke=\"%s\">%s</text>",
+            position.x(),
+            position.y(),
+            fontSize,
+            couleur,
+            couleur,
+            escapeXML(texte)
+        );
     }
+
+    private static String escapeXML(String text) {
+    return text
+            .replace("&", "&amp;")
+            .replace("<", "&lt;")
+            .replace(">", "&gt;");
+}
 
     /**
      * Retourne la hauteur approximative du texte (basée sur la taille de police).

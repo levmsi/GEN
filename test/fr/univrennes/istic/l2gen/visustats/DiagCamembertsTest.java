@@ -1,4 +1,4 @@
-package test.fr.univrennes.istic.l2gen.visustats;
+package fr.univrennes.istic.l2gen.visustats;
 
 import org.junit.Test;
 
