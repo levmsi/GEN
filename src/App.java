@@ -18,13 +18,15 @@ public class App {
                 tableau.ajouter(monCarre);
 
                 try {
-                        String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\">\n"
-                                        + tableau.enSVG() + "\n"
+                        String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">\n"
+                                        + "  <rect width=\"100%\" height=\"100%\" fill=\"white\" />\n" // Fond blanc
                                         + "</svg>";
-                        Files.writeString(Paths.get("Formes.svg"), contenuSvg);
-                        System.out.println("✅ Fichier Formes.svg sauvegardé !");
+
+                        Files.writeString(Paths.get("Emissions_CO2.svg"), contenuSvg);
+                        System.out.println("✅ Graphique avec titre et fond blanc généré !");
+
                 } catch (Exception e) {
-                        System.out.println("❌ Erreur Formes : " + e.getMessage());
+                        e.printStackTrace();
                 }
 
                 // --- SECTION 2 : CAMEMBERT ---
@@ -47,48 +49,61 @@ public class App {
 
                 // --- SECTION 3 : DIAGRAMME EN BARRES (Horizontal) ---
                 try {
-                        IDataVisualiseur diagBarres = new DiagBarres("Prix Moyen");
-                        diagBarres.ajouterDonnees("Valeur", 500.0, 300.0, 250.0, 600.0);
-                        diagBarres.legender("Rennes", "Nantes", "Brest", "Vannes");
+                        IDataVisualiseur diagBarres = new DiagBarres("Émissions de CO2");
+                        diagBarres.ajouterDonnees("2010", 2000.0, 6000.0, 16000.0, 5000.0, 1130.0);
+                        diagBarres.ajouterDonnees("2016", 2500.0, 6200.0, 17500.0, 4800.0, 1200.0);
+                        diagBarres.ajouterDonnees("2020", 2500.0, 6200.0, 17500.0, 4800.0, 1200.0);
+                        diagBarres.legender("Afrique", "Amérique", "Asie", "Europe", "Océanie");
+                        diagBarres.colorier("blue", "green", "red", "yellow", "brown");
                         diagBarres.agencer();
-                        diagBarres.colorier("orange", "purple", "cyan", "brown");
 
+                        // Construction du SVG avec le rectangle de fond blanc
                         String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">\n"
+                                        + "  <rect width=\"100%\" height=\"100%\" fill=\"white\" />\n" // <-- CETTE
+                                                                                                       // LIGNE AJOUTE
+                                                                                                       // LE FOND BLANC
                                         + diagBarres.enSVG() + "\n"
                                         + "</svg>";
+
                         Files.writeString(Paths.get("Barres.svg"), contenuSvg);
-                        System.out.println("✅ Fichier Barres.svg sauvegardé !");
+                        System.out.println("✅ Fichier Barres.svg sauvegardé avec fond blanc !");
                 } catch (Exception e) {
                         System.out.println("❌ Erreur Barres : " + e.getMessage());
                 }
 
-                // --- SECTION 4 : DIAGRAMME EN COLONNES (Vertical) ---
+                // --- SECTION 4 : DIAGRAMME EN COLONNES (Vertical Côte à Côte) ---
                 System.out.println("--- Génération du fichier SVG Colonnes ---");
                 try {
-                        // Assure-toi d'avoir importé ou créé DiagColonnes
                         IDataVisualiseur diagColonnes = new DiagColonnes("Émissions CO2");
 
-                        // On ajoute plusieurs séries pour tester le groupement (comme sur ton image
-                        // CO2)
-                        // Dans ta SECTION 4 :
-                        diagColonnes.ajouterDonnees("2010", 15000.0, 7000.0, 4000.0);
-                        diagColonnes.ajouterDonnees("2015", 17500.0, 6800.0, 4200.0);
-                        diagColonnes.ajouterDonnees("2020", 18500.0, 6500.0, 4500.0);
+                        // 1. On ajoute les données pour les 5 continents (Afrique, Amérique, Asie,
+                        // Europe, Océanie)
+                        diagColonnes.ajouterDonnees("2010", 2000.0, 6000.0, 16000.0, 5000.0, 1130.0);
+                        diagColonnes.ajouterDonnees("2016", 2500.0, 6200.0, 17500.0, 4800.0, 1200.0);
+                        diagColonnes.ajouterDonnees("2020", 3000.0, 6500.0, 18500.0, 4500.0, 1300.0);
 
-                        diagColonnes.legender("2010", "2015", "2020");
+                        // 2. On définit les noms des continents pour la légende du bas
+                        diagColonnes.legender("Afrique", "Amérique", "Asie", "Europe", "Océanie");
+
+                        // 3. On définit les couleurs (doit être fait AVANT agencer si tu veux qu'elles
+                        // soient prises en compte)
+                        diagColonnes.colorier("blue", "green", "red", "yellow", "brown");
+
+                        // 4. On génère la disposition (calcul des barres, titre et légende)
                         diagColonnes.agencer();
 
-                        // On définit une couleur par catégorie (ex: Asie, Amérique, Afrique)
-                        diagColonnes.colorier("#E63946", "#2A9D8F", "#457B9D"); // Rouge, Vert, Bleu
-
+                        // 5. Création du SVG avec fond blanc
                         String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">\n"
+                                        + "  <rect width=\"100%\" height=\"100%\" fill=\"white\" />\n"
                                         + diagColonnes.enSVG() + "\n"
                                         + "</svg>";
 
                         Files.writeString(Paths.get("Colonnes.svg"), contenuSvg);
-                        System.out.println("✅ Fichier Colonnes.svg sauvegardé !");
+                        System.out.println("✅ Fichier Colonnes.svg sauvegardé avec succès !");
+
                 } catch (Exception e) {
                         System.out.println("❌ Erreur Colonnes : " + e.getMessage());
+                        e.printStackTrace();
                 }
         }
 }

@@ -7,9 +7,11 @@ import java.util.List;
 public class DiagColonnes implements IDataVisualiseur {
     private String titre;
     private List<double[]> series = new ArrayList<>();
-    private String[] legendes;
     // La liste qui contient les formes réelles (les barres)
     private List<IForme> formes = new ArrayList<>();
+    private String[] legendesCategories;
+    private String[] tabCouleurs = { "blue", "green", "red", "yellow", "brown" };
+    private List<String> etiquettes = new ArrayList<>();
 
     public DiagColonnes(String titre) {
         this.titre = titre;
@@ -26,72 +28,84 @@ public class DiagColonnes implements IDataVisualiseur {
 
     @Override
     public IDataVisualiseur legender(String... legendes) {
-        this.legendes = legendes;
+        this.legendesCategories = legendes;
         return this;
     }
-
-    @Override
+@Override
     public IDataVisualiseur agencer() {
         this.formes.clear();
         if (series.isEmpty())
             return this;
 
         // --- PARAMÈTRES DE MISE EN PAGE ---
-        double xAxeY = 80.0;
-        double ySol = 450.0; // La coordonnée Y de l'axe horizontal (le sol)
-        double hMaxGraph = 350.0; // Hauteur maximum en pixels pour la plus grande valeur
-        double largeurBarre = 25.0;
-        double espaceEntreGroupes = 70.0;
-        double espaceInterne = 5.0;
-        double fontSize = 14.0;
+        double xAxeY = 100.0;
+        double ySol = 450.0;
+        double hMaxGraph = 350.0;
+        double maxEchelle = 30130.0; // Ton échelle de référence
+        
+        double largeurBarre = 25.0;     // Largeur d'une seule colonne (continent)
+        double espaceInterne = 2.0;     // Petit espace entre les colonnes d'un même groupe
+        double espaceEntreGroupes = 60.0;
 
-        // 1. CALCUL DU MAXIMUM (pour l'échelle)
-        double maxVal = 0;
-        for (double[] serie : series) {
-            for (double d : serie) {
-                if (d > maxVal)
-                    maxVal = d;
-            }
+        // 1. AJOUT DU TITRE
+        this.formes.add(new Texte(400, 30, 18, "Emissions de CO2 (en Mt)"));
+
+        // 2. GRADUATIONS AXE Y
+        double[] graduationsY = { 3560, 7120, 10660, 14240, 17800 };
+        for (double val : graduationsY) {
+            double yGrad = ySol - (val / maxEchelle) * hMaxGraph;
+            this.formes.add(new Ligne(xAxeY - 5, yGrad, xAxeY, yGrad));
+            this.formes.add(new Texte(xAxeY - 45, yGrad + 5, 12, String.valueOf((int) val)));
         }
-        if (maxVal == 0)
-            maxVal = 1;
 
-        // 2. CRÉATION DES COLONNES
+        // 3. CRÉATION DES COLONNES (Côte à côte par année)
+        double xGroupeCourant = xAxeY + 20;
+
         for (int j = 0; j < series.size(); j++) {
             double[] donnees = series.get(j);
 
-            // Calcul du X de départ pour le groupe (ex: 2010, 2015...)
-            double xGroupe = xAxeY + 30 + j * (donnees.length * (largeurBarre + espaceInterne) + espaceEntreGroupes);
-
             for (int i = 0; i < donnees.length; i++) {
-                // Calcul de la hauteur proportionnelle
-                double h = (donnees[i] / maxVal) * hMaxGraph;
+                double h = (donnees[i] / maxEchelle) * hMaxGraph;
+                if (h <= 0) h = 1; // Pour qu'une barre très petite soit visible
 
-                // --- CALCULS POUR LE CENTRE (Requis par ta classe Rectangle) ---
-                // Le X du centre : début du groupe + index de barre + moitié de la largeur
-                double xCentre = xGroupe + i * (largeurBarre + espaceInterne) + (largeurBarre / 2.0);
-
-                // Le Y du centre : pour que le bas touche ySol, le centre doit être à (ySol -
-                // h/2)
+                // Calcul du X pour chaque continent dans le groupe
+                double xCentre = xGroupeCourant + i * (largeurBarre + espaceInterne) + (largeurBarre / 2.0);
                 double yCentre = ySol - (h / 2.0);
 
-                // Création du rectangle (x, y, largeur, hauteur) -> ici x et y sont le centre
-                IForme colonne = new Rectangle(xCentre, yCentre, largeurBarre, h);
+                Rectangle colonne = new Rectangle(xCentre, yCentre, largeurBarre, h);
+                // On applique la couleur : Afrique (bleu), Amérique (vert)...
+                colonne.colorier(tabCouleurs[i % tabCouleurs.length]);
                 this.formes.add(colonne);
             }
 
-            // 3. AJOUT DES LÉGENDES SOUS LE GROUPE
-            if (legendes != null && j < legendes.length) {
-                double xTexte = xGroupe + (donnees.length * (largeurBarre + espaceInterne)) / 2.0;
-                this.formes.add(new Texte(xTexte, ySol + 25, fontSize, legendes[j]));
+            // AJOUT DE L'ANNÉE SOUS LE GROUPE (Centré sous les 5 barres)
+            double largeurTotaleGroupe = donnees.length * (largeurBarre + espaceInterne);
+            if (j < etiquettes.size()) {
+                this.formes.add(new Texte(xGroupeCourant + (largeurTotaleGroupe / 2.0), ySol + 30, 14, etiquettes.get(j)));
             }
+
+            // On décale x pour l'année suivante
+            xGroupeCourant += largeurTotaleGroupe + espaceEntreGroupes;
         }
 
-        // 4. DESSIN DES AXES (Pour vérifier l'alignement)
-        // L'axe horizontal est tracé pile sur ySol
-        this.formes.add(new Ligne(xAxeY, ySol, xAxeY + 600, ySol));
-        // L'axe vertical
-        this.formes.add(new Ligne(xAxeY, ySol, xAxeY, ySol - hMaxGraph - 20));
+        // 4. DESSIN DES AXES
+        this.formes.add(new Ligne(xAxeY, ySol, xGroupeCourant, ySol)); // Axe X
+        this.formes.add(new Ligne(xAxeY, ySol, xAxeY, ySol - hMaxGraph - 20)); // Axe Y
+
+        // 5. DESSIN DE LA LÉGENDE DYNAMIQUE (Identique à DiagBarres)
+        if (legendesCategories != null) {
+            double xLeg = xAxeY;
+            double yLeg = ySol + 70;
+            for (int i = 0; i < legendesCategories.length; i++) {
+                Rectangle r = new Rectangle(xLeg + 7.5, yLeg, 15, 15);
+                r.colorier(tabCouleurs[i % tabCouleurs.length]);
+                this.formes.add(r);
+                this.formes.add(new Texte(xLeg + 55, yLeg + 5, 12, legendesCategories[i]));
+                
+                xLeg += 130;
+                if (xLeg > 750) { xLeg = xAxeY; yLeg += 25; }
+            }
+        }
 
         return this;
     }

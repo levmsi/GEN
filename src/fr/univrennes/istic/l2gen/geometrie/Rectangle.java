@@ -176,12 +176,17 @@ public class Rectangle implements IForme {
      * @return L'instance courante du rectangle (this) pour permettre le chaînage
      *         (Fluent API).
      */
-    @Override
-    public IForme redimensionner(double px, double py) {
-        this.largeur = this.largeur * px;
-        this.hauteur = this.hauteur * py;
-        return this;
-    }
+@Override
+public IForme redimensionner(double px, double py) {
+    this.largeur = this.largeur * px;
+    this.hauteur = this.hauteur * py;
+    
+    double nouveauX = this.centre.x() * px;
+    double nouveauY = this.centre.y() * py;
+    this.centre = new Point(nouveauX, nouveauY);
+    
+    return this;
+}
 
     @Override
     public IForme tourner(int angle) {
