@@ -124,10 +124,17 @@ public class Triangle implements IForme {
      */
     @Override
     public IForme deplacer(double dx, double dy) {
-        this.p1 = p1.plus(new Point(dx, dy));
-        this.p2 = p2.plus(new Point(dx, dy));
-        this.p3 = p3.plus(new Point(dx, dy));
-        return this;
+        // On crée un NOUVEAU triangle au lieu de modifier "this"
+        Triangle t = new Triangle(
+            this.p1.plus(new Point(dx, dy)),
+            this.p2.plus(new Point(dx, dy)),
+            this.p3.plus(new Point(dx, dy))
+        );
+        // On transfère ses propriétés
+        t.couleur = this.couleur;
+        t.couleurTrait = this.couleurTrait;
+        t.angle = this.angle;
+        return t;
     }
 
     /**
@@ -188,11 +195,20 @@ public class Triangle implements IForme {
      */
     @Override
     public IForme colorier(String... couleurs) {
-        String nouvelleCouleur = "black"; // Valeur par défaut si argument vide
+        // On crée une copie pour l'immutabilité
+        Triangle t = new Triangle(this.p1, this.p2, this.p3);
+        t.angle = this.angle;
+        t.couleur = this.couleur; 
+        t.couleurTrait = this.couleurTrait;
+
+        // On applique les nouvelles couleurs si elles sont fournies
         if (couleurs.length > 0) {
-            nouvelleCouleur = couleurs[0];
+            t.couleur = couleurs[0];
         }
-        return this;
+        if (couleurs.length > 1) {
+            t.couleurTrait = couleurs[1];
+        }
+        return t;
     }
 
     @Override 
