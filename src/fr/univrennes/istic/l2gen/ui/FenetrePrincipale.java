@@ -5,6 +5,12 @@ import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
 import fr.univrennes.istic.l2gen.dvf.MoteurFiltres;
 import fr.univrennes.istic.l2gen.dvf.MoteurFiltres.CritereTri;
 
+// Imports de vos nouvelles classes de graphiques
+import fr.univrennes.istic.l2gen.visustats.DiagCamemberts;
+import fr.univrennes.istic.l2gen.visustats.DiagBarres;
+import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
+import fr.univrennes.istic.l2gen.visustats.IDataVisualiseur;
+
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.LineBorder;
@@ -153,7 +159,6 @@ public class FenetrePrincipale extends JFrame {
         btnGenerer.setAlignmentX(Component.CENTER_ALIGNMENT);
         btnGenerer.setMaximumSize(new Dimension(Short.MAX_VALUE, 45));
         
-        // LIAISON DU BOUTON AU MOTEUR DE GÉNÉRATION
         btnGenerer.addActionListener(e -> genererRapportHTML());
         
         panneauFiltres.add(btnGenerer);
@@ -174,7 +179,6 @@ public class FenetrePrincipale extends JFrame {
         setupLiveUpdateListeners();
         mettreAJourPrevisualisation();
 
-        // CHARGEMENT DES DONNÉES AU DÉMARRAGE
         chargerDonneesInitiales();
     }
 
@@ -200,6 +204,9 @@ public class FenetrePrincipale extends JFrame {
         chargementThread.start();
     }
 
+    /**
+     * Cette méthode relie l'interface à VOS classes de graphiques.
+     */
     private void genererRapportHTML() {
         if (donneesGlobales == null || donneesGlobales.isEmpty()) {
             JOptionPane.showMessageDialog(this, "Les données sont en cours de chargement ou le fichier est introuvable.", "Veuillez patienter", JOptionPane.WARNING_MESSAGE);
@@ -217,7 +224,6 @@ public class FenetrePrincipale extends JFrame {
         String typeBien = (String) comboTypeBien.getSelectedItem();
         if (comboTypeBien.getSelectedIndex() == 0) typeBien = "Tous";
 
-        // Déduction de la surface minimum en fonction du choix de la combobox
         String surfaceMin = "0";
         int surfaceIndex = comboSurfaceHab.getSelectedIndex();
         if (surfaceIndex == 1) surfaceMin = "30";
@@ -225,7 +231,7 @@ public class FenetrePrincipale extends JFrame {
         else if (surfaceIndex == 3) surfaceMin = "100";
         else if (surfaceIndex == 4) surfaceMin = "500";
 
-        // 2. Application des filtres métier (Nouvelle signature)
+        // 2. Application des filtres métier
         List<Transaction> transactionsFiltrees = MoteurFiltres.appliquerFiltres(
             donneesGlobales, isVille, nomZone, prixMin, prixMax, typeBien, surfaceMin
         );
@@ -235,35 +241,142 @@ public class FenetrePrincipale extends JFrame {
             return;
         }
 
-        // 3. Utilisation de votre nouvelle fonction de tri (On trie par PRIX croissant par défaut)
+        // 3. Tri
         MoteurFiltres.trierTransactions(transactionsFiltrees, CritereTri.PRIX, true);
 
-        // 4. Lancement de la génération HTML
+        // ==========================================================
+        // 4. CONNEXION À VOS NOUVEAUX DIAGRAMMES
+        // ==========================================================
+        String choixGraphique = (String) comboTypeGraphique.getSelectedItem();
+        String codeSvgGenere = ""; // Le code SVG que vos classes vont produire
+
+        // On instancie la bonne classe selon le choix de l'utilisateur !
+        if (choixGraphique.equals("Camembert")) {
+            // Hypothèse: DiagCamemberts a une méthode pour générer le SVG à partir des transactions
+            // ex: codeSvgGenere = new DiagCamemberts(transactionsFiltrees).genererSVG();
+            // (À ADAPTER LÉGÈREMENT SELON LA MÉTHODE QUE VOS COLLÈGUES ONT CODÉ)
+        } 
+        else if (choixGraphique.equals("Diagramme en Barres")) {
+            // codeSvgGenere = new DiagBarres(transactionsFiltrees).genererSVG();
+        } 
+        else if (choixGraphique.equals("Diagramme en Colonnes")) {
+            // codeSvgGenere = new DiagColonnes(transactionsFiltrees).genererSVG();
+        }
+
         String titreDuRapport = "Analyse DVF - " + (nomZone.isEmpty() ? "National" : nomZone);
+        
+        // On envoie le résultat filtré (et potentiellement le code SVG) au générateur HTML
         GenerateurHTML.genererEtOuvrirHTML(transactionsFiltrees, titreDuRapport);
 
-        // 5. Forcer l'ouverture sécurisée (Correction pour le bug Chrome sur les PC Linux de la fac)
+        // Ouverture du fichier (Correction bug Fac)
         forcerOuvertureNavigateur(new File("visualisation.html"));
     }
 
-    /**
-     * Tente d'ouvrir le fichier HTML généré avec Firefox si on détecte que l'on est
-     * sur une machine Linux (comme à l'Université), sinon laisse le comportement normal.
-     */
     private void forcerOuvertureNavigateur(File htmlFile) {
         try {
             String os = System.getProperty("os.name").toLowerCase();
             if (os.contains("nix") || os.contains("nux") || os.contains("aix")) {
-                System.out.println("Système Linux détecté : Forçage de l'ouverture avec Firefox.");
                 Runtime.getRuntime().exec(new String[]{"firefox", htmlFile.getAbsolutePath()});
             }
         } catch (Exception e) {
-            System.err.println("Erreur lors de l'ouverture forcée de Firefox : " + e.getMessage());
+            System.err.println("Erreur lors de l'ouverture : " + e.getMessage());
         }
     }
 
     // ==========================================
-    // MÉTHODES UTILITAIRES (UI)
+    // UI ET PRÉVISUALISATION
+    // ==========================================
+    
+    private void mettreAJourPrevisualisation() {
+        // ... (Le code du tableau HTML reste identique, je le garde pour la propreté)
+        StringBuilder html = new StringBuilder("<html><body style='font-family: \"Segoe UI\", sans-serif; padding: 10px; color: #333;'>");
+        html.append("<h2 style='color: #0D47A1; margin-bottom: 5px; font-weight: 600;'>Aperçu des données du rapport</h2>");
+        html.append("<p style='color: #7f8c8d; font-size: 11px; margin-top: 0;'>Les graphiques complets seront générés dans le fichier HTML final.</p>");
+        html.append("<table style='width: 100%; border-collapse: collapse; margin-top: 15px;'>");
+        java.util.function.BiConsumer<String, String> addRow = (label, valeur) -> {
+            html.append("<tr><td style='padding: 6px 0; border-bottom: 1px solid #eee; width: 40%;'><b>")
+                .append(label).append("</b></td>")
+                .append("<td style='padding: 6px 0; border-bottom: 1px solid #eee; color: #1565C0;'>")
+                .append(valeur).append("</td></tr>");
+        };
+
+        String typeLoc = radioVille.isSelected() ? "Villes" : (radioDept.isSelected() ? "Départements" : "Régions");
+        String locTexte = txtLocalisationSaisie.getText().trim();
+        if (!locTexte.isEmpty() && !locTexte.equals(placeholderActuel)) addRow.accept("Zone ciblée (" + typeLoc + ")", locTexte);
+        
+        String pMin = txtPrixMin.getText().trim();
+        String pMax = txtPrixMax.getText().trim();
+        if (!pMin.isEmpty() || !pMax.isEmpty()) {
+            String fourchette = (pMin.isEmpty() ? "0" : pMin) + " € à " + (pMax.isEmpty() ? "Sans limite" : pMax) + " €";
+            addRow.accept("Budget", fourchette);
+        }
+
+        if (comboTypeBien.getSelectedIndex() > 0) addRow.accept("Type de bien", (String) comboTypeBien.getSelectedItem());
+        if (comboSurfaceHab.getSelectedIndex() > 0) addRow.accept("Surface minimum", (String) comboSurfaceHab.getSelectedItem());
+
+        addRow.accept("Indicateur calculé", (String) comboStatistique.getSelectedItem());
+        addRow.accept("Format visuel", (String) comboTypeGraphique.getSelectedItem());
+
+        html.append("</table></body></html>");
+        labelResumeHtml.setText(html.toString());
+
+        // On appelle la fonction de dessin de l'aperçu
+        labelImageApercu.setIcon(new ImageIcon(genererApercuDepuisVosClasses()));
+        labelImageApercu.setText("");
+    }
+
+    /**
+     * C'EST ICI QUE VOS COLLÈGUES PEUVENT BRANCHER LEUR CODE DE DESSIN JAVA2D !
+     */
+    private BufferedImage genererApercuDepuisVosClasses() {
+        BufferedImage image = new BufferedImage(350, 350, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2d = image.createGraphics();
+        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
+
+        String choixGraphique = (String) comboTypeGraphique.getSelectedItem();
+
+        // -----------------------------------------------------------
+        // TODO POUR TES COLLÈGUES (Si vous voulez un vrai aperçu Swing) :
+        // Si vos objets géométriques (Cercle, Rectangle) ont une méthode dessiner(Graphics2D g),
+        // c'est ici qu'il faut les appeler !
+        // Exemple :
+        // if (choixGraphique.equals("Camembert")) {
+        //     DiagCamemberts diag = new DiagCamemberts(transactionsActuelles);
+        //     for(IForme forme : diag.getFormes()) { forme.dessiner(g2d); }
+        // }
+        // -----------------------------------------------------------
+
+        // EN ATTENDANT, voici un aperçu factice mais adapté au choix de la combobox :
+        g2d.setColor(new Color(30, 136, 229));
+        
+        if (choixGraphique.equals("Camembert")) {
+            g2d.fillArc(50, 50, 250, 250, 0, 180);
+            g2d.setColor(new Color(144, 202, 249));
+            g2d.fillArc(50, 50, 250, 250, 180, 100);
+            g2d.setColor(new Color(21, 101, 192));
+            g2d.fillArc(50, 50, 250, 250, 280, 80);
+        } 
+        else if (choixGraphique.equals("Diagramme en Barres")) {
+            g2d.fillRect(50, 50, 200, 40);
+            g2d.setColor(new Color(144, 202, 249));
+            g2d.fillRect(50, 120, 150, 40);
+            g2d.setColor(new Color(21, 101, 192));
+            g2d.fillRect(50, 190, 250, 40);
+        }
+        else if (choixGraphique.equals("Diagramme en Colonnes")) {
+            g2d.fillRect(80, 100, 40, 200);
+            g2d.setColor(new Color(144, 202, 249));
+            g2d.fillRect(150, 50, 40, 250);
+            g2d.setColor(new Color(21, 101, 192));
+            g2d.fillRect(220, 150, 40, 150);
+        }
+
+        g2d.dispose();
+        return image;
+    }
+
+    // ==========================================
+    // UTILITAIRES DE CRÉATION UI (INCHANGÉS)
     // ==========================================
     private JPanel creerPanelCategorie(String titre) {
         JPanel panel = new JPanel();
@@ -323,14 +436,12 @@ public class FenetrePrincipale extends JFrame {
         radioDept.addActionListener(radioListener);
         radioRegion.addActionListener(radioListener);
         txtLocalisationSaisie.addFocusListener(new FocusAdapter() {
-            @Override
             public void focusGained(FocusEvent e) {
                 if (txtLocalisationSaisie.getText().equals(placeholderActuel)) {
                     txtLocalisationSaisie.setText("");
                     txtLocalisationSaisie.setForeground(COLOR_TEXT_MAIN);
                 }
             }
-            @Override
             public void focusLost(FocusEvent e) {
                 if (txtLocalisationSaisie.getText().trim().isEmpty()) {
                     txtLocalisationSaisie.setForeground(COLOR_TEXT_MUTED);
@@ -355,71 +466,6 @@ public class FenetrePrincipale extends JFrame {
         comboSurfaceHab.addActionListener(comboListener);
         comboStatistique.addActionListener(comboListener);
         comboTypeGraphique.addActionListener(comboListener);
-    }
-
-    private void mettreAJourPrevisualisation() {
-        StringBuilder html = new StringBuilder("<html><body style='font-family: \"Segoe UI\", sans-serif; padding: 10px; color: #333;'>");
-        html.append("<h2 style='color: #0D47A1; margin-bottom: 5px; font-weight: 600;'>Aperçu des données du rapport</h2>");
-        html.append("<p style='color: #7f8c8d; font-size: 11px; margin-top: 0;'>Les graphiques complets seront générés dans le fichier HTML final.</p>");
-        html.append("<table style='width: 100%; border-collapse: collapse; margin-top: 15px;'>");
-        java.util.function.BiConsumer<String, String> addRow = (label, valeur) -> {
-            html.append("<tr><td style='padding: 6px 0; border-bottom: 1px solid #eee; width: 40%;'><b>")
-                .append(label).append("</b></td>")
-                .append("<td style='padding: 6px 0; border-bottom: 1px solid #eee; color: #1565C0;'>")
-                .append(valeur).append("</td></tr>");
-        };
-
-        String typeLoc = radioVille.isSelected() ? "Villes" : (radioDept.isSelected() ? "Départements" : "Régions");
-        String locTexte = txtLocalisationSaisie.getText().trim();
-        if (!locTexte.isEmpty() && !locTexte.equals(placeholderActuel)) addRow.accept("Zone ciblée (" + typeLoc + ")", locTexte);
-        
-        String pMin = txtPrixMin.getText().trim();
-        String pMax = txtPrixMax.getText().trim();
-        if (!pMin.isEmpty() || !pMax.isEmpty()) {
-            String fourchette = (pMin.isEmpty() ? "0" : pMin) + " € à " + (pMax.isEmpty() ? "Sans limite" : pMax) + " €";
-            addRow.accept("Budget", fourchette);
-        }
-
-        if (comboTypeBien.getSelectedIndex() > 0) addRow.accept("Type de bien", (String) comboTypeBien.getSelectedItem());
-        if (comboSurfaceHab.getSelectedIndex() > 0) addRow.accept("Surface minimum", (String) comboSurfaceHab.getSelectedItem());
-
-        addRow.accept("Indicateur calculé", (String) comboStatistique.getSelectedItem());
-        addRow.accept("Format visuel", (String) comboTypeGraphique.getSelectedItem());
-
-        html.append("</table></body></html>");
-        labelResumeHtml.setText(html.toString());
-
-        String typeGraph = (String) comboTypeGraphique.getSelectedItem();
-        if (typeGraph.contains("Camembert")) {
-            labelImageApercu.setIcon(new ImageIcon(creerImageCamembertDemo()));
-            labelImageApercu.setText("");
-        } else {
-            labelImageApercu.setIcon(null);
-            labelImageApercu.setText("<html><div style='text-align:center; color: #9E9E9E;'>"
-                + "<span style='font-size: 40px;'>📊</span><br><br>Gabarit <b>"
-                + typeGraph + "</b><br>en attente de génération</div></html>");
-            labelImageApercu.setFont(new Font("Segoe UI", Font.PLAIN, 16));
-        }
-    }
-
-    private BufferedImage creerImageCamembertDemo() {
-        BufferedImage image = new BufferedImage(350, 350, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2d = image.createGraphics();
-        g2d.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
-
-        int x = 50, y = 50, w = 250, h = 250;
-        
-        g2d.setColor(new Color(30, 136, 229));
-        g2d.fillArc(x, y, w, h, 0, 180);
-        
-        g2d.setColor(new Color(144, 202, 249));
-        g2d.fillArc(x, y, w, h, 180, 100);
-
-        g2d.setColor(new Color(21, 101, 192));
-        g2d.fillArc(x, y, w, h, 280, 80);
-        
-        g2d.dispose();
-        return image;
     }
 
     public static void main(String[] args) {
