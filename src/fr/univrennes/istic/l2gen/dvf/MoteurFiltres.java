@@ -126,47 +126,4 @@ public class MoteurFiltres {
         }
         return "00000000";
     }
-
-    // ==========================================
-    // 5. ZONE DE TESTS (VÉRIFICATION)
-    // ==========================================
-    public static void main(String[] args) {
-        System.out.println("=== DÉBUT DES TESTS DU MOTEUR DE TRI ===\n");
-
-        // 1. Création de fausses données pour le test
-        List<Transaction> listeTest = new ArrayList<>();
-        
-        Transaction t1 = new Transaction();
-        t1.commune = "Rennes"; t1.valeurFonciere = "250000,00"; t1.surfaceTerrain = "300"; t1.dateMutation = "15/02/2024"; t1.typeLocal = "Maison";
-        
-        Transaction t2 = new Transaction();
-        t2.commune = "Paris"; t2.valeurFonciere = "850000,50"; t2.surfaceTerrain = "0"; t2.dateMutation = "01/01/2024"; t2.typeLocal = "Appartement";
-        
-        Transaction t3 = new Transaction();
-        t3.commune = "Brest"; t3.valeurFonciere = "150000,00"; t3.surfaceTerrain = "500"; t3.dateMutation = "20/03/2024"; t3.typeLocal = "Maison";
-
-        listeTest.add(t1); listeTest.add(t2); listeTest.add(t3);
-
-       System.out.println("\n--- TEST 5 : Filtrage (Garder uniquement les Maisons) ---");
-        
-        // On utilise appliquerFiltres en lui demandant spécifiquement des "Maison"
-        List<Transaction> listeFiltree = appliquerFiltres(
-            listeTest, 
-            false, null,   // On ne filtre pas par ville
-            "0", "0",      // Pas de limite de prix min/max
-            "Maison",      // C'est ici qu'on masque tout ce qui n'est pas une "Maison" !
-            "0"            // Pas de limite de surface de terrain
-        );
-
-        System.out.println("Résultat après filtrage :");
-        listeFiltree.forEach(System.out::println); 
-        // Attendu : Paris (Appartement) a disparu. Il ne reste que Rennes et Brest.
-
-        // En bonus, on peut trier cette nouvelle liste masquée
-        System.out.println("\n--- TEST 5 (suite) : Tri de la liste filtrée par PRIX (Croissant) ---");
-        trierTransactions(listeFiltree, CritereTri.PRIX, true);
-        
-        listeFiltree.forEach(System.out::println); 
-        // Attendu : Brest (150k) en premier, puis Rennes (250k).
-    }
 }
