@@ -131,7 +131,11 @@ public class FenetrePrincipale extends JFrame {
         panelAnalyse.add(comboStatistique);
         panelAnalyse.add(Box.createVerticalStrut(10));
         panelAnalyse.add(creerLabel("Type de graphique :"));
-        comboTypeGraphique = creerComboBox(new String[]{"Camembert", "Diagramme en Barres"});
+        comboTypeGraphique = creerComboBox(new String[]{
+            "Camembert", 
+            "Diagramme en Barres", 
+            "Diagramme en Colonnes"
+        });
         panelAnalyse.add(comboTypeGraphique);
         panneauFiltres.add(panelAnalyse);
         panneauFiltres.add(Box.createVerticalStrut(25));
@@ -169,7 +173,7 @@ public class FenetrePrincipale extends JFrame {
     private void chargerDonneesInitiales() {
         Thread chargementThread = new Thread(() -> {
             try {
-                donneesGlobales = ExtracteurDATA.chargerFichier("ValeursFoncieres-2024.txt");
+                donneesGlobales = ExtracteurDATA.chargerFichier("/Users/leamsi/Documents/Univ/L2/S4/GEN/TP/tp2gen/data/ValeursFoncieres-2024.csv");
             } catch (Exception e) {
                 e.printStackTrace();
             }

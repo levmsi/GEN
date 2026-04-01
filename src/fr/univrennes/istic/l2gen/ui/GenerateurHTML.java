@@ -10,6 +10,7 @@ public class GenerateurHTML {
 
     public static void genererEtOuvrirHTML(List<Transaction> transactions, String titreFiltre, String metriqueChoisie) {
         StringBuilder html = new StringBuilder();
+        String typeGraphique;
 
         int nbBiens = transactions.size();
         double prixTotal = 0;

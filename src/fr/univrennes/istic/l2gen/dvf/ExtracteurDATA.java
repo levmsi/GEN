@@ -58,10 +58,10 @@ public class ExtracteurDATA {
                 }
 
                 // Pour tester sans exploser la mémoire de l'ordinateur, on limite à 50 000 lignes
-                if (compteurLignes >= 50000) {
-                    System.out.println("Arrêt de la lecture après 50 000 lignes.");
-                    break; 
-                }
+                // if (compteurLignes >= 50000) {
+                //     System.out.println("Arrêt de la lecture après 50 000 lignes.");
+                //     break; 
+                // }
             }
             System.out.println("Fichier chargé avec succès ! (" + transactions.size() + " lignes)");
 
