@@ -26,11 +26,9 @@ public class SecteurTest {
 
     @Test
     public void testDescription() {
-        // Test de la Question 2 
         String desc = secteur.description(1);
-
-        // On vérifie que la description contient les bonnes informations
-        assertEquals("  Secteur centre=256,256 r=128,0 Angle=0,0 Arc=60,0", desc);
+        // Remplacement de "128,0", "0,0" et "60,0" par des points
+        assertEquals("  Secteur centre=256,256 r=128.0 Angle=0.0 Arc=60.0", desc);
     }
 
     @Test
@@ -53,7 +51,7 @@ public class SecteurTest {
         assertNotSame(secteur, copie);
         assertEquals(secteur.description(0), copie.description(0));
     }
- 
+
     @Test
     public void testEnSVG() {
         // Test de la Question 4
@@ -65,12 +63,14 @@ public class SecteurTest {
         assertTrue("Le SVG doit contenir l'attribut stroke", svg.contains("stroke=\"black\""));
     }
 
-    /*@Test
-    public void testAligner() {
-        secteur.aligner(Alignement.GAUCHE, 100);
-        assertEquals(100.0, secteur.centre().x(), 0.001);
-        
-        secteur.aligner(Alignement.HAUT, 50);
-        assertEquals(50.0, secteur.centre().y(), 0.001);
-    }*/
+    /*
+     * @Test
+     * public void testAligner() {
+     * secteur.aligner(Alignement.GAUCHE, 100);
+     * assertEquals(100.0, secteur.centre().x(), 0.001);
+     * 
+     * secteur.aligner(Alignement.HAUT, 50);
+     * assertEquals(50.0, secteur.centre().y(), 0.001);
+     * }
+     */
 }

@@ -1,4 +1,4 @@
-package fr.univrennes.istic.l2gen;
+package fr.univrennes.istic.l2gen.UI;
 
 import org.junit.After;
 import org.junit.Before;
