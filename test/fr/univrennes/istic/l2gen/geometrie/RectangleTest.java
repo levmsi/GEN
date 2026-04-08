@@ -32,7 +32,7 @@ private Rectangle rect;
     @Test
     public void testDescription() {
         String res = rect.description(1);
-        assertEquals("  Rectangle Centre=100.0,200.0 L=50.0 H=25.0 Couleur=white", res);
+        assertEquals("  Rectangle Centre=100.0,200.0 L=50.0 H=25.0 Couleur=white angle=0", res);
     }
 
     @Test

@@ -8,61 +8,85 @@ import java.util.stream.Collectors;
 
 public class GenerateurSVG {
 
-    /**
-     * Génère le code SVG d'un camembert représentant la répartition par Type de Bien
-     * avec une légende sur le côté droit.
-     */
-    public static String genererCodeSVGCamembert(List<Transaction> transactions) {
+    public static String genererCamembertTypeBien(List<Transaction> transactions) {
         if (transactions.isEmpty()) return "";
+        Map<String, Long> repartition = transactions.stream()
+            .collect(Collectors.groupingBy(
+                t -> (t.typeLocal == null || t.typeLocal.trim().isEmpty()) ? "Inconnu" : t.typeLocal, 
+                Collectors.counting()
+            ));
+        return genererCodeSVGGenerique(repartition, transactions.size());
+    }
 
-        // 1. On compte le nombre de biens par type (Appartement, Maison, etc.)
-        Map<String, Long> repartion = transactions.stream()
-                .collect(Collectors.groupingBy(
-                    t -> (t.typeLocal == null || t.typeLocal.trim().isEmpty()) ? "Inconnu" : t.typeLocal, 
-                    Collectors.counting()
-                ));
+    public static String genererCamembertPlagesPrix(List<Transaction> transactions) {
+        if (transactions.isEmpty()) return "";
+        Map<String, Long> repartition = transactions.stream()
+            .collect(Collectors.groupingBy(t -> {
+                double prix = 0;
+                try {
+                    if (t.valeurFonciere != null && !t.valeurFonciere.trim().isEmpty()) {
+                        prix = Double.parseDouble(t.valeurFonciere.replace(",", "."));
+                    }
+                } catch (NumberFormatException e) { return "Inconnu"; }
 
-        // 2. Création de l'objet Camembert (centré en 150,150, rayon 100)
+                if (prix == 0) return "Non renseigné";
+                if (prix < 100000) return "Moins de 100k€";
+                if (prix < 250000) return "100k€ - 250k€";
+                if (prix < 500000) return "250k€ - 500k€";
+                if (prix < 1000000) return "500k€ - 1M€";
+                return "Plus de 1M€";
+            }, Collectors.counting()));
+        return genererCodeSVGGenerique(repartition, transactions.size());
+    }
+
+    public static String genererCamembertPlagesSurface(List<Transaction> transactions) {
+        if (transactions.isEmpty()) return "";
+        Map<String, Long> repartition = transactions.stream()
+            .collect(Collectors.groupingBy(t -> {
+                double surface = 0;
+                try {
+                    if (t.surfaceTerrain != null && !t.surfaceTerrain.trim().isEmpty()) {
+                        surface = Double.parseDouble(t.surfaceTerrain.replace(",", "."));
+                    }
+                } catch (NumberFormatException e) { return "Inconnu"; }
+
+                if (surface == 0) return "0 m² (Ex: Appart)";
+                if (surface < 200) return "Moins de 200 m²";
+                if (surface < 500) return "200 - 500 m²";
+                if (surface < 1000) return "500 - 1000 m²";
+                return "Plus de 1000 m²";
+            }, Collectors.counting()));
+        return genererCodeSVGGenerique(repartition, transactions.size());
+    }
+
+    private static String genererCodeSVGGenerique(Map<String, Long> repartition, int total) {
         Camembert cam = new Camembert(150, 150, 100);
-        String[] couleurs = {"#e74c3c", "#3498db", "#2ecc71", "#f1c40f", "#9b59b6", "#34495e"};
+        String[] couleurs = {"#e74c3c", "#3498db", "#2ecc71", "#f1c40f", "#9b59b6", "#34495e", "#e67e22"};
         int i = 0;
 
-        // Préparation de la légende
         StringBuilder legende = new StringBuilder();
-        int positionXLegende = 320; // On place la légende à droite du camembert
-        int positionYLegende = 50;  // On commence en haut
+        int positionYLegende = 50;
 
-        for (Map.Entry<String, Long> entry : repartion.entrySet()) {
-            double proportion = (double) entry.getValue() / transactions.size();
+        for (Map.Entry<String, Long> entry : repartition.entrySet()) {
+            double proportion = (double) entry.getValue() / total;
             String couleur = couleurs[i % couleurs.length];
             
-            // On ajoute la part au camembert
             cam.ajouterSecteur(couleur, proportion);
             
-            // --- CRÉATION DE LA LÉGENDE POUR CETTE PART ---
             int pourcentage = (int) Math.round(proportion * 100);
             String texteAffiche = entry.getKey() + " (" + pourcentage + "%)";
             
-            // Le petit carré de couleur
-            legende.append("<rect x='").append(positionXLegende).append("' y='").append(positionYLegende)
+            legende.append("<rect x='320' y='").append(positionYLegende)
                    .append("' width='15' height='15' fill='").append(couleur).append("' rx='3' />\n");
-            
-            // Le texte juste à côté
-            legende.append("<text x='").append(positionXLegende + 25).append("' y='").append(positionYLegende + 12)
+            legende.append("<text x='345' y='").append(positionYLegende + 12)
                    .append("' font-family='sans-serif' font-size='14' fill='#333'>")
                    .append(texteAffiche).append("</text>\n");
             
-            // On descend de 25 pixels pour la prochaine ligne de la légende
             positionYLegende += 25; 
             i++;
         }
 
-        // 3. On retourne le code SVG enveloppé. 
-        // /!\ On passe la largeur à 500 pour avoir la place d'afficher la légende /!\
-        return "<svg width='500' height='300' viewBox='0 0 500 300' xmlns='http://www.w3.org/2000/svg'>\n" 
-               + cam.enSVG() 
-               + "\n" 
-               + legende.toString() 
-               + "</svg>";
+        return "<svg width='550' height='300' viewBox='0 0 550 300' xmlns='http://www.w3.org/2000/svg'>\n" 
+               + cam.enSVG() + "\n" + legende.toString() + "</svg>";
     }
 }

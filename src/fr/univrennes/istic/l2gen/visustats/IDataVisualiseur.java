@@ -1,7 +1,6 @@
 package fr.univrennes.istic.l2gen.visustats;
 
 import fr.univrennes.istic.l2gen.geometrie.IForme;
-import fr.univrennes.istic.l2gen.geometrie.Point;
 
 /**
  * Interface pour la visualisation de données statistiques.

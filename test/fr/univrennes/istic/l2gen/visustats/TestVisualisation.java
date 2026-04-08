@@ -1,6 +1,5 @@
-package fr.univrennes.istic.l2gen;
+package fr.univrennes.istic.l2gen.visustats;
 
-import fr.univrennes.istic.l2gen.visustats.*;
 import java.io.FileWriter;
 
 public class TestVisualisation {

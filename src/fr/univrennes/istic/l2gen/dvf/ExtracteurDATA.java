@@ -20,9 +20,9 @@ public class ExtracteurDATA {
         @Override
         public String toString() {
             return String.format("Le %s : %s à %s (Valeur: %s €) - Type: %s, Terrain: %s m²",
-                    dateMutation, natureMutation, commune, valeurFonciere, 
-                    (typeLocal.isEmpty() ? "Non défini" : typeLocal), 
-                    (surfaceTerrain.isEmpty() ? "0" : surfaceTerrain));
+                dateMutation, natureMutation, commune, valeurFonciere, 
+                (typeLocal == null || typeLocal.isEmpty() ? "Non défini" : typeLocal), 
+                (surfaceTerrain == null || surfaceTerrain.isEmpty() ? "0" : surfaceTerrain));
         }
     }
 

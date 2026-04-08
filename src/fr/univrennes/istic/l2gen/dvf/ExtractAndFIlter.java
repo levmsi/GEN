@@ -1,6 +1,6 @@
 package fr.univrennes.istic.l2gen.dvf;
 import fr.univrennes.istic.l2gen.dvf.MoteurFiltres.CritereTri;
-import src.fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
+import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
 
 import java.util.List;
 
