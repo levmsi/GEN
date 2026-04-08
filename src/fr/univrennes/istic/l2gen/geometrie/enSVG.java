@@ -8,7 +8,7 @@ public class enSVG {
     static public void toSvg(String path, IForme formes) {
         try {
             // On ajoute l'en-tête (avec une taille suffisamment grande pour tout voir)
-            String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"600\" height=\"600\">\n"
+            String contenuSvg = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"800\" height=\"600\">\n"
                     // On insère le rendu de TOUT le groupe
                     + "  "
                     + formes.enSVG() 
