@@ -220,7 +220,7 @@ public class FenetrePrincipale extends JFrame {
         try {
             String os = System.getProperty("os.name").toLowerCase();
             if (os.contains("nix") || os.contains("nux") || os.contains("aix")) {
-                Runtime.getRuntime().exec(new String[]{"firefox", htmlFile.getAbsolutePath()});
+                Runtime.getRuntime().exec(new String[]{"xdg-open", htmlFile.getAbsolutePath()}); //Je remplace "firefox" par "xdg-open" car ça choisit le navigateur par défault du pc
             } else {
                 Desktop.getDesktop().browse(htmlFile.toURI());
             }
