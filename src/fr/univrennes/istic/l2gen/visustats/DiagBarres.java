@@ -45,7 +45,7 @@ public class DiagBarres extends Groupe implements IDataVisualiseur {
 
     @Override
     public IDataVisualiseur agencer() {
-        this.nettoyer();
+        this.vider();
         if (series.isEmpty())
             return this;
         // ajout du titre
@@ -131,14 +131,14 @@ public class DiagBarres extends Groupe implements IDataVisualiseur {
         return this;
     }
 
-    private void nettoyer() {
-        try {
-            java.lang.reflect.Field field = Groupe.class.getDeclaredField("formes");
-            field.setAccessible(true);
-            ((List<?>) field.get(this)).clear();
-        } catch (Exception e) {
-        }
-    }
+    // private void nettoyer() {
+    //     try {
+    //         java.lang.reflect.Field field = Groupe.class.getDeclaredField("formes");
+    //         field.setAccessible(true);
+    //         ((List<?>) field.get(this)).clear();
+    //     } catch (Exception e) {
+    //     }
+    // }
 
     @Override
     public IDataVisualiseur setOptions(String... options) {

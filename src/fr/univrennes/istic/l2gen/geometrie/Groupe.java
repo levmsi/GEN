@@ -257,9 +257,7 @@ public class Groupe implements IForme {
     * @return IForme : ce groupe qui ne contient plus aucun element
     */
     public IForme vider() {
-        for (IForme f : formes) {
-            f = null;
-        }
+        this.formes.clear();
         return this;
     }
 
