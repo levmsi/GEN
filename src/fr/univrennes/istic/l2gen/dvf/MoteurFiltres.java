@@ -108,7 +108,10 @@ public class MoteurFiltres {
     private static double convertirEnNombre(String valeur) {
         if (valeur == null || valeur.trim().isEmpty()) return 0.0;
         try {
-            return Double.parseDouble(valeur.replace(",", "."));
+            String texteNettoye = valeur.replace(",", ".")
+                                        .replaceAll("\\s+", "") 
+                                        .replace("\u00A0", "");  
+            return Double.parseDouble(texteNettoye);
         } catch (NumberFormatException e) {
             return 0.0;
         }
@@ -125,5 +128,35 @@ public class MoteurFiltres {
             return parts[2] + parts[1] + parts[0]; // Année + Mois + Jour
         }
         return "00000000";
+    }
+
+
+
+    /**
+     * US2 
+     * Calcule la distribution des prix pour créer un histogramme.
+     * @return Un tableau d'entiers contenant le nombre de biens par tranche.
+     */
+    public static int[] calculerDistributionPrix(List<Transaction> transactionsFiltrees) {
+        int[] tranches = new int[5]; // categories à classer selon nos besoinos
+
+        for (Transaction t : transactionsFiltrees) {
+            double prix = convertirEnNombre(t.valeurFonciere);
+            
+            if (prix <= 0) continue;
+            
+            if (prix < 100000) {
+                tranches[0]++;      // Moins de 100k€
+            } else if (prix < 250000) {
+                tranches[1]++;      // 100k€ - 250k€
+            } else if (prix < 500000) {
+                tranches[2]++;      // 250k€ - 500k€
+            } else if (prix < 1000000) {
+                tranches[3]++;      // 500k€ - 1M€
+            } else {
+                tranches[4]++;      // Plus de 1M€
+            }
+        }
+        return tranches;
     }
 }

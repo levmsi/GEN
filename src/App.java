@@ -1,8 +1,12 @@
+import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
+import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA;
+import fr.univrennes.istic.l2gen.dvf.MoteurFiltres;
 import fr.univrennes.istic.l2gen.geometrie.*;
 import fr.univrennes.istic.l2gen.visustats.*;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 public class App {
         public static void main(String[] args) throws Exception {
@@ -76,5 +80,4 @@ public class App {
                 diagColonnes.agencer();
                 enSVG.toSvg("truc2.svg", diagColonnes);
         }
-
 }

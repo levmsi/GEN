@@ -1,6 +1,9 @@
 package fr.univrennes.istic.l2gen.ui;
 
 import fr.univrennes.istic.l2gen.dvf.ExtracteurDATA.Transaction;
+import fr.univrennes.istic.l2gen.dvf.MoteurFiltres;
+import fr.univrennes.istic.l2gen.visustats.DiagColonnes;
+
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -68,7 +71,7 @@ public class GenerateurHTML {
 
         // CHOIX DU BON SVG
         if (metriqueChoisie.equals("Répartition par Plages de Prix")) {
-            html.append(GenerateurSVG.genererCamembertPlagesPrix(transactions));
+            html.append(genererSectionHistogramme(transactions));
         } else if (metriqueChoisie.equals("Répartition par Plages de Surface")) {
             html.append(GenerateurSVG.genererCamembertPlagesSurface(transactions));
         } else {
@@ -91,5 +94,26 @@ public class GenerateurHTML {
         } catch (IOException e) {
             System.err.println("Erreur d'écriture du fichier HTML : " + e.getMessage());
         }
+    }
+
+    public static String genererSectionHistogramme(List<Transaction> donneesFiltrees) {
+        int[] distribution = MoteurFiltres.calculerDistributionPrix(donneesFiltrees);
+        DiagColonnes histogramme = new DiagColonnes("Distribution des Valeurs Foncières");
+
+        histogramme.ajouterDonnees("< 100k€", distribution[0]);
+        histogramme.ajouterDonnees("100k - 250k", distribution[1]);
+        histogramme.ajouterDonnees("250k - 500k", distribution[2]);
+        histogramme.ajouterDonnees("500k - 1M", distribution[3]);
+        histogramme.ajouterDonnees("> 1M€", distribution[4]);
+
+        histogramme.colorier("blue"); 
+        histogramme.agencer();
+
+        StringBuilder svgComplet = new StringBuilder();
+        svgComplet.append("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 800 500\" width=\"100%\" height=\"400px\">\n");
+        svgComplet.append(histogramme.enSVG()); 
+        svgComplet.append("\n</svg>");
+
+        return svgComplet.toString();
     }
 }

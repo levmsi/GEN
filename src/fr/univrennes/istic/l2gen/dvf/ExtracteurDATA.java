@@ -35,7 +35,7 @@ public class ExtracteurDATA {
 
         try (BufferedReader br = new BufferedReader(new FileReader(cheminFichier))) {
             String ligne;
-            br.readLine(); // Ignorer l'en-tête
+            br.readLine(); 
 
             int compteurLignes = 0;
 
