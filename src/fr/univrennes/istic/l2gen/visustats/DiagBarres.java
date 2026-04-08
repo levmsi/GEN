@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DiagBarres extends Groupe implements IDataVisualiseur {
-    private String titre;
+   // private String titre;
     // On stocke les étiquettes (ex: "2010") pour les afficher à gauche
     private List<String> etiquettes = new ArrayList<>();
     private List<double[]> series = new ArrayList<>();

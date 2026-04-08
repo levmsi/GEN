@@ -31,7 +31,8 @@ public class DiagColonnes implements IDataVisualiseur {
         this.legendesCategories = legendes;
         return this;
     }
-@Override
+
+    @Override
     public IDataVisualiseur agencer() {
         this.formes.clear();
         if (series.isEmpty())
@@ -42,9 +43,9 @@ public class DiagColonnes implements IDataVisualiseur {
         double ySol = 450.0;
         double hMaxGraph = 350.0;
         double maxEchelle = 30130.0; // Ton échelle de référence
-        
-        double largeurBarre = 25.0;     // Largeur d'une seule colonne (continent)
-        double espaceInterne = 2.0;     // Petit espace entre les colonnes d'un même groupe
+
+        double largeurBarre = 25.0; // Largeur d'une seule colonne (continent)
+        double espaceInterne = 2.0; // Petit espace entre les colonnes d'un même groupe
         double espaceEntreGroupes = 60.0;
 
         // 1. AJOUT DU TITRE
@@ -66,7 +67,8 @@ public class DiagColonnes implements IDataVisualiseur {
 
             for (int i = 0; i < donnees.length; i++) {
                 double h = (donnees[i] / maxEchelle) * hMaxGraph;
-                if (h <= 0) h = 1; // Pour qu'une barre très petite soit visible
+                if (h <= 0)
+                    h = 1; // Pour qu'une barre très petite soit visible
 
                 // Calcul du X pour chaque continent dans le groupe
                 double xCentre = xGroupeCourant + i * (largeurBarre + espaceInterne) + (largeurBarre / 2.0);
@@ -81,7 +83,8 @@ public class DiagColonnes implements IDataVisualiseur {
             // AJOUT DE L'ANNÉE SOUS LE GROUPE (Centré sous les 5 barres)
             double largeurTotaleGroupe = donnees.length * (largeurBarre + espaceInterne);
             if (j < etiquettes.size()) {
-                this.formes.add(new Texte(xGroupeCourant + (largeurTotaleGroupe / 2.0), ySol + 30, 14, etiquettes.get(j)));
+                this.formes
+                        .add(new Texte(xGroupeCourant + (largeurTotaleGroupe / 2.0), ySol + 30, 14, etiquettes.get(j)));
             }
 
             // On décale x pour l'année suivante
@@ -101,9 +104,12 @@ public class DiagColonnes implements IDataVisualiseur {
                 r.colorier(tabCouleurs[i % tabCouleurs.length]);
                 this.formes.add(r);
                 this.formes.add(new Texte(xLeg + 55, yLeg + 5, 12, legendesCategories[i]));
-                
+
                 xLeg += 130;
-                if (xLeg > 750) { xLeg = xAxeY; yLeg += 25; }
+                if (xLeg > 750) {
+                    xLeg = xAxeY;
+                    yLeg += 25;
+                }
             }
         }
 
